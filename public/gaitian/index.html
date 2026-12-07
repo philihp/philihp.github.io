@@ -41,7 +41,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--sand);outline-o
   <div style="display:grid;gap:10px;justify-items:end">
     <div class="days" id="days" role="group" aria-label="Day of the year"></div>
     <label class="freq">Dome <input id="v" type="range" min="1" max="6" step="1" value="2" aria-label="Dome frequency"> <b id="vname">2V</b></label>
-    <label class="freq">Sun focus <select id="focus" aria-label="Sun focus" style="height:44px;font-size:15px"><option value="-f0">0 (plain gradient)</option><option value="-f60">0.6</option><option value="" selected>1 (default: full tiles near the sun)</option></select></label>
+    <label class="freq" title="κ (kappa): how tightly the dome's light gathers around the sun. 0 = the plain sky gradient; 1 = tiles near the sun at 100 %, the rest dark.">Sun focus κ <input id="focus" type="range" min="0" max="4" step="1" value="4" aria-label="Sun focus kappa" style="width:150px"> <b id="kname">1.00</b></label>
     <label class="freq"><input id="pies" type="checkbox" style="width:22px;height:22px;accent-color:var(--sand)"> LED pies (PWM per LED type on every tile)</label>
   </div>
 </header>
@@ -286,7 +286,8 @@ function load(v) {
     .catch(() => { $('vname').textContent = v + 'V (did not load)'; });
 }
 $('v').addEventListener('input', e => load(+e.target.value));
-$('focus').addEventListener('change', e => { focus = e.target.value; load(freq); });
+const KAPPA = ['-f0', '-f25', '-f50', '-f75', ''];
+$('focus').addEventListener('input', e => { const k = +e.target.value; focus = KAPPA[k]; $('kname').textContent = (k / 4).toFixed(2); load(freq); });
 function loadPies() {
   const key = freq + focus;
   if (!pies) { $('pielegend').hidden = true; return domeSvg(); }
