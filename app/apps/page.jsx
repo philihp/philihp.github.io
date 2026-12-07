@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import { useMDXComponents } from '../../mdx-components'
-import { SunIcon, MoonIcon, TreeIcon } from './icons'
+import { SunIcon, MoonIcon, TreeIcon, DomeIcon } from './icons'
 
 export const metadata = {
   title: 'Apps',
-  description: 'Interactive tools: live sun & moon position and nearby trees.'
+  description: 'Interactive tools: live sun & moon position, nearby trees and the 盖天说 sky dome simulator.'
 }
 
 const Wrapper = useMDXComponents().wrapper
@@ -13,6 +13,7 @@ const TOYS = [
   { href: '/apps/sun',   label: 'Sun',   Icon: SunIcon  },
   { href: '/apps/moon',  label: 'Moon',  Icon: MoonIcon },
   { href: '/apps/trees', label: 'Trees', Icon: TreeIcon  },
+  { href: '/apps/gaitian', label: 'Sky Dome', Icon: DomeIcon },
 ]
 
 export default function ToysPage() {
