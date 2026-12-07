@@ -37,3 +37,17 @@ export function TreeIcon({ className }) {
     </svg>
   )
 }
+
+export function DomeIcon({ className }) {
+  // A small geodesic dome, drawn as lines so it inherits the text colour.
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" className={className} aria-hidden="true">
+      <g stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none">
+        <path d="M 8 80 A 42 42 0 0 1 92 80 Z" />
+        <polyline points="8,80 29,44 50,80 71,44 92,80" />
+        <polyline points="17,57 29,44 50,38 71,44 83,57" />
+        <line x1="29" y1="44" x2="71" y2="44" />
+      </g>
+    </svg>
+  )
+}
