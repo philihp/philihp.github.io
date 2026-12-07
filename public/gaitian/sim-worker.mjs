@@ -15,8 +15,21 @@ const hex = rgb => {
     .toString(16).padStart(2, '0')).join('')
 }
 
-self.onmessage = async ({ data: job }) => {
-  const g = await model
+// Jobs that arrive while a day is computing wait in the message queue. Collect them
+// first and compute only the newest, so a slider drag costs at most one extra day.
+let pending = null, scheduled = false
+self.onmessage = ({ data: job }) => {
+  pending = job
+  if (!scheduled) { scheduled = true; setTimeout(run, 0) }
+}
+
+async function run() {
+  scheduled = false
+  const job = pending
+  pending = null
+  if (!job) return
+  let g
+  try { g = await model } catch (e) { self.postMessage({ id: job.id, error: String(e) }); return }
   g.setFaces(job.faces)
   g.setSettings(job.settings)
   const n = job.faces.length, G = g.groups, step = job.step
@@ -29,5 +42,5 @@ self.onmessage = async ({ data: job }) => {
     samples.push({ h: s.h, el: s.el, az: s.az, sun: s.sun, mA: s.mA, lit: s.lit, lm: s.lm,
                    mean: s.mean, peak: s.peak, disc: s.disc, c })
   }
-  self.postMessage({ id: job.id, day: { day: job.day, step, full_lm: g.fullLumens(), groups: GROUPS.slice(0, G), samples, pwm } })
+  self.postMessage({ id: job.id, key: job.key, day: { day: job.day, step, full_lm: g.fullLumens(), groups: GROUPS.slice(0, G), samples, pwm } })
 }

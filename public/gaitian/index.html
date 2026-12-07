@@ -259,12 +259,16 @@ function compute(d) {
   if (days[key]) return show(days[key]);
   const id = ++jobId;
   $('vname').textContent = freq + 'V…';
-  worker.onmessage = ({ data: r }) => {
-    days[[freq, r.day.day, settings.kappa, settings.gamma].join('|')] = r.day;
-    if (r.id === jobId) show(r.day);
-  };
-  worker.postMessage({ id, day: d, step: 5, faces: geometry[freq].tiles, settings });
+  worker.postMessage({ id, key, day: d, step: 5, faces: geometry[freq].tiles, settings });
 }
+// Each reply carries the key of its own request, so a late reply is cached under the
+// dome, day and settings it was computed for; only the newest request is shown.
+worker.onmessage = ({ data: r }) => {
+  if (r.error) { $('vname').textContent = freq + 'V (did not load)'; return; }
+  days[r.key] = r.day;
+  if (r.id === jobId) show(r.day);
+};
+worker.onerror = () => { $('vname').textContent = freq + 'V (did not load)'; };
 function show(dd) {
   const h = day ? day.samples[i].h : null;
   day = dd;
@@ -311,8 +315,8 @@ function load(v) {
     .catch(() => { $('vname').textContent = v + 'V (did not load)'; });
 }
 $('v').addEventListener('input', e => load(+e.target.value));
-$('focus').addEventListener('input', e => { settings = { ...settings, kappa: +e.target.value }; $('kname').textContent = settings.kappa.toFixed(1); compute(day.day); });
-$('gamma').addEventListener('input', e => { settings = { ...settings, gamma: +e.target.value }; $('gname').textContent = settings.gamma.toFixed(1); compute(day.day); });
+$('focus').addEventListener('input', e => { settings = { ...settings, kappa: +e.target.value }; $('kname').textContent = settings.kappa.toFixed(1); compute(pendingDay ?? 339); });
+$('gamma').addEventListener('input', e => { settings = { ...settings, gamma: +e.target.value }; $('gname').textContent = settings.gamma.toFixed(1); compute(pendingDay ?? 339); });
 function loadPies() {
   if (!pies) { $('pielegend').hidden = true; return draw(); }
   $('pielegend').hidden = false;
