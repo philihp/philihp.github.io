@@ -1,0 +1,33 @@
+// Runs the dome firmware's core (gaitian.wasm) off the main thread and returns one
+// whole day in the shape the page draws: samples with colours, plus PWM bytes per tile.
+import { loadGaitian } from './gaitian.mjs'
+
+const GROUPS = ['cool 5000 K', 'warm 2900 K', 'ember 1800 K', 'amber', 'red', 'green', 'blue']
+const model = loadGaitian(new URL('./gaitian.wasm', import.meta.url))
+
+// Linear light (1 = full) to a display colour, with a lift so dim sunset tiles show.
+const enc = c => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055)
+const hex = rgb => {
+  const peak = Math.max(...rgb)
+  if (peak <= 1e-6) return '000000'
+  const shown = Math.min(peak, 1) ** 0.45
+  return rgb.map(c => Math.round(Math.min(1, enc(Math.min(1, Math.max(0, c / peak)) * shown) * 0.9 + 0.08) * 255)
+    .toString(16).padStart(2, '0')).join('')
+}
+
+self.onmessage = async ({ data: job }) => {
+  const g = await model
+  g.setFaces(job.faces)
+  g.setSettings(job.settings)
+  const n = job.faces.length, G = g.groups, step = job.step
+  const samples = [], pwm = []
+  for (let m = 0; m < 1440; m += step) {
+    const s = g.sample(job.day, m)
+    let c = ''
+    for (let f = 0; f < n; f++) c += hex([s.rgb[3 * f], s.rgb[3 * f + 1], s.rgb[3 * f + 2]])
+    pwm.push(String.fromCharCode(...Array.from(s.levels, v => Math.round(v * 255))))
+    samples.push({ h: s.h, el: s.el, az: s.az, sun: s.sun, mA: s.mA, lit: s.lit, lm: s.lm,
+                   mean: s.mean, peak: s.peak, disc: s.disc, c })
+  }
+  self.postMessage({ id: job.id, day: { day: job.day, step, full_lm: g.fullLumens(), groups: GROUPS.slice(0, G), samples, pwm } })
+}
