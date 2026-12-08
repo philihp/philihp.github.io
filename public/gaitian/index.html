@@ -4,15 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>盖天说 sky day simulator</title>
+<script src="theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: an instrument panel, calm and exact, for watching one desert day pass.
    IDEA: a planetarium control desk: the dome seen from below, the sun dial, the channel strips.
    PICTURE: the 40-tile dome wireframe lit by the real firmware output, large.
-   COLOUR and TYPE: night indigo ground in both themes, sand accent, each LED strip in its own light; Archivo.
+   COLOUR and TYPE: paper ground in light mode, night indigo in dark mode (theme.js follows the site); the dome
+   itself stays a night disc in both, because it shows emitted light; sand accent, each LED strip in its own light; Archivo.
    LAYOUT: dome + readout first, the time slider under them, then the LED channel strips. */
-:root{color-scheme:dark;--bg:#0b1020;--panel:#121a30;--line:#26314f;--ink:#e9ecf5;--dim:#9aa3bd;--sand:#e8b86b}
+:root{color-scheme:light;--bg:#f7f5f0;--panel:#fff;--line:#d8dce7;--ink:#1a2033;--dim:#586178;--sand:#9a6512;
+  --g0:#6f86c6;--g1:#c98317;--g2:#dd6a12;--g3:#a88000;--g4:#d6352d;--g5:#1f9446;--g6:#355fe0;
+  --d0:#8e9cc4;--d1:#7286cf;--d2:#566fd0;--d3:#3f58c0;--d4:#2c429e}
+:root.dark{color-scheme:dark;--bg:#0b1020;--panel:#121a30;--line:#26314f;--ink:#e9ecf5;--dim:#9aa3bd;--sand:#e8b86b;
+  --g0:#dfe8ff;--g1:#ffcf8a;--g2:#ff9a3c;--g3:#f2b300;--g4:#ef4b43;--g5:#36c463;--g6:#4f7bff;
+  --d0:#fff;--d1:#c9d6ff;--d2:#9fb4ff;--d3:#7c95f0;--d4:#5c75d6}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1{font:800 clamp(28px,4.2vw,46px)/1.05 Archivo,sans-serif;font-stretch:112%;margin:0 0 6px;text-wrap:balance}
@@ -89,6 +96,8 @@ dt{color:var(--dim)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nu
 .slide input{flex:1;accent-color:var(--sand);height:44px}
 .jumps{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .note{color:var(--dim);font-size:13px;margin:8px 0 0}
+#pielegend i{box-shadow:0 0 0 1px var(--line)}
+.lab{fill:var(--dim)}
 </style>
 <section class="band time">
   <div class="slide">
@@ -162,7 +171,7 @@ function domeSvg() {
       return out;
     }).join('');
   })() : '';
-  const lab = (t, x, y) => `<text x="${x}" y="${y}" fill="#9aa3bd" font-size="14" text-anchor="middle" dominant-baseline="middle">${t}</text>`;
+  const lab = (t, x, y) => `<text class="lab" x="${x}" y="${y}" font-size="14" text-anchor="middle" dominant-baseline="middle">${t}</text>`;
   $('dome').innerHTML = `<svg viewBox="0 0 400 400" role="img" aria-label="Dome tiles at ${fmt(S.h)}"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#0a0f1d"/><line x1="0" y1="0" x2="0" y2="6" stroke="#26304a" stroke-width="2"/></pattern></defs><circle cx="${c}" cy="${c}" r="${R+1}" fill="#060a14" stroke="#34405f"/>${holes}${polys}${pieSvg}${sun}${lab('N',200,8)}${lab('S',200,394)}${lab('E',8,200)}${lab('W',392,200)}</svg>`;
 }
 
@@ -196,17 +205,17 @@ function chart(svg, values, peak, color, max, mark) {
   let area = `M${X(a)},${H}`, line = '';
   for (let k = a; k <= b; k++) { area += `L${X(k).toFixed(1)},${Y(values[k]).toFixed(1)}`; if (peak) line += `${k===a?'M':'L'}${X(k).toFixed(1)},${Y(peak[k]).toFixed(1)}`; }
   area += `L${X(b)},${H}Z`;
-  const cur = i >= a && i <= b ? `<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${H}" stroke="#e8b86b" stroke-width="1.5"/>` : '';
+  const cur = i >= a && i <= b ? `<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${H}" style="stroke:var(--sand)" stroke-width="1.5"/>` : '';
   const ticks = W > 520 ? Array.from({length: 25}, (_, h) => h).filter(h => { const k = h*60/day.step; return k >= a && k <= b && (b-a > 100 ? h % 3 === 0 : true); })
-    .map(h => `<line x1="${X(h*60/day.step)}" x2="${X(h*60/day.step)}" y1="0" y2="${H}" stroke="#26314f"/>`).join('') : '';
-  const dot = mark != null && mark >= a && mark <= b ? `<circle cx="${X(mark)}" cy="${Y(peak[mark])}" r="4.5" fill="${color}" stroke="#0b1020" stroke-width="2"/>` : '';
-  svg.innerHTML = `${ticks}<path d="${area}" fill="${color}" fill-opacity=".35"/>${line ? `<path d="${line}" fill="none" stroke="${color}" stroke-width="1.5"/>` : ''}${cur}${dot}`;
+    .map(h => `<line x1="${X(h*60/day.step)}" x2="${X(h*60/day.step)}" y1="0" y2="${H}" style="stroke:var(--line)"/>`).join('') : '';
+  const dot = mark != null && mark >= a && mark <= b ? `<circle cx="${X(mark)}" cy="${Y(peak[mark])}" r="4.5" style="fill:${color};stroke:var(--bg)" stroke-width="2"/>` : '';
+  svg.innerHTML = `${ticks}<path d="${area}" style="fill:${color}" fill-opacity=".35"/>${line ? `<path d="${line}" fill="none" style="stroke:${color}" stroke-width="1.5"/>` : ''}${cur}${dot}`;
 }
 
 function strips() {
   const s = day.samples;
-  const rows = [{name:'Intended sun', col:'#e8b86b', sun:true}].concat(day.groups.map((g, k) => ({name:g, col:GCOL[k], k})));
-  rows.splice(2, 0, {name:'Sun tile: each cool LED', col:'#dfe8ff', disc:true});
+  const rows = [{name:'Intended sun', col:'var(--sand)', sun:true}].concat(day.groups.map((g, k) => ({name:g, col:`var(--g${k})`, k})));
+  rows.splice(2, 0, {name:'Sun tile: each cool LED', col:'var(--g0)', disc:true});
   if (!$('strips').children.length)
     $('strips').innerHTML = rows.map((r, n) => `<div class="strip${r.sun ? ' sun' : ''}${r.disc ? ' disc' : ''}"><div class="n"><b style="background:${r.col}"></b>${r.name}</div><div class="fig"><svg id="f${n}"></svg></div><div class="v" id="v${n}"></div></div>`).join('');
   rows.forEach((r, n) => {
@@ -227,7 +236,7 @@ function strips() {
 }
 
 const DISC_NAMES = ['D10', 'D12', 'D2', 'D4', 'D7'];
-const DISC_COL = ['#ffffff', '#c9d6ff', '#9fb4ff', '#7c95f0', '#5c75d6'];
+const DISC_COL = DISC_NAMES.map((_, j) => `var(--d${j})`);
 function discChart(svg) {
   const W = svg.clientWidth, H = svg.clientHeight;
   if (!W || !H) return;
@@ -235,9 +244,9 @@ function discChart(svg) {
   const lines = DISC_NAMES.map((_, j) => {
     let d = '';
     for (let k = a; k <= b; k++) d += `${k===a?'M':'L'}${X(k).toFixed(1)},${Y(s[k].disc[j]).toFixed(1)}`;
-    return `<path d="${d}" fill="none" stroke="${DISC_COL[j]}" stroke-width="1.4"/>`;
+    return `<path d="${d}" fill="none" style="stroke:${DISC_COL[j]}" stroke-width="1.4"/>`;
   }).join('');
-  const cur = i >= a && i <= b ? `<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${H}" stroke="#e8b86b" stroke-width="1.5"/>` : '';
+  const cur = i >= a && i <= b ? `<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${H}" style="stroke:var(--sand)" stroke-width="1.5"/>` : '';
   svg.innerHTML = lines + cur;
 }
 
