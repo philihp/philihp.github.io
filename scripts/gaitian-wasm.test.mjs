@@ -43,3 +43,12 @@ test('the dome is dark at midnight', async () => {
   assert.equal(s.lit, 0)
   assert.equal(s.lm, 0)
 })
+
+test('the power supply limit caps the dome current and dims the light with it', async () => {
+  const noon = minutes(12)
+  const full = (await model({ budgetMilliamps: 20000 })).sample(SOLSTICE, noon)
+  const capped = (await model({ budgetMilliamps: 5000 })).sample(SOLSTICE, noon)
+  assert.ok(full.mA < 20000)
+  assert.ok(capped.mA <= 5000)
+  assert.ok(capped.lm < full.lm)
+})

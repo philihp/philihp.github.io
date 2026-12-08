@@ -35,6 +35,14 @@ export default function Simulator() {
           <input id="gt-gamma" type="range" min="1" max="3" step="0.1" defaultValue="2.5" aria-label="Perceptual gamma" />
           <b id="gt-gname">2.5</b>
         </label>
+        <label
+          className="gt-field"
+          title="The most current the power supply can give the dome. When the sky wants more, the firmware dims every LED by the same factor to stay under it. A 2V dome at full white needs about 12.2 A."
+        >
+          Power supply max
+          <input id="gt-psu" type="range" min="1" max="120" step="1" defaultValue="20" aria-label="Power supply maximum current in amperes" />
+          <b id="gt-psuname">20 A</b>
+        </label>
         <label className="gt-field">
           <input id="gt-pies" type="checkbox" className="gt-check" /> LED pies (PWM per LED type on every
           tile)

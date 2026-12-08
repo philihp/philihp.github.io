@@ -57,7 +57,7 @@ function readout() {
   $('az').textContent = S.az.toFixed(0) + '°';
   $('lit').textContent = S.lit + ' of ' + data.faces.length + ' tiles' + ((data.empty||[]).length ? ' (' + data.empty.length + ' facets empty)' : '');
   $('lm').textContent = Math.round(S.lm/DOME_MAX_LM*100) + '% of full';
-  $('ma').textContent = (S.mA/1000).toFixed(2) + ' A';
+  $('ma').textContent = (S.mA/1000).toFixed(2) + ' A of ' + settings.budgetMilliamps/1000 + ' A';
   const n = data.faces.length, per = Math.ceil(n/16);
   $('tiles').textContent = n;
   $('chains').textContent = `16 × up to ${per}`;
@@ -134,7 +134,7 @@ function pickDay(d) {
 // Ask the worker for one day of the current dome and settings; the newest request wins.
 let jobId = 0, pendingDay = null;
 function compute(d) {
-  const key = [freq, d, settings.kappa, settings.gamma].join('|');
+  const key = [freq, d, settings.kappa, settings.gamma, settings.budgetMilliamps].join('|');
   pendingDay = d;
   if (days[key]) return show(days[key]);
   const id = ++jobId;
@@ -198,6 +198,7 @@ function load(v) {
 $('v').addEventListener('input', e => load(+e.target.value));
 $('focus').addEventListener('input', e => { settings = { ...settings, kappa: +e.target.value }; $('kname').textContent = settings.kappa.toFixed(1); if (data) compute(pendingDay ?? 339); });
 $('gamma').addEventListener('input', e => { settings = { ...settings, gamma: +e.target.value }; $('gname').textContent = settings.gamma.toFixed(1); if (data) compute(pendingDay ?? 339); });
+$('psu').addEventListener('input', e => { settings = { ...settings, budgetMilliamps: +e.target.value * 1000 }; $('psuname').textContent = e.target.value + ' A'; if (data) compute(pendingDay ?? 339); });
 function loadPies() {
   if (!pies) { $('pielegend').hidden = true; return draw(); }
   $('pielegend').hidden = false;
