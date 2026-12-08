@@ -8,9 +8,10 @@ const DAYS = [{d:339,name:'Early December'},{d:172,name:'Summer solstice'},{d:80
 const GCOL = ['#dfe8ff','#ffcf8a','#ff9a3c','#f2b300','#ef4b43','#36c463','#4f7bff'];
 let TILE_MAX_LM = 99.7;  // a tile at full blast: all cool white plus part of the warm (from the data file)
 const CYCLE_US = 3.6;  // one DCLK cycle: 16 shifts into the 595s, latch, DCLK pulse
-let DOME_MAX_LM = 40*TILE_MAX_LM, freq = 2, focus = '', pies = false;
-const pwmCache = {};
-const cache = {};
+let DOME_MAX_LM = 40*TILE_MAX_LM, freq = 2, pies = false;
+let settings = { kappa: 1, gamma: 2.5, toleranceDuv: 0.004, fullPowerElevation: 30, budgetMilliamps: 20000, latitude: 29.1 };
+const geometry = {}, days = {};  // dome faces per frequency; computed days per dome, day and settings
+const worker = new Worker(new URL(`${BASE}sim-worker.mjs`, location.origin), { type: 'module' });
 const $ = id => root.querySelector('#gt-' + id);
 let data, day, i = 144, range = 'day', timer = null;
 
@@ -25,9 +26,9 @@ function domeSvg() {
   }).join('');
   const holes = (data.empty || []).map(f => `<polygon points="${f.map(v => P(v, R, c).map(n => n.toFixed(1)).join(',')).join(' ')}" fill="url(#gt-hatch)" stroke="#26304a" stroke-width="${Math.min(1, 6/freq + 0.2)}"/>`).join('');
   const sun = S.el > -1 ? (() => { const [x, y] = P([S.az, Math.max(S.el, 0)], R, c); return `<circle cx="${x}" cy="${y}" r="9" fill="#ffe7a8" stroke="#8a5a12" stroke-width="2"/>`; })() : '';
-  const pw = pies && pwmCache[freq + focus];
+  const pw = pies && day.pwm;
   const pieSvg = pw ? (() => {
-    const di = data.days.indexOf(day), bytes = atob(pw.days[di][i]), G = pw.groups;
+    const bytes = pw[i], G = day.groups.length;
     return data.faces.map((f, k) => {
       const pts = f.map(v => P(v, R, c));
       const [ax, ay] = pts[0], [bx, by] = pts[1], [cx2, cy2] = pts[2];
@@ -126,11 +127,41 @@ const draw = () => { domeSvg(); readout(); strips(); };
 const setI = k => { i = Math.max(0, Math.min(day.samples.length-1, k)); $('t').value = i; draw(); };
 
 function pickDay(d) {
-  day = data.days.find(x => x.day === d) || data.days[0];
-  $('t').max = day.samples.length - 1;
   root.querySelectorAll('#gt-days button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.d === d));
-  draw();
+  compute(d);
 }
+
+// Ask the worker for one day of the current dome and settings; the newest request wins.
+let jobId = 0, pendingDay = null;
+function compute(d) {
+  const key = [freq, d, settings.kappa, settings.gamma].join('|');
+  pendingDay = d;
+  if (days[key]) return show(days[key]);
+  const id = ++jobId;
+  $('vname').textContent = freq + 'V…';
+  worker.postMessage({ id, key, day: d, step: 5, faces: geometry[freq].tiles, settings });
+}
+// Each reply carries the key of its own request, so a late reply is cached under the
+// dome, day and settings it was computed for; only the newest request is shown.
+worker.onmessage = ({ data: r }) => {
+  if (!alive) return;
+  if (r.error) { $('vname').textContent = freq + 'V (did not load)'; return; }
+  days[r.key] = r.day;
+  if (r.id === jobId) show(r.day);
+};
+worker.onerror = () => { if (alive) $('vname').textContent = freq + 'V (did not load)'; };
+function show(dd) {
+  const h = day ? day.samples[i].h : null;
+  day = dd;
+  data.days = [dd];
+  TILE_MAX_LM = dd.full_lm; DOME_MAX_LM = data.faces.length * TILE_MAX_LM;
+  $('vname').textContent = freq + 'V';
+  $('t').max = day.samples.length - 1;
+  $('strips').innerHTML = '';
+  if (pies) loadPies(); else draw();
+  if (first) { first = false; jump('set'); setI(i - 12); } else if (h !== null) setI(Math.round(h * 60 / day.step));
+}
+let first = true;
 
 function jump(kind) {
   const s = day.samples;
@@ -158,30 +189,27 @@ ro.observe(root);
 
 function load(v) {
   freq = v;
-  $('vname').textContent = v + 'V';
-  const use = j => { data = j; TILE_MAX_LM = j.days[0].full_lm; DOME_MAX_LM = j.faces.length*TILE_MAX_LM; $('strips').innerHTML = ''; pickDay(day ? day.day : 339); if (pies) loadPies(); };
-  const key = v + focus, f = focus;
-  if (cache[key]) return use(cache[key]);
   $('vname').textContent = v + 'V…';
-  fetch(`${BASE}sky-v${key}.json`).then(r => r.json()).then(j => { if (!alive) return; cache[key] = j; if (freq === v && focus === f) { $('vname').textContent = v + 'V'; use(j); } })
-    .catch(() => { $('vname').textContent = v + 'V (did not load)'; });
+  const go = () => { if (!alive || freq !== v) return; data = { v, faces: geometry[v].tiles.map(f => f.v), empty: geometry[v].empty }; compute(pendingDay ?? 339); };
+  if (geometry[v]) return go();
+  fetch(`${BASE}faces-v${v}.json`).then(r => r.json()).then(j => { geometry[v] = j; go(); })
+    .catch(() => { if (alive) $('vname').textContent = v + 'V (did not load)'; });
 }
 $('v').addEventListener('input', e => load(+e.target.value));
-$('focus').addEventListener('change', e => { focus = e.target.value; load(freq); });
+$('focus').addEventListener('input', e => { settings = { ...settings, kappa: +e.target.value }; $('kname').textContent = settings.kappa.toFixed(1); if (data) compute(pendingDay ?? 339); });
+$('gamma').addEventListener('input', e => { settings = { ...settings, gamma: +e.target.value }; $('gname').textContent = settings.gamma.toFixed(1); if (data) compute(pendingDay ?? 339); });
 function loadPies() {
-  const key = freq + focus;
-  if (!pies) { $('pielegend').hidden = true; return domeSvg(); }
+  if (!pies) { $('pielegend').hidden = true; return draw(); }
   $('pielegend').hidden = false;
   $('pielegend').innerHTML = 'Each pie: one wedge per LED type, clockwise from the top. Wedge area = PWM duty; the full circle = 100 %. ' +
     day.groups.map((g, k) => `<span style="white-space:nowrap"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${GCOL[k]};margin:0 4px 0 10px"></i>${g}</span>`).join('');
-  if (pwmCache[key]) return domeSvg();
-  fetch(`${BASE}sky-v${key}-pwm.json`).then(r => r.json()).then(j => { if (!alive) return; pwmCache[key] = j; if (freq + focus === key) domeSvg(); });
+  draw();
 }
-$('pies').addEventListener('change', e => { pies = e.target.checked; loadPies(); });
-fetch(`${BASE}sky-v2.json`).then(r => r.json()).then(j => { if (!alive) return; cache['2'] = j; data = j; TILE_MAX_LM = j.days[0].full_lm; DOME_MAX_LM = j.faces.length*TILE_MAX_LM; pickDay(339); jump('set'); setI(i - 12); })
-  .catch(() => { $('dome').textContent = 'The day data did not load.'; });
+$('pies').addEventListener('change', e => { pies = e.target.checked; if (day) loadPies(); });
+load(2);
 return () => {
   alive = false
+  worker.terminate()
   if (timer) clearInterval(timer)
   ro.disconnect()
 }

@@ -58,8 +58,7 @@
   min-width: 0;
 }
 
-.gaitian button,
-.gaitian select {
+.gaitian button {
   font: inherit;
   color: var(--ink);
   background: var(--panel);
@@ -76,8 +75,7 @@
 }
 
 .gaitian button:focus-visible,
-.gaitian input:focus-visible,
-.gaitian select:focus-visible {
+.gaitian input:focus-visible {
   outline: 2px solid var(--sand);
   outline-offset: 2px;
 }

@@ -19,13 +19,21 @@ export default function Simulator() {
           <input id="gt-v" type="range" min="1" max="6" step="1" defaultValue="2" aria-label="Dome frequency" />
           <b id="gt-vname">2V</b>
         </label>
-        <label className="gt-field">
-          Sun focus
-          <select id="gt-focus" aria-label="Sun focus" defaultValue="">
-            <option value="-f0">0 (plain gradient)</option>
-            <option value="-f60">0.6</option>
-            <option value="">1 (default: full tiles near the sun)</option>
-          </select>
+        <label
+          className="gt-field"
+          title="κ (kappa): how tightly the dome's light gathers around the sun. 0 = the plain sky gradient; 1 = tiles near the sun at 100 %, the rest dark. The total light stays the same."
+        >
+          Sun focus κ
+          <input id="gt-focus" type="range" min="0" max="1" step="0.1" defaultValue="1" aria-label="Sun focus kappa" />
+          <b id="gt-kname">1.0</b>
+        </label>
+        <label
+          className="gt-field"
+          title="γ (gamma): sky level to light. 1 = the sky model's level is light; 2.5 = perceptual, darker in the morning and evening ramps. Full power stays full."
+        >
+          Gamma γ
+          <input id="gt-gamma" type="range" min="1" max="3" step="0.1" defaultValue="2.5" aria-label="Perceptual gamma" />
+          <b id="gt-gname">2.5</b>
         </label>
         <label className="gt-field">
           <input id="gt-pies" type="checkbox" className="gt-check" /> LED pies (PWM per LED type on every
@@ -95,7 +103,8 @@ export default function Simulator() {
         </div>
         <p className="gt-note">
           Model time: 12:00 is local solar noon at 29.1° N. LED colours are datasheet estimates until a
-          tile is measured.
+          tile is measured. Every moment is computed in your browser by the dome controller&apos;s own
+          firmware core, compiled to WebAssembly.
         </p>
       </div>
 
