@@ -1,6 +1,6 @@
 import { useMDXComponents } from '../../../mdx-components'
 import ToyNav from '../toy-nav'
-import SimulatorFrame from './frame'
+import Simulator from './simulator'
 
 export const metadata = {
   title: '盖天说 Sky Dome Simulator',
@@ -21,10 +21,7 @@ export default function GaitianPage() {
         mixer as the dome&apos;s controller firmware. Drag the time to watch the sun cross the
         dome, and see how hard each kind of LED is driven.
       </p>
-      <SimulatorFrame src="/gaitian/index.html" title="盖天说 sky day simulator" />
-      <p>
-        <a href="/gaitian/index.html">Open the simulator on its own page →</a>
-      </p>
+      <Simulator />
     </Wrapper>
   )
 }

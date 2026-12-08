@@ -1,0 +1,341 @@
+/*
+ * 盖天说 sky day simulator, in the site layout. It uses the site's font and the
+ * site's light and dark mode (the `dark` class on <html>). The dome disc stays a
+ * night sky in both modes, because it shows emitted light. Container queries
+ * fit the layout to the content column.
+ */
+.gaitian {
+  container-type: inline-size;
+  --panel: #f8fafc;
+  --line: #e2e8f0;
+  --ink: #1e293b;
+  --dim: #64748b;
+  --sand: #9a6512;
+  --g0: #6f86c6;
+  --g1: #c98317;
+  --g2: #dd6a12;
+  --g3: #a88000;
+  --g4: #d6352d;
+  --g5: #1f9446;
+  --g6: #355fe0;
+  --d0: #8e9cc4;
+  --d1: #7286cf;
+  --d2: #566fd0;
+  --d3: #3f58c0;
+  --d4: #2c429e;
+  --bg: #fff;
+  margin: 1.5rem 0;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.dark .gaitian {
+  --panel: #1e293b;
+  --line: #334155;
+  --ink: #e2e8f0;
+  --dim: #94a3b8;
+  --sand: #e8b86b;
+  --g0: #dfe8ff;
+  --g1: #ffcf8a;
+  --g2: #ff9a3c;
+  --g3: #f2b300;
+  --g4: #ef4b43;
+  --g5: #36c463;
+  --g6: #4f7bff;
+  --d0: #fff;
+  --d1: #c9d6ff;
+  --d2: #9fb4ff;
+  --d3: #7c95f0;
+  --d4: #5c75d6;
+  --bg: #111;
+}
+
+.gaitian *,
+.gaitian *::before,
+.gaitian *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.gaitian button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.gaitian button[aria-pressed='true'] {
+  border-color: var(--sand);
+  color: var(--sand);
+}
+
+.gaitian button:focus-visible,
+.gaitian input:focus-visible {
+  outline: 2px solid var(--sand);
+  outline-offset: 2px;
+}
+
+.gaitian input[type='range'],
+.gaitian .gt-check {
+  accent-color: var(--sand);
+}
+
+.gaitian .gt-note {
+  color: var(--dim);
+  font-size: 13px;
+  margin: 8px 0 0;
+}
+
+.gaitian .gt-note i {
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+/* Controls */
+.gaitian .gt-controls {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.gaitian .gt-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gaitian .gt-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--dim);
+}
+
+.gaitian .gt-field input[type='range'] {
+  width: 180px;
+  height: 36px;
+}
+
+.gaitian .gt-field b {
+  color: var(--ink);
+  font-weight: 700;
+  min-width: 2.5em;
+}
+
+.gaitian .gt-check {
+  width: 18px;
+  height: 18px;
+}
+
+/* Dome and readout */
+.gaitian .gt-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.gaitian .gt-dome {
+  aspect-ratio: 1;
+  width: 100%;
+}
+
+.gaitian .gt-dome svg {
+  width: 100%;
+  height: 100%;
+}
+
+.gaitian .lab {
+  fill: var(--dim);
+}
+
+.gaitian .gt-read {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+}
+
+.gaitian .gt-meter {
+  width: 40px;
+  height: 220px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.gaitian .gt-meter i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(#ffe7a8, var(--sand));
+  transition: height 0.15s;
+}
+
+.gaitian .gt-big {
+  font-size: clamp(36px, 8cqi, 56px);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--sand);
+  font-variant-numeric: tabular-nums;
+}
+
+.gaitian .gt-cap {
+  color: var(--dim);
+  font-size: 13px;
+  margin: 4px 0 12px;
+}
+
+.gaitian dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.gaitian dt {
+  color: var(--dim);
+}
+
+.gaitian dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Time slider */
+.gaitian .gt-time {
+  margin-top: 20px;
+}
+
+.gaitian .gt-slide {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.gaitian .gt-slide input {
+  flex: 1;
+  height: 40px;
+}
+
+.gaitian .gt-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.gaitian .gt-jumps .gt-buttons {
+  margin-left: auto;
+}
+
+/* LED channel strips */
+.gaitian .gt-charts {
+  margin-top: 28px;
+}
+
+.gaitian .gt-charts h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.gaitian .gt-charts .gt-note {
+  margin: 0 0 8px;
+}
+
+.gaitian .strip {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) 130px;
+  gap: 10px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 6px 0;
+}
+
+.gaitian .strip .n {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gaitian .strip .n b {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.gaitian .strip .v {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.gaitian .strip .v small {
+  display: block;
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.gaitian .fig {
+  position: relative;
+  height: 56px;
+}
+
+.gaitian .fig > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gaitian .strip.sun .fig {
+  height: 96px;
+}
+
+.gaitian .strip.disc .fig {
+  height: 84px;
+}
+
+@container (max-width: 640px) {
+  .gaitian .gt-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gaitian .gt-meter {
+    height: 180px;
+  }
+
+  .gaitian .strip {
+    grid-template-columns: minmax(0, 1fr) 120px;
+  }
+
+  .gaitian .strip .v {
+    white-space: normal;
+  }
+
+  .gaitian .strip .n {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gaitian *,
+  .gaitian *::before,
+  .gaitian *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
