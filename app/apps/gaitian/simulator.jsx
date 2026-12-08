@@ -1,0 +1,117 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+import { mount } from './sky'
+import './simulator.css'
+
+// The 盖天说 sky day simulator, drawn in the page with the site's layout and theme.
+// sky.js fills the elements that have a gt- id; this component only gives the markup.
+export default function Simulator() {
+  const ref = useRef(null)
+  useEffect(() => mount(ref.current), [])
+
+  return (
+    <div ref={ref} className="gaitian not-prose">
+      <div className="gt-controls">
+        <div className="gt-buttons" id="gt-days" role="group" aria-label="Day of the year" />
+        <label className="gt-field">
+          Dome
+          <input id="gt-v" type="range" min="1" max="6" step="1" defaultValue="2" aria-label="Dome frequency" />
+          <b id="gt-vname">2V</b>
+        </label>
+        <label className="gt-field">
+          Sun focus
+          <select id="gt-focus" aria-label="Sun focus" defaultValue="">
+            <option value="-f0">0 (plain gradient)</option>
+            <option value="-f60">0.6</option>
+            <option value="">1 (default: full tiles near the sun)</option>
+          </select>
+        </label>
+        <label className="gt-field">
+          <input id="gt-pies" type="checkbox" className="gt-check" /> LED pies (PWM per LED type on every
+          tile)
+        </label>
+      </div>
+
+      <div className="gt-main">
+        <div>
+          <div className="gt-dome" id="gt-dome" aria-label="Dome seen from below" />
+          <p className="gt-note" id="gt-pielegend" hidden />
+        </div>
+        <div className="gt-read">
+          <div className="gt-meter" aria-hidden="true">
+            <i id="gt-meter" />
+          </div>
+          <div>
+            <div className="gt-big" id="gt-sunpct">0%</div>
+            <div className="gt-cap">
+              intended sun brightness
+              <br />
+              (100% = full power, from 30° sun elevation)
+            </div>
+            <dl>
+              <dt>Model time</dt>
+              <dd id="gt-clock">00:00</dd>
+              <dt>Sun elevation</dt>
+              <dd id="gt-el" />
+              <dt>Sun azimuth</dt>
+              <dd id="gt-az" />
+              <dt>Tiles lit</dt>
+              <dd id="gt-lit" />
+              <dt>Dome light</dt>
+              <dd id="gt-lm" />
+              <dt>Dome current</dt>
+              <dd id="gt-ma" />
+              <dt>Tiles</dt>
+              <dd id="gt-tiles" />
+              <dt>Chains</dt>
+              <dd id="gt-chains" />
+              <dt>Frame time</dt>
+              <dd id="gt-ftime" />
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div className="gt-time">
+        <div className="gt-slide">
+          <button id="gt-play" type="button" aria-label="Play the day">
+            Play
+          </button>
+          <input id="gt-t" type="range" min="0" max="287" defaultValue="144" step="1" aria-label="Time of day" />
+        </div>
+        <div className="gt-jumps">
+          {[
+            ['rise', 'Sunrise'],
+            ['noon', 'Noon'],
+            ['set', 'Sunset'],
+            ['dusk', 'End of twilight']
+          ].map(([jump, label]) => (
+            <button key={jump} type="button" data-jump={jump}>
+              {label}
+            </button>
+          ))}
+          <span className="gt-buttons" role="group" aria-label="Chart range" id="gt-ranges" />
+        </div>
+        <p className="gt-note">
+          Model time: 12:00 is local solar noon at 29.1° N. LED colours are datasheet estimates until a
+          tile is measured.
+        </p>
+      </div>
+
+      <div className="gt-charts">
+        <h3>LED channels across the day</h3>
+        <p className="gt-note">
+          100% is full blast: the brightest near-5000 K white a tile can make (the white may move by up to
+          0.004 duv for more light). The dome is at 100% whenever the sun is 30° or higher. Filled: average
+          PWM of this kind of LED over all tiles. Line: the single brightest LED of this kind anywhere on
+          the dome at that moment. On the sun&apos;s tile the five cool LEDs are driven one by one (the LEDs
+          nearest the sun take more, for a sun disc), shown in their own row; every other kind shares one
+          value per tile. The dot marks when that LED kind is at its brightest for the day. Green and blue
+          stop at 70% (heat cap).
+        </p>
+        <div id="gt-strips" />
+      </div>
+    </div>
+  )
+}
