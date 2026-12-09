@@ -1,6 +1,7 @@
 // Runs the dome firmware's core (gaitian.wasm) off the main thread and returns one
 // whole day in the shape the page draws: samples with colours, plus PWM bytes per tile.
 import { loadGaitian } from './gaitian.mjs'
+import { sampleSupplies } from './power.mjs'
 
 const GROUPS = ['cool 5000 K', 'warm 2900 K', 'ember 1800 K', 'amber', 'red', 'green', 'blue']
 const model = loadGaitian(new URL('./gaitian.wasm', import.meta.url))
@@ -31,16 +32,18 @@ async function run() {
   let g
   try { g = await model } catch (e) { self.postMessage({ id: job.id, error: String(e) }); return }
   g.setFaces(job.faces)
-  g.setSettings(job.settings)
+  const supplies = job.supplies ?? 1
+  const sample = sampleSupplies(g, job.faces, supplies, job.settings)
   const n = job.faces.length, G = g.groups, step = job.step
   const samples = [], pwm = []
   for (let m = 0; m < 1440; m += step) {
-    const s = g.sample(job.day, m)
+    const s = sample(job.day, m)
     let c = ''
     for (let f = 0; f < n; f++) c += hex([s.rgb[3 * f], s.rgb[3 * f + 1], s.rgb[3 * f + 2]])
     pwm.push(String.fromCharCode(...Array.from(s.levels, v => Math.round(v * 255))))
     samples.push({ h: s.h, el: s.el, az: s.az, sun: s.sun, mA: s.mA, lit: s.lit, lm: s.lm,
-                   mean: s.mean, peak: s.peak, disc: s.disc, c })
+                   mean: s.mean, peak: s.peak, disc: s.disc, c,
+                   supplies: s.supplies.map(x => [x.mA, x.need]) })
   }
-  self.postMessage({ id: job.id, key: job.key, day: { day: job.day, step, full_lm: g.fullLumens(), groups: GROUPS.slice(0, G), samples, pwm } })
+  self.postMessage({ id: job.id, key: job.key, day: { day: job.day, step, supplies, full_lm: g.fullLumens(), groups: GROUPS.slice(0, G), samples, pwm } })
 }
