@@ -1,5 +1,8 @@
 // The 盖天说 sky day simulator: draws the dome, the readout and the LED channel strips
 // into the markup that simulator.jsx renders. mount() returns a function that stops it.
+// power.mjs is also served to the worker as-is; one source for the supply groups.
+import { CONTROLLERS, SUPPLY_GROUPS, snapSupplies } from '../../../public/gaitian/power.mjs'
+
 const BASE = '/gaitian/'
 
 export function mount(root) {
@@ -13,6 +16,7 @@ let settings = { kappa: 1, gamma: 2.5, toleranceDuv: 0.004, fullPowerElevation: 
 const geometry = {}, days = {};  // dome faces per frequency; computed days per dome, day and settings
 const worker = new Worker(new URL(`${BASE}sim-worker.mjs`, location.origin), { type: 'module' });
 const $ = id => root.querySelector('#gt-' + id);
+let supplies = 1
 let data, day, i = 144, range = 'day', timer = null;
 
 const fmt = h => { const m = Math.round(h*60) % 1440; return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); };
@@ -57,7 +61,12 @@ function readout() {
   $('az').textContent = S.az.toFixed(0) + '°';
   $('lit').textContent = S.lit + ' of ' + data.faces.length + ' tiles' + ((data.empty||[]).length ? ' (' + data.empty.length + ' facets empty)' : '');
   $('lm').textContent = Math.round(S.lm/DOME_MAX_LM*100) + '% of full';
-  $('ma').textContent = (S.mA/1000).toFixed(2) + ' A of ' + settings.budgetMilliamps/1000 + ' A';
+  const cap = settings.budgetMilliamps/1000;
+  $('ma').textContent = (S.mA/1000).toFixed(2) + ' A of ' + (cap*day.supplies) + ' A';
+  $('supplies').innerHTML = S.supplies.map(([mA, need], k) => {
+    const names = SUPPLY_GROUPS[day.supplies][k].map(c => CONTROLLERS[c]).join(' + ');
+    return `<span>${names}: ${(mA/1000).toFixed(2)} of ${cap} A${need > mA + 0.5 ? ` <small>(dimmed, wants ${(need/1000).toFixed(2)} A)</small>` : ''}</span>`;
+  }).join('<br>');
   const n = data.faces.length, per = Math.ceil(n/16);
   $('tiles').textContent = n;
   $('chains').textContent = `16 × up to ${per}`;
@@ -134,12 +143,12 @@ function pickDay(d) {
 // Ask the worker for one day of the current dome and settings; the newest request wins.
 let jobId = 0, pendingDay = null;
 function compute(d) {
-  const key = [freq, d, settings.kappa, settings.gamma, settings.budgetMilliamps].join('|');
+  const key = [freq, d, settings.kappa, settings.gamma, settings.budgetMilliamps, supplies].join('|');
   pendingDay = d;
   if (days[key]) return show(days[key]);
   const id = ++jobId;
   $('vname').textContent = freq + 'V…';
-  worker.postMessage({ id, key, day: d, step: 5, faces: geometry[freq].tiles, settings });
+  worker.postMessage({ id, key, day: d, step: 5, faces: geometry[freq].tiles, settings, supplies });
 }
 // Each reply carries the key of its own request, so a late reply is cached under the
 // dome, day and settings it was computed for; only the newest request is shown.
@@ -198,6 +207,14 @@ function load(v) {
 $('v').addEventListener('input', e => load(+e.target.value));
 $('focus').addEventListener('input', e => { settings = { ...settings, kappa: +e.target.value }; $('kname').textContent = settings.kappa.toFixed(1); if (data) compute(pendingDay ?? 339); });
 $('gamma').addEventListener('input', e => { settings = { ...settings, gamma: +e.target.value }; $('gname').textContent = settings.gamma.toFixed(1); if (data) compute(pendingDay ?? 339); });
+// Allowed supply counts: 1, 2, 3 and 5. The slider has a place for 4 so the stops are
+// evenly spaced by count, but a move onto 4 goes on to the next allowed count.
+$('supplies-n').addEventListener('input', e => {
+  supplies = snapSupplies(+e.target.value, supplies);
+  e.target.value = supplies;
+  $('suppliesname').textContent = String(supplies);
+  if (data) compute(pendingDay ?? 339);
+});
 $('psu').addEventListener('input', e => { settings = { ...settings, budgetMilliamps: +e.target.value * 1000 }; $('psuname').textContent = e.target.value + ' A'; if (data) compute(pendingDay ?? 339); });
 function loadPies() {
   if (!pies) { $('pielegend').hidden = true; return draw(); }

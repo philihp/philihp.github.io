@@ -37,11 +37,33 @@ export default function Simulator() {
         </label>
         <label
           className="gt-field"
-          title="The most current the power supply can give the dome. When the sky wants more, the firmware dims every LED by the same factor to stay under it. A 2V dome at full white needs about 12.2 A."
+          title="The most current one power supply can give. When the controllers on a supply want more, the firmware dims every LED on that supply by the same factor to stay under it. A 2V dome at full white needs about 12.2 A."
         >
-          Power supply max
-          <input id="gt-psu" type="range" min="1" max="120" step="1" defaultValue="20" aria-label="Power supply maximum current in amperes" />
+          Power supply max (each)
+          <input id="gt-psu" type="range" min="1" max="120" step="1" defaultValue="20" aria-label="Maximum current of each power supply in amperes" />
           <b id="gt-psuname">20 A</b>
+        </label>
+        <label
+          className="gt-field"
+          title="How many power supplies feed the dome's 5 controllers. Each supply has the maximum above. With 5, each controller has its own. With 3, two pairs of controllers on opposite sides of the sky share a supply, so a pair is dimmed only when the sun lights both sides, near midday. With 2, one supply feeds 3 controllers and one feeds 2. With 1, one supply feeds the whole dome. 4 is not an option."
+        >
+          Power supplies
+          <input
+            id="gt-supplies-n"
+            type="range"
+            min="1"
+            max="5"
+            step="1"
+            defaultValue="1"
+            list="gt-supply-stops"
+            aria-label="Number of power supplies: 1, 2, 3 or 5"
+          />
+          <datalist id="gt-supply-stops">
+            {[1, 2, 3, 5].map(n => (
+              <option key={n} value={n} />
+            ))}
+          </datalist>
+          <b id="gt-suppliesname">1</b>
         </label>
         <label className="gt-field">
           <input id="gt-pies" type="checkbox" className="gt-check" /> LED pies (PWM per LED type on every
@@ -78,6 +100,8 @@ export default function Simulator() {
               <dd id="gt-lm" />
               <dt>Dome current</dt>
               <dd id="gt-ma" />
+              <dt>Supplies</dt>
+              <dd id="gt-supplies" />
               <dt>Tiles</dt>
               <dd id="gt-tiles" />
               <dt>Chains</dt>
