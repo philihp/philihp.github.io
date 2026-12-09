@@ -3,7 +3,7 @@
 // three or five power supplies feed the controllers; each supply has its own current
 // budget and is shared by the controllers in its group.
 //
-// The firmware core (gaitian.wasm) has one budget for the whole dome. To give each
+// The firmware core (skydome.wasm) has one budget for the whole dome. To give each
 // supply its own budget, this module asks the core for the sky with no budget, finds
 // the current of each supply, and asks the core again with a smaller dome budget for
 // each supply that is over its budget. The core dims every LED by the same factor, so a
@@ -75,7 +75,7 @@ export const supplyFactors = (currents, budget) => currents.map(I => (I > budget
 // Luminance of a linear RGB colour; used only to share the dome lumens over the tiles.
 const luma = (rgb, f) => 0.2126 * rgb[3 * f] + 0.7152 * rgb[3 * f + 1] + 0.0722 * rgb[3 * f + 2]
 
-// One moment, with each supply under its own budget. g: a model from loadGaitian with
+// One moment, with each supply under its own budget. g: a model from loadSkydome with
 // faces already set. Returns the shape of g.sample, plus supplies: [{ need, mA, factor }].
 export const sampleSupplies = (g, faces, count, settings) => {
   const supplyOf = supplyOfTiles(faces, count)

@@ -7,10 +7,13 @@
     "node": "26.x"
   },
   "scripts": {
+    "predev": "node scripts/copy-skydome.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/copy-skydome.mjs",
     "build": "next build",
     "postbuild": "node scripts/build-search-index.mjs",
     "start": "next start",
+    "pretest": "node scripts/copy-skydome.mjs",
     "test": "node --test \"scripts/**/*.test.mjs\"",
     "convert": "node scripts/convert-posts.mjs",
     "sync-documents": "node scripts/sync-documents.mjs"
@@ -21,7 +24,8 @@
     "nextra": "^4.6.1",
     "nextra-theme-blog": "^4.6.1",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "skydome": "github:philihp/skydome#b5a8a33b6437e1ba79505791cf37f31dae996c56"
   },
   "devDependencies": {
     "gray-matter": "^4.0.3",

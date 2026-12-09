@@ -24,3 +24,7 @@ yarn-error.log*
 .env*.local
 .vercel
 *.tsbuildinfo
+
+# sky dome core, copied from the skydome package (scripts/copy-skydome.mjs)
+/public/gaitian/skydome.mjs
+/public/gaitian/skydome.wasm

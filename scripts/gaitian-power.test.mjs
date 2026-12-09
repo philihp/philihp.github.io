@@ -3,20 +3,20 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { loadGaitian } from '../public/gaitian/gaitian.mjs'
+import { loadSkydome } from 'skydome'
 import {
   SUPPLY_GROUPS, SUPPLY_COUNTS, controllerOf, supplyOfTiles, snapSupplies, sampleSupplies,
 } from '../public/gaitian/power.mjs'
 
 const read = path => fs.readFileSync(new URL(path, import.meta.url))
 const tilesOf = v => JSON.parse(read(`../public/gaitian/faces-v${v}.json`)).tiles
-const wasm = read('../public/gaitian/gaitian.wasm')
+const wasm = fs.readFileSync(new URL(import.meta.resolve('skydome/skydome.wasm')))
 const SOLSTICE = 172
 const NOON = 12 * 60
 const LATE = 17 * 60
 const settings = { kappa: 1, gamma: 2.5, budgetMilliamps: 2000 }
 const model = async faces => {
-  const g = await loadGaitian(wasm)
+  const g = await loadSkydome(wasm)
   g.setFaces(faces)
   return g
 }
