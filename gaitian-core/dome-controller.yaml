@@ -1,0 +1,374 @@
+# 盖天说 dome controller, Rev B (WT32-ETH01, mounted upside down).
+# Pin facts come from the routed board (2026-12-04); see the firmware design doc.
+
+esphome:
+  name: dome-controller
+  friendly_name: 盖天说 dome
+  on_boot:
+    priority: 600
+    then:
+      # Fans start at full speed during reset (IO3 and IO5 are pulled up); calm them early.
+      - fan.turn_on: { id: fan1, speed: 30 }
+      - fan.turn_on: { id: fan2, speed: 30 }
+
+esp32:
+  board: wt32-eth01
+  framework:
+    type: esp-idf
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [gaitian_dome]
+
+# UART0's pins carry SR_LATCH (IO1) and fan 2 PWM (IO3): no serial console.
+# Logs go over the network.
+logger:
+  baud_rate: 0
+
+api:
+ota:
+  - platform: esphome
+
+ethernet:
+  type: LAN8720
+  mdc_pin: GPIO23
+  mdio_pin: GPIO18
+  clk:
+    pin: GPIO0
+    mode: CLK_EXT_IN
+  phy_addr: 1
+  power_pin: GPIO16
+
+time:
+  - platform: homeassistant
+    id: ha_time
+    timezone: Etc/UTC
+  - platform: sntp
+    id: sntp_time
+    timezone: Etc/UTC
+
+i2c:
+  - id: bus_a        # internal: OLED, TCA9534, Qwiic A
+    sda: GPIO32
+    scl: GPIO33
+    frequency: 400kHz
+  - id: bus_b        # external: Qwiic B
+    sda: GPIO4
+    scl: GPIO17
+    frequency: 100kHz
+
+# U9 TCA9534 at 0x20 (register-compatible with the PCA9554 driver).
+pca9554:
+  - id: tca
+    i2c_id: bus_a
+    address: 0x20
+
+gaitian_dome:
+  id: dome
+  time_id: ha_time
+  heat_peak_sensor: heat_peak
+  latitude: 29.1          # Hermosillo, as packages/saguaro.yaml
+  current_budget: 20A     # the whole dome; set to the power supply's rating
+
+sensor:
+  # Model noon for the saguaro: minutes after midnight UTC (packages/saguaro.yaml).
+  - platform: homeassistant
+    id: heat_peak
+    entity_id: sensor.study_daily_heat_peak
+
+  - platform: template
+    name: Sun elevation
+    unit_of_measurement: "°"
+    accuracy_decimals: 2
+    update_interval: 60s
+    lambda: return id(dome).sun_elevation();
+  - platform: template
+    name: Sun azimuth
+    unit_of_measurement: "°"
+    accuracy_decimals: 1
+    update_interval: 60s
+    lambda: return id(dome).sun_azimuth();
+  - platform: template
+    name: Dome current
+    unit_of_measurement: A
+    device_class: current
+    accuracy_decimals: 2
+    update_interval: 10s
+    lambda: return id(dome).milliamps() / 1000.0;
+  - platform: template
+    name: Mapped tiles
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: return id(dome).mapped_tiles();
+  - platform: template
+    name: Lit tiles
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: return id(dome).lit_tiles();
+
+  - platform: aht10
+    variant: AHT20
+    i2c_id: bus_a
+    temperature: { name: Internal temperature, id: t_int }
+    humidity: { name: Internal humidity }
+    update_interval: 30s
+  - platform: aht10
+    variant: AHT20
+    i2c_id: bus_b
+    temperature: { name: External temperature }
+    humidity: { name: External humidity }
+    update_interval: 30s
+
+  # Fan tach: 2 pulses per revolution.
+  - platform: pulse_counter
+    pin: { number: GPIO35, mode: INPUT }
+    name: Fan 1 speed
+    id: fan1_rpm
+    unit_of_measurement: rpm
+    filters: [ { multiply: 0.5 } ]
+    update_interval: 10s
+  - platform: pulse_counter
+    pin: { number: GPIO39, mode: INPUT }
+    name: Fan 2 speed
+    id: fan2_rpm
+    unit_of_measurement: rpm
+    filters: [ { multiply: 0.5 } ]
+    update_interval: 10s
+
+  # D-pad resistor ladder: W 0.43 V, N 0.93 V, S 1.49 V, E 1.98 V, idle 3.3 V.
+  - platform: adc
+    pin: GPIO36
+    id: dpad_v
+    attenuation: 12db
+    update_interval: 20ms
+    internal: true
+    filters: [ { median: { window_size: 3, send_every: 1 } } ]
+
+binary_sensor:
+  # In map mode the D-pad answers the map questions; otherwise it runs the menus.
+  - platform: template
+    id: key_w
+    lambda: return id(dpad_v).state > 0.10 && id(dpad_v).state < 0.68;
+    filters: [ { delayed_on: 30ms } ]
+    on_press:
+      - lambda: id(dome).map_key('W');
+  - platform: template
+    id: key_n
+    lambda: return id(dpad_v).state >= 0.68 && id(dpad_v).state < 1.21;
+    filters: [ { delayed_on: 30ms } ]
+    on_press:
+      - if:
+          condition: { lambda: 'return id(dome_mode).active_index() == 5;' }
+          then: [ { lambda: "id(dome).map_key('N');" } ]
+          else: [ { display.page.show_previous: oled } ]
+  - platform: template
+    id: key_s
+    lambda: return id(dpad_v).state >= 1.21 && id(dpad_v).state < 1.73;
+    filters: [ { delayed_on: 30ms } ]
+    on_press:
+      - if:
+          condition: { lambda: 'return id(dome_mode).active_index() == 5;' }
+          then: [ { lambda: "id(dome).map_key('S');" } ]
+          else: [ { display.page.show_next: oled } ]
+  - platform: template
+    id: key_e
+    lambda: return id(dpad_v).state >= 1.73 && id(dpad_v).state < 2.60;
+    filters: [ { delayed_on: 30ms } ]
+    on_press:
+      - if:
+          condition: { lambda: 'return id(dome_mode).active_index() == 5;' }
+          then: [ { lambda: "id(dome).map_key('E');" } ]
+          else: [ { select.next: dome_mode } ]
+
+  - platform: gpio
+    name: USB fault
+    device_class: problem
+    pin: { pca9554: tca, number: 3, mode: INPUT, inverted: true }
+
+button:
+  - platform: template
+    name: Clear tile map
+    entity_category: config
+    on_press:
+      - lambda: id(dome).clear_map();
+
+switch:
+  - platform: gpio
+    name: USB power
+    id: usb_power
+    pin: { pca9554: tca, number: 1, mode: OUTPUT }
+    restore_mode: RESTORE_DEFAULT_OFF
+
+output:
+  # Status LED D4 (common anode to 3V3): an output low lights its colour.
+  - platform: gpio
+    id: led_red
+    pin: { pca9554: tca, number: 4, mode: OUTPUT, inverted: true }
+  - platform: gpio
+    id: led_green
+    pin: { pca9554: tca, number: 5, mode: OUTPUT, inverted: true }
+  # Unused TCA9534 pins: outputs, low, so they do not float.
+  - platform: gpio
+    id: tca_p0
+    pin: { pca9554: tca, number: 0, mode: OUTPUT }
+  - platform: gpio
+    id: tca_p2
+    pin: { pca9554: tca, number: 2, mode: OUTPUT }
+  - platform: gpio
+    id: tca_p6
+    pin: { pca9554: tca, number: 6, mode: OUTPUT }
+  - platform: gpio
+    id: tca_p7
+    pin: { pca9554: tca, number: 7, mode: OUTPUT }
+
+  # Fans: 25 kHz PWM through a 2N7002, which inverts.
+  - platform: ledc
+    id: fan1_pwm
+    pin: GPIO5
+    frequency: 25kHz
+    inverted: true
+  - platform: ledc
+    id: fan2_pwm
+    pin: GPIO3
+    frequency: 25kHz
+    inverted: true
+
+fan:
+  - platform: speed
+    id: fan1
+    name: Fan 1
+    output: fan1_pwm
+  - platform: speed
+    id: fan2
+    name: Fan 2
+    output: fan2_pwm
+
+select:
+  - platform: template
+    id: dome_mode
+    name: Mode
+    options: ["Sky", "Sky, shifted", "Manual", "Test", "Off", "Map", "Map codes"]
+    initial_option: "Sky"
+    optimistic: true
+    restore_value: true
+    on_value:
+      - lambda: id(dome).set_mode_index(i);  # option order matters
+      - if:
+          condition: { lambda: 'return i == 5 || i == 6;' }
+          then: [ { display.page.show: page_map } ]
+          else: [ { display.page.show: page_status } ]
+
+number:
+  - platform: template
+    name: Brightness
+    min_value: 0
+    max_value: 100
+    step: 1
+    initial_value: 100
+    unit_of_measurement: "%"
+    optimistic: true
+    restore_value: true
+    on_value:
+      - lambda: id(dome).set_brightness(x / 100.0f);
+  - platform: template
+    name: Kappa (sun focus)
+    icon: mdi:white-balance-sunny
+    min_value: 0
+    max_value: 100
+    step: 5
+    initial_value: 100
+    unit_of_measurement: "%"
+    optimistic: true
+    restore_value: true
+    on_value:
+      - lambda: id(dome).set_kappa(x / 100.0f);
+  - platform: template
+    name: Perceptual gamma
+    icon: mdi:gamma
+    min_value: 1.0
+    max_value: 3.0
+    step: 0.05
+    initial_value: 2.5
+    optimistic: true
+    restore_value: true
+    on_value:
+      - lambda: id(dome).set_perceptual_gamma(x);
+  - platform: template
+    name: White tolerance
+    icon: mdi:palette
+    # How far (CIE 1960 duv, x 1000) a tile's colour may move toward more light.
+    # 4 = 0.004, about +9 % at 5000 K; a tint starts to show near 3-4.
+    min_value: 0
+    max_value: 10
+    step: 0.5
+    initial_value: 4
+    optimistic: true
+    restore_value: true
+    on_value:
+      - lambda: id(dome).set_white_tolerance(x / 1000.0f);
+  - platform: template
+    name: Time offset
+    min_value: -12
+    max_value: 12
+    step: 0.25
+    initial_value: 0
+    unit_of_measurement: h
+    optimistic: true
+    on_value:
+      - lambda: id(dome).set_time_offset_hours(x);
+  - platform: template
+    name: Time scale
+    min_value: 1
+    max_value: 720
+    step: 1
+    initial_value: 1
+    optimistic: true
+    on_value:
+      - lambda: id(dome).set_time_scale(x);
+
+interval:
+  # Status LED D4: green = running with time; red = a fault; both = no time yet.
+  - interval: 1s
+    then:
+      - lambda: |-
+          const bool fault = (id(fan1_rpm).has_state() && id(fan1_rpm).state < 100 && id(fan1).state) ||
+                             (id(fan2_rpm).has_state() && id(fan2_rpm).state < 100 && id(fan2).state);
+          const bool time_ok = id(dome).has_time();
+          if (fault) { id(led_red).turn_on(); id(led_green).turn_off(); }
+          else if (!time_ok) { id(led_red).turn_on(); id(led_green).turn_on(); }
+          else { id(led_red).turn_off(); id(led_green).turn_on(); }
+
+font:
+  - file: "gfonts://Roboto"
+    id: small
+    size: 10
+
+display:
+  - platform: ssd1306_i2c
+    id: oled
+    i2c_id: bus_a
+    model: SSD1306_128X64
+    address: 0x3C
+    pages:
+      - id: page_status
+        lambda: |-
+          it.printf(0, 0, id(small), "%s", id(dome).mode_name());
+          it.printf(0, 12, id(small), "sun %.1f° az %.0f°", id(dome).sun_elevation(), id(dome).sun_azimuth());
+          it.printf(0, 24, id(small), "%d tiles  %.2f A", id(dome).lit_tiles(), id(dome).milliamps() / 1000.0);
+          it.printf(0, 36, id(small), "fans %.0f / %.0f rpm", id(fan1_rpm).state, id(fan2_rpm).state);
+          it.printf(0, 48, id(small), "in %.1f°C", id(t_int).state);
+      - id: page_map
+        lambda: |-
+          if (id(dome_mode).active_index() == 6) {
+            it.printf(0, 0, id(small), "Map codes: photograph");
+            it.printf(0, 12, id(small), "each frame from one spot");
+            it.printf(0, 24, id(small), "(frame every 6 s)");
+          } else {
+            for (int k = 0; k < 5; ++k) it.printf(0, k * 12, id(small), "%s", id(dome).map_line(k).c_str());
+          }
+      - id: page_mode
+        lambda: |-
+          it.printf(0, 0, id(small), "Mode (E: next)");
+          it.printf(0, 16, id(small), "%s", id(dome).mode_name());
