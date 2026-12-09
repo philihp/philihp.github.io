@@ -1,10 +1,10 @@
-// Runs the dome firmware's core (gaitian.wasm) off the main thread and returns one
-// whole day in the shape the page draws: samples with colours, plus PWM bytes per tile.
-import { loadGaitian } from './gaitian.mjs'
+// Runs the dome firmware's core (skydome.wasm, from the skydome package) off the main
+// thread and returns one whole day in the shape the page draws: samples with colours,
+// plus PWM bytes per tile.
+import { loadSkydome, GROUP_NAMES } from './skydome.mjs'
 import { sampleSupplies } from './power.mjs'
 
-const GROUPS = ['cool 5000 K', 'warm 2900 K', 'ember 1800 K', 'amber', 'red', 'green', 'blue']
-const model = loadGaitian(new URL('./gaitian.wasm', import.meta.url))
+const model = loadSkydome(new URL('./skydome.wasm', import.meta.url))
 
 // Linear light (1 = full) to a display colour, with a lift so dim sunset tiles show.
 const enc = c => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055)
@@ -45,5 +45,5 @@ async function run() {
                    mean: s.mean, peak: s.peak, disc: s.disc, c,
                    supplies: s.supplies.map(x => [x.mA, x.need]) })
   }
-  self.postMessage({ id: job.id, key: job.key, day: { day: job.day, step, supplies, full_lm: g.fullLumens(), groups: GROUPS.slice(0, G), samples, pwm } })
+  self.postMessage({ id: job.id, key: job.key, day: { day: job.day, step, supplies, full_lm: g.fullLumens(), groups: GROUP_NAMES.slice(0, G), samples, pwm } })
 }
