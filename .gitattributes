@@ -1,0 +1,2 @@
+# Keep the raw Wayback captures byte for byte (no line ending changes).
+archive/** -text
