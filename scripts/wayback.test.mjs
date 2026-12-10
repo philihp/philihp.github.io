@@ -2,6 +2,10 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
   addBaseHref,
+  addCompat,
+  COMPAT,
+  modernizeCss,
+  modernizeHtmlCss,
   eraDate,
   headers,
   indexDir,
@@ -130,4 +134,42 @@ test('the real manifest gives eight eras', () => {
   const { eras, pages } = plan(readManifest())
   assert.equal(eras.length, 8)
   assert.ok(pages.length > 100)
+})
+
+test('modernizeCss makes IE-era CSS valid', () => {
+  assert.equal(modernizeCss("top: '18px';"), 'top: 18px;')
+  assert.equal(modernizeCss("color: 'CCCCCC';"), 'color: #CCCCCC;')
+  assert.equal(modernizeCss('background-color: 000000;'), 'background-color: #000000;')
+  assert.equal(modernizeCss("border-color: '1262B1';"), 'border-color: #1262B1;')
+  assert.equal(modernizeCss('color: #FFFFFF;'), 'color: #FFFFFF;')
+  assert.equal(modernizeCss('color: red;'), 'color: red;')
+  assert.equal(modernizeCss("cursor: 'hand';"), 'cursor: pointer;')
+  assert.equal(
+    modernizeCss('filter: alpha(opacity=75);'),
+    'filter: alpha(opacity=75); opacity: 0.75;'
+  )
+  assert.equal(modernizeCss('filter: alpha(opacity=0)'), 'filter: alpha(opacity=0); opacity: 0;')
+})
+
+test('modernizeHtmlCss changes only STYLE elements and attributes', () => {
+  assert.equal(
+    modernizeHtmlCss("<STYLE>A { color: 'FFFFFF'; }</STYLE>"),
+    '<STYLE>A { color: #FFFFFF; }</STYLE>'
+  )
+  assert.equal(modernizeHtmlCss(`<DIV STYLE="left: '1px';">`), '<DIV STYLE="left: 1px;">')
+  const js = `<SCRIPT>x = a ? 'b' : 'c'</SCRIPT><A onClick="y = a ? 'b' : 'c'">`
+  assert.equal(modernizeHtmlCss(js), js)
+})
+
+test('addCompat loads the shim at the start of head', () => {
+  assert.equal(
+    addCompat('<HTML><HEAD><TITLE>x</TITLE>'),
+    `<HTML><HEAD>\n<script src="${COMPAT}"></script><TITLE>x</TITLE>`
+  )
+  assert.equal(addCompat('<BODY>'), `<script src="${COMPAT}"></script>\n<BODY>`)
+})
+
+test('transformText puts the base tag before the shim', () => {
+  const out = transformText('drama/index.html')('<HEAD>')
+  assert.ok(out.indexOf('<base') < out.indexOf('<script'))
 })

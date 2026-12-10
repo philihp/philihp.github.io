@@ -90,6 +90,7 @@ export const eraDate = ts =>
 
 const isText = test(/^text\/(html|css|plain)|javascript/)
 const isHtml = test(/\.s?html?$/i)
+const isCss = test(/\.css$/i)
 
 // ---------- text changes ----------
 
@@ -130,11 +131,64 @@ const baseFor = rel =>
 // change.
 const latin1 = fn => buf => Buffer.from(fn(buf.toString('latin1')), 'latin1')
 
+// ---------- modern browser support ----------
+
+// The compatibility shim, scripts/wayback-compat.js, is served here.
+export const COMPAT = `${PREFIX}/_compat.js`
+
+const COLOR_PROPS =
+  'color|background-color|border-color|border-(?:top|right|bottom|left)-color'
+
+// Make the IE-era CSS valid for a modern browser:
+//   1. quoted values:          top: '18px'        -> top: 18px
+//   2. hex colors with no "#": color: 'FFFFFF'    -> color: #FFFFFF
+//   3. the IE cursor name:     cursor: hand       -> cursor: pointer
+//   4. IE transparency:        filter: alpha(opacity=75) -> also opacity: 0.75
+// Use this only on CSS text. In JavaScript, rule 1 would change strings.
+export const modernizeCss = pipe(
+  replace(/(:\s*)'([^';{}\n]*)'/g, '$1$2'),
+  replace(
+    new RegExp(
+      `(\\b(?:${COLOR_PROPS})\\s*:\\s*)([0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-z#])`,
+      'gi'
+    ),
+    '$1#$2'
+  ),
+  replace(/(\bcursor\s*:\s*)hand\b/gi, '$1pointer'),
+  replace(
+    /\bfilter\s*:\s*alpha\(\s*opacity\s*=\s*(\d+)\s*\)\s*;?/gi,
+    (m, n) => `${m.replace(/;$/, '')}; opacity: ${Number(n) / 100};`
+  )
+)
+
+// Apply modernizeCss to the CSS in an HTML page: the <STYLE> elements and
+// the double-quoted STYLE attributes.
+export const modernizeHtmlCss = pipe(
+  replace(
+    /(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi,
+    (_, open, css, close) => `${open}${modernizeCss(css)}${close}`
+  ),
+  replace(
+    /(\bstyle\s*=\s*")([^"]*)(")/gi,
+    (_, open, css, close) => `${open}${modernizeCss(css)}${close}`
+  )
+)
+
+// Load the shim before the first inline script of the page.
+export const addCompat = html =>
+  /<head[^>]*>/i.test(html)
+    ? html.replace(/<head[^>]*>/i, m => `${m}\n<script src="${COMPAT}"></script>`)
+    : `<script src="${COMPAT}"></script>\n${html}`
+
+const id = s => s
+
 export const transformText = rel =>
   pipe(
     rewriteLinks,
     prefixLinks(PREFIX),
-    isHtml(rel) && indexDir(rel) ? addBaseHref(baseFor(rel)) : s => s
+    isCss(rel) ? modernizeCss : id,
+    isHtml(rel) ? pipe(modernizeHtmlCss, addCompat) : id,
+    isHtml(rel) && indexDir(rel) ? addBaseHref(baseFor(rel)) : id
   )
 
 // ---------- which captures to use ----------
@@ -318,7 +372,13 @@ const pageBytes = c =>
 
 const eraBytes = c =>
   latin1(
-    pipe(rewriteLinks, prefixLinks(PREFIX), addBaseHref(`${PREFIX}/`))
+    pipe(
+      rewriteLinks,
+      prefixLinks(PREFIX),
+      modernizeHtmlCss,
+      addCompat,
+      addBaseHref(`${PREFIX}/`)
+    )
   )(readCapture(c))
 
 export const build = () => {
@@ -329,6 +389,7 @@ export const build = () => {
   forEach(c => writeOut(relPath(c.path), pageBytes(c)), pages)
   forEach(c => writeOut(eraRel(c), eraBytes(c)), eras)
 
+  writeOut('_compat.js', readFileSync(path.join(import.meta.dirname, 'wayback-compat.js')))
   writeOut('index.html', Buffer.from(eraIndex(eras), 'utf8'))
   writeOut('archived.html', Buffer.from(archivedList(pages), 'utf8'))
   writeOut(
