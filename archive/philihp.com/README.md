@@ -25,6 +25,15 @@ Do not edit the captures. To change the pages, change `scripts/wayback.mjs`.
 - `/wayback/404.html` shows when a page is not in the archive. It gives a link to the Wayback Machine and a list of archived pages in the same folder.
 - The build keeps the original bytes (windows-1252) of the captures.
 
+## Modern browser support
+
+The pages were written for Internet Explorer 5 and 6. The build makes two changes so that they work in a modern browser:
+
+- It makes the CSS in `<STYLE>` elements, `STYLE` attributes and `.css` files valid. It removes quotes from values (`top: '18px'`), adds `#` to hex colors, changes `cursor: hand` to `cursor: pointer`, and adds `opacity` next to `filter: alpha(opacity=N)`.
+- It loads `/wayback/_compat.js` (from `scripts/wayback-compat.js`) at the start of each page. The shim makes `document.all` truthy, adds `window.navigate()`, and changes `style.filter = 'alpha(opacity=N)'` to `style.opacity`.
+
+Thus the black dHTML sites (2001) show their fading menus in a modern browser.
+
 ## Dark launch
 
 No navigation, sitemap, feed or search index links to `/wayback`. All responses below `/wayback` have the header `X-Robots-Tag: noindex, nofollow` (see `next.config.mjs`).
@@ -41,6 +50,5 @@ The Wayback Machine did not keep these files:
 
 Some features do not work in a modern browser:
 
-- The black dHTML site (2001) tests for `document.all`. Modern browsers return a false value, so the page shows "get internet explorer now!". This is the original behavior.
 - The 2006 front page uses a Java applet (`zplet.jar` with `hgg.z3`). Modern browsers do not run Java applets.
-- Pages that use `filter:` and `progid:DXImageTransform` effects show without the effects.
+- Pages that use `progid:DXImageTransform` effects (fades, pixelate) show without the effects.
