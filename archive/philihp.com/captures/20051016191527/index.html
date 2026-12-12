@@ -1,0 +1,29 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<!--------------------------------------- Copyright (c) 2000 Ensim Corporation -------------------------------------->
+ <HEAD>
+  <TITLE>Refreshing to welcome page...</TITLE>
+<!--<meta http-equiv="Refresh"
+content="1; URL=https://(none):19638/webhost/rollout">-->
+
+
+    <script language="javascript">
+        var myhostname = "www.philihp.com";
+        //alert("Hey Nice to see you " + myhostname);
+        myRe = /^(.*):([0-9]*)(.*)/;
+        var newname = myhostname.replace(myRe,"$1$3");
+        //alert("I changed URL to:" + newname);
+        document.write("<meta http-equiv=\"Refresh\" content=\"1; URL=" + "https://" + newname + ":19638/webhost/rollout\">");
+    </script>
+
+
+ </HEAD>
+ <BODY
+  BGCOLOR="#FFFFFF"
+  TEXT="#000000"
+  LINK="#0000FF"
+  VLINK="#000080"
+  ALINK="#FF0000"
+ >
+</BODY>
+</HTML>

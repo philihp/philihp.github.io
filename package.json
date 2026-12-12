@@ -7,16 +7,17 @@
     "node": "26.x"
   },
   "scripts": {
-    "predev": "node scripts/copy-skydome.mjs",
+    "predev": "node scripts/copy-skydome.mjs && node scripts/wayback.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/copy-skydome.mjs",
+    "prebuild": "node scripts/copy-skydome.mjs && node scripts/wayback.mjs",
     "build": "next build",
     "postbuild": "node scripts/build-search-index.mjs",
     "start": "next start",
     "pretest": "node scripts/copy-skydome.mjs",
     "test": "node --test \"scripts/**/*.test.mjs\"",
     "convert": "node scripts/convert-posts.mjs",
-    "sync-documents": "node scripts/sync-documents.mjs"
+    "sync-documents": "node scripts/sync-documents.mjs",
+    "wayback": "node scripts/wayback.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.6.1",
@@ -29,6 +30,7 @@
   },
   "devDependencies": {
     "gray-matter": "^4.0.3",
-    "pagefind": "^1.5.2"
+    "pagefind": "^1.5.2",
+    "ramda": "^0.32.0"
   }
 }

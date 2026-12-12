@@ -1,5 +1,9 @@
 import fs from 'node:fs'
 import nextra from 'nextra'
+import {
+  headers as waybackHeaders,
+  waybackRewrites
+} from './scripts/wayback.mjs'
 
 const redirects = JSON.parse(
   fs.readFileSync(new URL('./redirects.json', import.meta.url), 'utf8')
@@ -19,6 +23,12 @@ export default withNextra({
   async redirects() {
     return redirects
   },
+  async rewrites() {
+    return {
+      // The archive of philihp.com from 1999 to 2006 at /wayback.
+      afterFiles: waybackRewrites()
+    }
+  },
   async headers() {
     return [
       {
@@ -30,7 +40,9 @@ export default withNextra({
         // NIP-05 identifier file needs to be readable cross-origin.
         source: '/.well-known/nostr.json',
         headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }]
-      }
+      },
+      // The /wayback archive is dark launched: keep it out of search engines.
+      ...waybackHeaders()
     ]
   }
 })
