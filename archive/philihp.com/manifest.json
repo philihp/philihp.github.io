@@ -1,0 +1,2642 @@
+[
+ {
+  "timestamp": "20001007015520",
+  "path": "/insane/graphics/SideBG.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 13739,
+  "sha1": "0300662c9c0454db368b61a353ffe735ba7215a3",
+  "file": "captures/20001007015520/insane/graphics/SideBG.gif",
+  "wayback": "https://web.archive.org/web/20001007015520/http://www.philihp.com/insane/graphics/SideBG.gif"
+ },
+ {
+  "timestamp": "20001018233328",
+  "path": "/lists/lamers/index.shtml",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 24729,
+  "sha1": "bda0f0f0e1d1bda0dcaeb191745ff00c62dd7e30",
+  "file": "captures/20001018233328/lists/lamers/index.shtml",
+  "wayback": "https://web.archive.org/web/20001018233328/http://www.philihp.com/lists/lamers/index.shtml"
+ },
+ {
+  "timestamp": "20001018233724",
+  "path": "/cgi-bin/Ultimate.cgi?",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 4636,
+  "sha1": "ac3adc2db3a358c41bc94b5884063277a0a624ca",
+  "file": "captures/20001018233724/cgi-bin/Ultimate.cgi",
+  "wayback": "https://web.archive.org/web/20001018233724/http://www.philihp.com/cgi-bin/Ultimate.cgi?"
+ },
+ {
+  "timestamp": "20010302032019",
+  "path": "/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 9733,
+  "sha1": "b710ca62480863395854c8710938af8d1ebf51ed",
+  "file": "captures/20010302032019/index.html",
+  "wayback": "https://web.archive.org/web/20010302032019/http://www.philihp.com/"
+ },
+ {
+  "timestamp": "20010302032019",
+  "path": "/f-block",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4591,
+  "sha1": "2179319de0268d7c8d975225a7503f08cf8c3615",
+  "file": "captures/20010302032019/f-block/index.html",
+  "wayback": "https://web.archive.org/web/20010302032019/http://www.philihp.com/f-block"
+ },
+ {
+  "timestamp": "20010302032019",
+  "path": "/philes",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4590,
+  "sha1": "674ceb1a57f49ce711c33fe83028664f565da946",
+  "file": "captures/20010302032019/philes/index.html",
+  "wayback": "https://web.archive.org/web/20010302032019/http://www.philihp.com/philes"
+ },
+ {
+  "timestamp": "20010302032019",
+  "path": "/rants/news.cgi?page=2",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4617,
+  "sha1": "2482666a75827ba7dab099fefb7817106c227dbb",
+  "file": "captures/20010302032019/rants/news.cgi__q_page=2",
+  "wayback": "https://web.archive.org/web/20010302032019/http://www.philihp.com/rants/news.cgi?page=2"
+ },
+ {
+  "timestamp": "20010302032019",
+  "path": "/tutorial",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4592,
+  "sha1": "79d3577dd0252a65daef5f3a5eab2d07055cc4db",
+  "file": "captures/20010302032019/tutorial/index.html",
+  "wayback": "https://web.archive.org/web/20010302032019/http://www.philihp.com/tutorial"
+ },
+ {
+  "timestamp": "20010302032019",
+  "path": "/vote/vote.cgi?action=vote&vote=nae",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4632,
+  "sha1": "7fa246ec7dbfa16c2d195efc61feabd7619c7267",
+  "file": "captures/20010302032019/vote/vote.cgi__q_action=vote&vote=nae",
+  "wayback": "https://web.archive.org/web/20010302032019/http://www.philihp.com/vote/vote.cgi?action=vote&vote=nae"
+ },
+ {
+  "timestamp": "20010302032019",
+  "path": "/vote/vote.cgi?action=vote&vote=yae",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4632,
+  "sha1": "704c299f0ae44f3a8e2825ad936b33f9e1abc502",
+  "file": "captures/20010302032019/vote/vote.cgi__q_action=vote&vote=yae",
+  "wayback": "https://web.archive.org/web/20010302032019/http://www.philihp.com/vote/vote.cgi?action=vote&vote=yae"
+ },
+ {
+  "timestamp": "20010303095433",
+  "path": "/micrognu/Cival/Gettysburg.html",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 680,
+  "sha1": "666d889d5800e2c38bb3e333c8dffbba7e80b79f",
+  "file": "captures/20010303095433/micrognu/Cival/Gettysburg.html",
+  "wayback": "https://web.archive.org/web/20010303095433/http://www.philihp.com/micrognu/Cival/Gettysburg.html"
+ },
+ {
+  "timestamp": "20010303095433",
+  "path": "/micrognu/Cival/Gettysburg.swf",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4643,
+  "sha1": "f4913ca9dbae493ba7d17e2ca08d21e1c0a51336",
+  "file": "captures/20010303095433/micrognu/Cival/Gettysburg.swf",
+  "wayback": "https://web.archive.org/web/20010303095433/http://www.philihp.com/micrognu/Cival/Gettysburg.swf"
+ },
+ {
+  "timestamp": "20010303134034",
+  "path": "/resume",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4590,
+  "sha1": "029d8ffa5b99ace75e77fb82b75834ef4a8f9660",
+  "file": "captures/20010303134034/resume/index.html",
+  "wayback": "https://web.archive.org/web/20010303134034/http://www.philihp.com/resume"
+ },
+ {
+  "timestamp": "20010303134034",
+  "path": "/resume/",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4590,
+  "sha1": "029d8ffa5b99ace75e77fb82b75834ef4a8f9660",
+  "file": "captures/20010303134034/resume/index.html",
+  "wayback": "https://web.archive.org/web/20010303134034/http://www.philihp.com/resume/"
+ },
+ {
+  "timestamp": "20010331115702",
+  "path": "/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 27911,
+  "sha1": "8040e22d818ec807d254b1fbf26937e8c15a4f0f",
+  "file": "captures/20010331115702/index.html",
+  "wayback": "https://web.archive.org/web/20010331115702/http://www.philihp.com/"
+ },
+ {
+  "timestamp": "20010331115702",
+  "path": "/grfx/outlook.gif",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4610,
+  "sha1": "0f0e2b5a9e8994b0a6c0515816c8f7005bf1d974",
+  "file": "captures/20010331115702/grfx/outlook.gif",
+  "wayback": "https://web.archive.org/web/20010331115702/http://www.philihp.com/grfx/outlook.gif"
+ },
+ {
+  "timestamp": "20010430162029",
+  "path": "/drama",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 734,
+  "sha1": "19c5ae8f053b3eb719c6c846808ab51a8e747e0f",
+  "file": "captures/20010430162029/drama/index.html",
+  "wayback": "https://web.archive.org/web/20010430162029/http://www.philihp.com/drama"
+ },
+ {
+  "timestamp": "20010430162029",
+  "path": "/fin.jpg",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4591,
+  "sha1": "d66151a13b176680fe553114a4945be8cf436868",
+  "file": "captures/20010430162029/fin.jpg",
+  "wayback": "https://web.archive.org/web/20010430162029/http://www.philihp.com/fin.jpg"
+ },
+ {
+  "timestamp": "20010430162029",
+  "path": "/setup.jpg",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4593,
+  "sha1": "aad0c7e08bd2537db1334aa941b27ba963d15505",
+  "file": "captures/20010430162029/setup.jpg",
+  "wayback": "https://web.archive.org/web/20010430162029/http://www.philihp.com/setup.jpg"
+ },
+ {
+  "timestamp": "20010430162029",
+  "path": "/step",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4588,
+  "sha1": "4a20c30e41e7e6fd3783d1cc8b0fef9f4322cc11",
+  "file": "captures/20010430162029/step/index.html",
+  "wayback": "https://web.archive.org/web/20010430162029/http://www.philihp.com/step"
+ },
+ {
+  "timestamp": "20010516021725",
+  "path": "/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 28071,
+  "sha1": "ce7d3ae3e4ec178278046cde58d64606d194900d",
+  "file": "captures/20010516021725/index.html",
+  "wayback": "https://web.archive.org/web/20010516021725/http://www.philihp.com/"
+ },
+ {
+  "timestamp": "20010604192634",
+  "path": "/grfx/header.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 14576,
+  "sha1": "cbb3bfee3e42e3cd9b0870ef2a57162d5ea0b552",
+  "file": "captures/20010604192634/grfx/header.gif",
+  "wayback": "https://web.archive.org/web/20010604192634/http://www.philihp.com/grfx/header.gif"
+ },
+ {
+  "timestamp": "20010605054937",
+  "path": "/grfx/linked/newsscr.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 2197,
+  "sha1": "5fb99b5c1196d53e815114ba185e4c4081d4711d",
+  "file": "captures/20010605054937/grfx/linked/newsscr.gif",
+  "wayback": "https://web.archive.org/web/20010605054937/http://www.philihp.com/grfx/linked/newsscr.gif"
+ },
+ {
+  "timestamp": "20011130173150",
+  "path": "/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 8376,
+  "sha1": "522a02c574ccd305a04c8de671cff553539ca099",
+  "file": "captures/20011130173150/index.html",
+  "wayback": "https://web.archive.org/web/20011130173150/http://www.philihp.com/"
+ },
+ {
+  "timestamp": "20011130173150",
+  "path": "/IMGPREFIX",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4593,
+  "sha1": "7b80b9f6018da6f92050c5cb587c113d2b1680b7",
+  "file": "captures/20011130173150/IMGPREFIX/index.html",
+  "wayback": "https://web.archive.org/web/20011130173150/http://www.philihp.com/IMGPREFIX"
+ },
+ {
+  "timestamp": "20011130173150",
+  "path": "/grfx/header1.gif",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4610,
+  "sha1": "37928f04d01f256af5688eeb132410feaf53ac6c",
+  "file": "captures/20011130173150/grfx/header1.gif",
+  "wayback": "https://web.archive.org/web/20011130173150/http://www.philihp.com/grfx/header1.gif"
+ },
+ {
+  "timestamp": "20011130173150",
+  "path": "/tutorial/css/",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4623,
+  "sha1": "3e7f026752a9e13762917ab448c357ec64da44fd",
+  "file": "captures/20011130173150/tutorial/css/index.html",
+  "wayback": "https://web.archive.org/web/20011130173150/http://www.philihp.com/tutorial/css/"
+ },
+ {
+  "timestamp": "20011130173150",
+  "path": "/webcam.html",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4595,
+  "sha1": "8047d092e175ff2d5da2183f18132f4a6b70604c",
+  "file": "captures/20011130173150/webcam.html",
+  "wayback": "https://web.archive.org/web/20011130173150/http://www.philihp.com/webcam.html"
+ },
+ {
+  "timestamp": "20011201033538",
+  "path": "/micrognu/",
+  "status": 403,
+  "mime": "text/html",
+  "bytes": 279,
+  "sha1": "59512cc07fc53bc8e19baccb6f19facf64b661a6",
+  "file": "captures/20011201033538/micrognu/index.html",
+  "wayback": "https://web.archive.org/web/20011201033538/http://www.philihp.com/micrognu/"
+ },
+ {
+  "timestamp": "20011201042230",
+  "path": "/philes/dogfish/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 8073,
+  "sha1": "96c86b61bdfb03ef3657964ecb2ccbcfb7f340fa",
+  "file": "captures/20011201042230/philes/dogfish/index.html",
+  "wayback": "https://web.archive.org/web/20011201042230/http://www.philihp.com/philes/dogfish/"
+ },
+ {
+  "timestamp": "20011201042230",
+  "path": "/philes/dogfish/IMGPREFIX",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4638,
+  "sha1": "6d0b315ee2ed156ab4c16ade51ea8f879acbf41a",
+  "file": "captures/20011201042230/philes/dogfish/IMGPREFIX/index.html",
+  "wayback": "https://web.archive.org/web/20011201042230/http://www.philihp.com/philes/dogfish/IMGPREFIX"
+ },
+ {
+  "timestamp": "20011201044341",
+  "path": "/philes/philcrt/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 269,
+  "sha1": "b3fa22a98234b296ef54736edb8c6efb7faf3d2f",
+  "file": "captures/20011201044341/philes/philcrt/index.html",
+  "wayback": "https://web.archive.org/web/20011201044341/http://www.philihp.com/philes/philcrt/"
+ },
+ {
+  "timestamp": "20011201044341",
+  "path": "/philes/philcrt/head.html",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4638,
+  "sha1": "0826136375bca1bff65d4cd3e7a7a8f193d2601e",
+  "file": "captures/20011201044341/philes/philcrt/head.html",
+  "wayback": "https://web.archive.org/web/20011201044341/http://www.philihp.com/philes/philcrt/head.html"
+ },
+ {
+  "timestamp": "20011203184729",
+  "path": "/philes/screenop2/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 8528,
+  "sha1": "435f303d71701a519f0184a74cc72899c62ed8cd",
+  "file": "captures/20011203184729/philes/screenop2/index.html",
+  "wayback": "https://web.archive.org/web/20011203184729/http://www.philihp.com/philes/screenop2/"
+ },
+ {
+  "timestamp": "20011203184729",
+  "path": "/philes/screenop2/IMGPREFIX",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4644,
+  "sha1": "69f38995aa1b05bdf288a5235310c862c19908e9",
+  "file": "captures/20011203184729/philes/screenop2/IMGPREFIX/index.html",
+  "wayback": "https://web.archive.org/web/20011203184729/http://www.philihp.com/philes/screenop2/IMGPREFIX"
+ },
+ {
+  "timestamp": "20011204000241",
+  "path": "/philstat/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 5844,
+  "sha1": "fa0339d6ac481b94e67a38418c42e5373e367a57",
+  "file": "captures/20011204000241/philstat/index.html",
+  "wayback": "https://web.archive.org/web/20011204000241/http://www.philihp.com/philstat/"
+ },
+ {
+  "timestamp": "20011204000241",
+  "path": "/philstat/bugreport.shtml",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4626,
+  "sha1": "57b1f444aace02d6517bc6722c9a2ffc7e6b800d",
+  "file": "captures/20011204000241/philstat/bugreport.shtml",
+  "wayback": "https://web.archive.org/web/20011204000241/http://www.philihp.com/philstat/bugreport.shtml"
+ },
+ {
+  "timestamp": "20011204000241",
+  "path": "/philstat/download.shtml",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4625,
+  "sha1": "f53aa10f80e5b25ac4f4979bdb2db6da331b0f9f",
+  "file": "captures/20011204000241/philstat/download.shtml",
+  "wayback": "https://web.archive.org/web/20011204000241/http://www.philihp.com/philstat/download.shtml"
+ },
+ {
+  "timestamp": "20011204000241",
+  "path": "/philstat/faq.shtml",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4620,
+  "sha1": "1931244c66429a085bc2cd5f6a8d7c8884e2dcef",
+  "file": "captures/20011204000241/philstat/faq.shtml",
+  "wayback": "https://web.archive.org/web/20011204000241/http://www.philihp.com/philstat/faq.shtml"
+ },
+ {
+  "timestamp": "20011204000241",
+  "path": "/philstat/features.shtml",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4625,
+  "sha1": "27f8572e92af925d8e51f9e77f0543bba9ad3042",
+  "file": "captures/20011204000241/philstat/features.shtml",
+  "wayback": "https://web.archive.org/web/20011204000241/http://www.philihp.com/philstat/features.shtml"
+ },
+ {
+  "timestamp": "20011204000241",
+  "path": "/philstat/forum.shtml",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4622,
+  "sha1": "d229a398b08e7cb85bf9ce5ceae3040712962016",
+  "file": "captures/20011204000241/philstat/forum.shtml",
+  "wayback": "https://web.archive.org/web/20011204000241/http://www.philihp.com/philstat/forum.shtml"
+ },
+ {
+  "timestamp": "20011204000241",
+  "path": "/philstat/graphics/header.png",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4648,
+  "sha1": "fbccdd0c0b303529bed85d0d05775cc471396261",
+  "file": "captures/20011204000241/philstat/graphics/header.png",
+  "wayback": "https://web.archive.org/web/20011204000241/http://www.philihp.com/philstat/graphics/header.png"
+ },
+ {
+  "timestamp": "20011204000241",
+  "path": "/philstat/index.shtml",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4622,
+  "sha1": "573abdcf0c3eb8c078d20c8d725493f85f0134c6",
+  "file": "captures/20011204000241/philstat/index.shtml",
+  "wayback": "https://web.archive.org/web/20011204000241/http://www.philihp.com/philstat/index.shtml"
+ },
+ {
+  "timestamp": "20011204000241",
+  "path": "/philstat/sample/",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4632,
+  "sha1": "988bf444d255799b127ea085e57d0e2c564332f1",
+  "file": "captures/20011204000241/philstat/sample/index.html",
+  "wayback": "https://web.archive.org/web/20011204000241/http://www.philihp.com/philstat/sample/"
+ },
+ {
+  "timestamp": "20011204000241",
+  "path": "/philstat/troubleshooting.shtml",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4632,
+  "sha1": "afc1f6da5d880bf7d7cdd443acac88676a9ab981",
+  "file": "captures/20011204000241/philstat/troubleshooting.shtml",
+  "wayback": "https://web.archive.org/web/20011204000241/http://www.philihp.com/philstat/troubleshooting.shtml"
+ },
+ {
+  "timestamp": "20011204000657",
+  "path": "/DSC00605.JPG",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4596,
+  "sha1": "75947798fef15a64154f9c9c824cee18a02b0abf",
+  "file": "captures/20011204000657/DSC00605.JPG",
+  "wayback": "https://web.archive.org/web/20011204000657/http://www.philihp.com/DSC00605.JPG"
+ },
+ {
+  "timestamp": "20011204000657",
+  "path": "/philes/Winavi.zip",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4615,
+  "sha1": "96bf590f1da60193612436f9382bf51bf56c2b9c",
+  "file": "captures/20011204000657/philes/Winavi.zip",
+  "wayback": "https://web.archive.org/web/20011204000657/http://www.philihp.com/philes/Winavi.zip"
+ },
+ {
+  "timestamp": "20011204000657",
+  "path": "/philes/sinner.c",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4613,
+  "sha1": "ba5e504fae161154f1cb5e12dc8ef2c9ade07a3b",
+  "file": "captures/20011204000657/philes/sinner.c",
+  "wayback": "https://web.archive.org/web/20011204000657/http://www.philihp.com/philes/sinner.c"
+ },
+ {
+  "timestamp": "20011204000657",
+  "path": "/philes/sinner.exe",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4615,
+  "sha1": "41bf137a9363116bdb8060372f6d5101f3e87e3d",
+  "file": "captures/20011204000657/philes/sinner.exe",
+  "wayback": "https://web.archive.org/web/20011204000657/http://www.philihp.com/philes/sinner.exe"
+ },
+ {
+  "timestamp": "20011204000657",
+  "path": "/rants/phil/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 23355,
+  "sha1": "f22e85897be4431145ef1b64e3057500693c1787",
+  "file": "captures/20011204000657/rants/phil/index.html",
+  "wayback": "https://web.archive.org/web/20011204000657/http://www.philihp.com/rants/phil/"
+ },
+ {
+  "timestamp": "20011204000657",
+  "path": "/rants/phil/IMGPREFIX",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4626,
+  "sha1": "26c067ff48d30d8f05bfe40134d43a05fa3b70c0",
+  "file": "captures/20011204000657/rants/phil/IMGPREFIX/index.html",
+  "wayback": "https://web.archive.org/web/20011204000657/http://www.philihp.com/rants/phil/IMGPREFIX"
+ },
+ {
+  "timestamp": "20011204000657",
+  "path": "/rants/phil/www.geocities.com/xxkillaxx_1/xxkillaxx.html",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4721,
+  "sha1": "4c51b5a3a2d01673d6c23c5d1387bb0d28d46647",
+  "file": "captures/20011204000657/rants/phil/www.geocities.com/xxkillaxx_1/xxkillaxx.html",
+  "wayback": "https://web.archive.org/web/20011204000657/http://www.philihp.com/rants/phil/www.geocities.com/xxkillaxx_1/xxkillaxx.html"
+ },
+ {
+  "timestamp": "20011204000657",
+  "path": "/ubb/",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4596,
+  "sha1": "fc3288809cb99c943fdeddf45e113504d664473c",
+  "file": "captures/20011204000657/ubb/index.html",
+  "wayback": "https://web.archive.org/web/20011204000657/http://www.philihp.com/ubb/"
+ },
+ {
+  "timestamp": "20011204000657",
+  "path": "/ubb/Forum1/HTML/000072.html",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4643,
+  "sha1": "53ea0ec24bb3a8e7a851b8a08549b7fb5bbf54b2",
+  "file": "captures/20011204000657/ubb/Forum1/HTML/000072.html",
+  "wayback": "https://web.archive.org/web/20011204000657/http://www.philihp.com/ubb/Forum1/HTML/000072.html"
+ },
+ {
+  "timestamp": "20011204170429",
+  "path": "/tsansrcobd/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 474,
+  "sha1": "e323945ad01b741256b249e34be42feee5635e4c",
+  "file": "captures/20011204170429/tsansrcobd/index.html",
+  "wayback": "https://web.archive.org/web/20011204170429/http://www.philihp.com/tsansrcobd/"
+ },
+ {
+  "timestamp": "20011204170429",
+  "path": "/tsansrcobd/head.html",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4626,
+  "sha1": "ac62f03c0cc9adc0ab35250921b1f81991e20376",
+  "file": "captures/20011204170429/tsansrcobd/head.html",
+  "wayback": "https://web.archive.org/web/20011204170429/http://www.philihp.com/tsansrcobd/head.html"
+ },
+ {
+  "timestamp": "20011204220856",
+  "path": "/aphil/link2us/IMGPREFIX",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4635,
+  "sha1": "c398cf128396a118c6107762ee0d214915e3935c",
+  "file": "captures/20011204220856/aphil/link2us/IMGPREFIX/index.html",
+  "wayback": "https://web.archive.org/web/20011204220856/http://www.philihp.com/aphil/link2us/IMGPREFIX"
+ },
+ {
+  "timestamp": "20011204220856",
+  "path": "/aphil/link2us/index.shtml",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 14450,
+  "sha1": "6a760b82a8381f8e948904a9de7ae468039765b1",
+  "file": "captures/20011204220856/aphil/link2us/index.shtml",
+  "wayback": "https://web.archive.org/web/20011204220856/http://www.philihp.com/aphil/link2us/index.shtml"
+ },
+ {
+  "timestamp": "20011205053948",
+  "path": "/ievers.js",
+  "status": 200,
+  "mime": "application/x-javascript",
+  "bytes": 341,
+  "sha1": "9f1c9263b0ba76b0a951d151c804a374f1387dca",
+  "file": "captures/20011205053948/ievers.js",
+  "wayback": "https://web.archive.org/web/20011205053948/http://www.philihp.com/ievers.js"
+ },
+ {
+  "timestamp": "20011206071416",
+  "path": "/grfx/linked/amabilis.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 2599,
+  "sha1": "9a05e9048b220baa172d1a192944d4c54f031995",
+  "file": "captures/20011206071416/grfx/linked/amabilis.gif",
+  "wayback": "https://web.archive.org/web/20011206071416/http://www.philihp.com/grfx/linked/amabilis.gif"
+ },
+ {
+  "timestamp": "20011206071711",
+  "path": "/grfx/linked/homephong.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 1900,
+  "sha1": "6df875afb64eaf0a95bfc4227681f7ac0b6865fe",
+  "file": "captures/20011206071711/grfx/linked/homephong.gif",
+  "wayback": "https://web.archive.org/web/20011206071711/http://www.philihp.com/grfx/linked/homephong.gif"
+ },
+ {
+  "timestamp": "20011221142923",
+  "path": "/grfx/dogfish.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 19794,
+  "sha1": "88ecf8f4d29a35598cbdadd4b6637cfac002127f",
+  "file": "captures/20011221142923/grfx/dogfish.gif",
+  "wayback": "https://web.archive.org/web/20011221142923/http://www.philihp.com/grfx/dogfish.gif"
+ },
+ {
+  "timestamp": "20011227182349",
+  "path": "/grfx/bored.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 4228,
+  "sha1": "599fe2d5b44e075f2c600a5a09a57f98a3faf145",
+  "file": "captures/20011227182349/grfx/bored.gif",
+  "wayback": "https://web.archive.org/web/20011227182349/http://www.philihp.com/grfx/bored.gif"
+ },
+ {
+  "timestamp": "20011227182433",
+  "path": "/grfx/panic.png",
+  "status": 200,
+  "mime": "image/png",
+  "bytes": 16695,
+  "sha1": "f85858bb9d70bb227aba57072fdd4d69f7667331",
+  "file": "captures/20011227182433/grfx/panic.png",
+  "wayback": "https://web.archive.org/web/20011227182433/http://www.philihp.com/grfx/panic.png"
+ },
+ {
+  "timestamp": "20011227182452",
+  "path": "/grfx/chick.jpg",
+  "status": 200,
+  "mime": "image/jpeg",
+  "bytes": 170698,
+  "sha1": "bedba6b59fab71a85f5af90b7f297b591c406c73",
+  "file": "captures/20011227182452/grfx/chick.jpg",
+  "wayback": "https://web.archive.org/web/20011227182452/http://www.philihp.com/grfx/chick.jpg"
+ },
+ {
+  "timestamp": "20011227182757",
+  "path": "/grfx/wavblue.png",
+  "status": 200,
+  "mime": "image/png",
+  "bytes": 163626,
+  "sha1": "3a293e4398f99cc7c17afb7f9a70a98d73ad79c4",
+  "file": "captures/20011227182757/grfx/wavblue.png",
+  "wayback": "https://web.archive.org/web/20011227182757/http://www.philihp.com/grfx/wavblue.png"
+ },
+ {
+  "timestamp": "20020103042604",
+  "path": "/aphil/link2us/buttoff.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 6783,
+  "sha1": "6c74348d62a1781bfe1db5716b129753d494a44d",
+  "file": "captures/20020103042604/aphil/link2us/buttoff.gif",
+  "wayback": "https://web.archive.org/web/20020103042604/http://www.philihp.com/aphil/link2us/buttoff.gif"
+ },
+ {
+  "timestamp": "20020103042954",
+  "path": "/aphil/link2us/button.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 4636,
+  "sha1": "3ceaae78d87548c9cce2933097b01e330fe14126",
+  "file": "captures/20020103042954/aphil/link2us/button.gif",
+  "wayback": "https://web.archive.org/web/20020103042954/http://www.philihp.com/aphil/link2us/button.gif"
+ },
+ {
+  "timestamp": "20020103044754",
+  "path": "/drama/setup.jpg",
+  "status": 200,
+  "mime": "image/jpeg",
+  "bytes": 100813,
+  "sha1": "13f9f709996a1ffb7982a9a0d6cc4187b3d3a58b",
+  "file": "captures/20020103044754/drama/setup.jpg",
+  "wayback": "https://web.archive.org/web/20020103044754/http://www.philihp.com/drama/setup.jpg"
+ },
+ {
+  "timestamp": "20020103061309",
+  "path": "/grfx/link.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 1266,
+  "sha1": "10d2afa7704c22d8e1914166e28834a30e5d36c1",
+  "file": "captures/20020103061309/grfx/link.gif",
+  "wayback": "https://web.archive.org/web/20020103061309/http://www.philihp.com/grfx/link.gif"
+ },
+ {
+  "timestamp": "20020118161937",
+  "path": "/grfx/header1.gif",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4610,
+  "sha1": "52ebe17946ce04cb413e58dcefd03ae6a325bcc0",
+  "file": "captures/20020118161937/grfx/header1.gif",
+  "wayback": "https://web.archive.org/web/20020118161937/http://www.philihp.com/grfx/header1.gif"
+ },
+ {
+  "timestamp": "20020118161937",
+  "path": "/tutorial/css/",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4623,
+  "sha1": "d1ff629ce78a4cc27de433672de74e17d502ec57",
+  "file": "captures/20020118161937/tutorial/css/index.html",
+  "wayback": "https://web.archive.org/web/20020118161937/http://www.philihp.com/tutorial/css/"
+ },
+ {
+  "timestamp": "20020118161937",
+  "path": "/tutorial/photoshp/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 7790,
+  "sha1": "94c135fddcd240724e1c64429fa436e8ac414a2b",
+  "file": "captures/20020118161937/tutorial/photoshp/index.html",
+  "wayback": "https://web.archive.org/web/20020118161937/http://www.philihp.com/tutorial/photoshp/"
+ },
+ {
+  "timestamp": "20020118161937",
+  "path": "/tutorial/photoshp/IMGPREFIX",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4647,
+  "sha1": "e3edf0ab353f9941a38bcfd277961040b6ee0089",
+  "file": "captures/20020118161937/tutorial/photoshp/IMGPREFIX/index.html",
+  "wayback": "https://web.archive.org/web/20020118161937/http://www.philihp.com/tutorial/photoshp/IMGPREFIX"
+ },
+ {
+  "timestamp": "20020118161937",
+  "path": "/tutorial/photoshp/pngie.shtml",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4649,
+  "sha1": "cabd8896206f8eebba507d788a4624351b136e33",
+  "file": "captures/20020118161937/tutorial/photoshp/pngie.shtml",
+  "wayback": "https://web.archive.org/web/20020118161937/http://www.philihp.com/tutorial/photoshp/pngie.shtml"
+ },
+ {
+  "timestamp": "20020118161937",
+  "path": "/tutorial/photoshp/pphlogger.js",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4650,
+  "sha1": "80bd197be476ca3c2432c9af668f26b6e2fe8957",
+  "file": "captures/20020118161937/tutorial/photoshp/pphlogger.js",
+  "wayback": "https://web.archive.org/web/20020118161937/http://www.philihp.com/tutorial/photoshp/pphlogger.js"
+ },
+ {
+  "timestamp": "20020118161937",
+  "path": "/tutorial/photoshp/scan.shtml",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4648,
+  "sha1": "b4b7ccf2e97e671429859c2b37619974e70511c3",
+  "file": "captures/20020118161937/tutorial/photoshp/scan.shtml",
+  "wayback": "https://web.archive.org/web/20020118161937/http://www.philihp.com/tutorial/photoshp/scan.shtml"
+ },
+ {
+  "timestamp": "20020118161937",
+  "path": "/webcam.html",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4595,
+  "sha1": "4e57173e2447d47c2ce2697819ab7f21b6439322",
+  "file": "captures/20020118161937/webcam.html",
+  "wayback": "https://web.archive.org/web/20020118161937/http://www.philihp.com/webcam.html"
+ },
+ {
+  "timestamp": "20020122190040",
+  "path": "/tutorial/samples/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 7714,
+  "sha1": "bf89ed6862c9bc7d0ebd961af7bedac72ffc68df",
+  "file": "captures/20020122190040/tutorial/samples/index.html",
+  "wayback": "https://web.archive.org/web/20020122190040/http://www.philihp.com/tutorial/samples/"
+ },
+ {
+  "timestamp": "20020122190040",
+  "path": "/tutorial/samples/IMGPREFIX",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4644,
+  "sha1": "9222558aa72ead02c74afe26593c84f5c93ec244",
+  "file": "captures/20020122190040/tutorial/samples/IMGPREFIX/index.html",
+  "wayback": "https://web.archive.org/web/20020122190040/http://www.philihp.com/tutorial/samples/IMGPREFIX"
+ },
+ {
+  "timestamp": "20020122190040",
+  "path": "/tutorial/samples/display.html",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4647,
+  "sha1": "a968459ab4eaba6d6e8e735a5a91b2c621b97a92",
+  "file": "captures/20020122190040/tutorial/samples/display.html",
+  "wayback": "https://web.archive.org/web/20020122190040/http://www.philihp.com/tutorial/samples/display.html"
+ },
+ {
+  "timestamp": "20020122190040",
+  "path": "/tutorial/samples/hidefocii.html",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4649,
+  "sha1": "11ed9ce5166455c569818a6baaf13289a6f64cd0",
+  "file": "captures/20020122190040/tutorial/samples/hidefocii.html",
+  "wayback": "https://web.archive.org/web/20020122190040/http://www.philihp.com/tutorial/samples/hidefocii.html"
+ },
+ {
+  "timestamp": "20020122190040",
+  "path": "/tutorial/samples/lightsout.html",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4649,
+  "sha1": "f98b7784b2721889e7dd0d4fe5a9de996f6a3112",
+  "file": "captures/20020122190040/tutorial/samples/lightsout.html",
+  "wayback": "https://web.archive.org/web/20020122190040/http://www.philihp.com/tutorial/samples/lightsout.html"
+ },
+ {
+  "timestamp": "20020122190040",
+  "path": "/tutorial/samples/pphlogger.js",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4647,
+  "sha1": "07dc381f5c857b6dfd4c7c81ae6d25e36e71c15c",
+  "file": "captures/20020122190040/tutorial/samples/pphlogger.js",
+  "wayback": "https://web.archive.org/web/20020122190040/http://www.philihp.com/tutorial/samples/pphlogger.js"
+ },
+ {
+  "timestamp": "20020122190040",
+  "path": "/tutorial/samples/xhairs.html",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4646,
+  "sha1": "b2eb510d8a6c184dd79033c9e46ab8f95f3c498f",
+  "file": "captures/20020122190040/tutorial/samples/xhairs.html",
+  "wayback": "https://web.archive.org/web/20020122190040/http://www.philihp.com/tutorial/samples/xhairs.html"
+ },
+ {
+  "timestamp": "20020123205248",
+  "path": "/philes/philcrt/generic.css",
+  "status": 200,
+  "mime": "text/css",
+  "bytes": 1396,
+  "sha1": "7c16d014f37ef1d30bda6c61661e3078964b2fdb",
+  "file": "captures/20020123205248/philes/philcrt/generic.css",
+  "wayback": "https://web.archive.org/web/20020123205248/http://www.philihp.com/philes/philcrt/generic.css"
+ },
+ {
+  "timestamp": "20020126165729",
+  "path": "/philes/philcrt/const.html",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4639,
+  "sha1": "2b223df3131bff3b036ff0f179eefe7291f088f5",
+  "file": "captures/20020126165729/philes/philcrt/const.html",
+  "wayback": "https://web.archive.org/web/20020126165729/http://www.philihp.com/philes/philcrt/const.html"
+ },
+ {
+  "timestamp": "20020126165729",
+  "path": "/philes/philcrt/philcrt.html",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 1062,
+  "sha1": "b2b6c1f88ad276be954eba45ffaa71ff8adf0116",
+  "file": "captures/20020126165729/philes/philcrt/philcrt.html",
+  "wayback": "https://web.archive.org/web/20020126165729/http://www.philihp.com/philes/philcrt/philcrt.html"
+ },
+ {
+  "timestamp": "20020126165729",
+  "path": "/philes/philcrt/philcrt.tpu",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4640,
+  "sha1": "2b8543e2ffa7e1542a3536d67ac4cf2258e721d5",
+  "file": "captures/20020126165729/philes/philcrt/philcrt.tpu",
+  "wayback": "https://web.archive.org/web/20020126165729/http://www.philihp.com/philes/philcrt/philcrt.tpu"
+ },
+ {
+  "timestamp": "20020126165729",
+  "path": "/philes/philcrt/proc.html",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4638,
+  "sha1": "768284654f7d5a8b28b7be730562fb4fcf85a55b",
+  "file": "captures/20020126165729/philes/philcrt/proc.html",
+  "wayback": "https://web.archive.org/web/20020126165729/http://www.philihp.com/philes/philcrt/proc.html"
+ },
+ {
+  "timestamp": "20020126165729",
+  "path": "/philes/philcrt/type.html",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4638,
+  "sha1": "255919e0b1889ea2a58b4f4e0e5ca7b5438dba64",
+  "file": "captures/20020126165729/philes/philcrt/type.html",
+  "wayback": "https://web.archive.org/web/20020126165729/http://www.philihp.com/philes/philcrt/type.html"
+ },
+ {
+  "timestamp": "20020126165729",
+  "path": "/philes/philcrt/unstable.html",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4642,
+  "sha1": "945a057c46648e00f7c3bf9a7d1a4752cfa3bdd9",
+  "file": "captures/20020126165729/philes/philcrt/unstable.html",
+  "wayback": "https://web.archive.org/web/20020126165729/http://www.philihp.com/philes/philcrt/unstable.html"
+ },
+ {
+  "timestamp": "20020126165729",
+  "path": "/philes/philcrt/var.html",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4637,
+  "sha1": "576d13d4fc6fc8c9dd19b28abf4963986bcc192c",
+  "file": "captures/20020126165729/philes/philcrt/var.html",
+  "wayback": "https://web.archive.org/web/20020126165729/http://www.philihp.com/philes/philcrt/var.html"
+ },
+ {
+  "timestamp": "20020126165729",
+  "path": "/philes/philcrt/whatisit.html",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4642,
+  "sha1": "f1afabb5a7e76193369bec179bbf77061b63e1db",
+  "file": "captures/20020126165729/philes/philcrt/whatisit.html",
+  "wayback": "https://web.archive.org/web/20020126165729/http://www.philihp.com/philes/philcrt/whatisit.html"
+ },
+ {
+  "timestamp": "20020127174640",
+  "path": "/philes/screenop2/screenop2.h",
+  "status": 200,
+  "mime": "text/plain",
+  "bytes": 7083,
+  "sha1": "18281561be2cd7fcadf1324066e01e749fc529d2",
+  "file": "captures/20020127174640/philes/screenop2/screenop2.h",
+  "wayback": "https://web.archive.org/web/20020127174640/http://www.philihp.com/philes/screenop2/screenop2.h"
+ },
+ {
+  "timestamp": "20020131110336",
+  "path": "/philes/winavi.exe",
+  "status": 200,
+  "mime": "application/octet-stream",
+  "bytes": 36864,
+  "sha1": "ba8b37f47e7a100c9287912a933defd926549983",
+  "file": "captures/20020131110336/philes/winavi.exe",
+  "wayback": "https://web.archive.org/web/20020131110336/http://www.philihp.com/philes/winavi.exe"
+ },
+ {
+  "timestamp": "20020201004920",
+  "path": "/philstat/abstract.shtml",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 5914,
+  "sha1": "d3696bc006f7ff32c7cc5ca06e8dc2409bb0352f",
+  "file": "captures/20020201004920/philstat/abstract.shtml",
+  "wayback": "https://web.archive.org/web/20020201004920/http://www.philihp.com/philstat/abstract.shtml"
+ },
+ {
+  "timestamp": "20020201004920",
+  "path": "/philstat/bugreport.shtml",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4626,
+  "sha1": "695a1f6288ff57bc51a4a87dcabaed45cf3f5419",
+  "file": "captures/20020201004920/philstat/bugreport.shtml",
+  "wayback": "https://web.archive.org/web/20020201004920/http://www.philihp.com/philstat/bugreport.shtml"
+ },
+ {
+  "timestamp": "20020201004920",
+  "path": "/philstat/download.shtml",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4625,
+  "sha1": "9fada7ff9b841851bfd39fa45464597f4a0f34d8",
+  "file": "captures/20020201004920/philstat/download.shtml",
+  "wayback": "https://web.archive.org/web/20020201004920/http://www.philihp.com/philstat/download.shtml"
+ },
+ {
+  "timestamp": "20020201004920",
+  "path": "/philstat/faq.shtml",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4620,
+  "sha1": "6f3ae437e7d832c52af9e9d90cb65e02639ffc1a",
+  "file": "captures/20020201004920/philstat/faq.shtml",
+  "wayback": "https://web.archive.org/web/20020201004920/http://www.philihp.com/philstat/faq.shtml"
+ },
+ {
+  "timestamp": "20020201004920",
+  "path": "/philstat/features.shtml",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4625,
+  "sha1": "5f9b49307630ffc88b2b6f87b60308e9a759ab0a",
+  "file": "captures/20020201004920/philstat/features.shtml",
+  "wayback": "https://web.archive.org/web/20020201004920/http://www.philihp.com/philstat/features.shtml"
+ },
+ {
+  "timestamp": "20020201004920",
+  "path": "/philstat/forum.shtml",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4622,
+  "sha1": "1675e2b193e4a25878788cc63c321ab1a869687d",
+  "file": "captures/20020201004920/philstat/forum.shtml",
+  "wayback": "https://web.archive.org/web/20020201004920/http://www.philihp.com/philstat/forum.shtml"
+ },
+ {
+  "timestamp": "20020201004920",
+  "path": "/philstat/graphics/header.png",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4648,
+  "sha1": "30e02dab5ccf961f789ff986099334cf20afcf67",
+  "file": "captures/20020201004920/philstat/graphics/header.png",
+  "wayback": "https://web.archive.org/web/20020201004920/http://www.philihp.com/philstat/graphics/header.png"
+ },
+ {
+  "timestamp": "20020201004920",
+  "path": "/philstat/index.shtml",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4622,
+  "sha1": "9d4802414b63017badff4e8661f6c49f2523cf8d",
+  "file": "captures/20020201004920/philstat/index.shtml",
+  "wayback": "https://web.archive.org/web/20020201004920/http://www.philihp.com/philstat/index.shtml"
+ },
+ {
+  "timestamp": "20020201004920",
+  "path": "/philstat/sample/",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4632,
+  "sha1": "3827144b66582e6fea0626e7e811ff90939b220f",
+  "file": "captures/20020201004920/philstat/sample/index.html",
+  "wayback": "https://web.archive.org/web/20020201004920/http://www.philihp.com/philstat/sample/"
+ },
+ {
+  "timestamp": "20020201004920",
+  "path": "/philstat/troubleshooting.shtml",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4632,
+  "sha1": "99513ee568793e7db0337cb61bfdd279d7b919dd",
+  "file": "captures/20020201004920/philstat/troubleshooting.shtml",
+  "wayback": "https://web.archive.org/web/20020201004920/http://www.philihp.com/philstat/troubleshooting.shtml"
+ },
+ {
+  "timestamp": "20020320121251",
+  "path": "/insane/graphics/Header.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 5647,
+  "sha1": "6a536c320633ee89e1474a5c97df4979269a5f36",
+  "file": "captures/20020320121251/insane/graphics/Header.gif",
+  "wayback": "https://web.archive.org/web/20020320121251/http://www.philihp.com/insane/graphics/Header.gif"
+ },
+ {
+  "timestamp": "20020403162832",
+  "path": "/grfx/clear.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 43,
+  "sha1": "317496a096d6c86486a71d4521994bcd171a6bb3",
+  "file": "captures/20020403162832/grfx/clear.gif",
+  "wayback": "https://web.archive.org/web/20020403162832/http://www.philihp.com/grfx/clear.gif"
+ },
+ {
+  "timestamp": "20020403163335",
+  "path": "/grfx/header.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 14576,
+  "sha1": "cbb3bfee3e42e3cd9b0870ef2a57162d5ea0b552",
+  "file": "captures/20020403163335/grfx/header.gif",
+  "wayback": "https://web.archive.org/web/20020403163335/http://www.philihp.com/grfx/header.gif"
+ },
+ {
+  "timestamp": "20020403164124",
+  "path": "/grfx/ubb/tree-phile.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 625,
+  "sha1": "1348952a24bf66eaab3fe99f299dbc7c3a509b07",
+  "file": "captures/20020403164124/grfx/ubb/tree-phile.gif",
+  "wayback": "https://web.archive.org/web/20020403164124/http://www.philihp.com/grfx/ubb/tree-phile.gif"
+ },
+ {
+  "timestamp": "20020403164719",
+  "path": "/ubb/email.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 119,
+  "sha1": "9dc3204f4e9e0b0bdd650c4dc05536ea6a84cc17",
+  "file": "captures/20020403164719/ubb/email.gif",
+  "wayback": "https://web.archive.org/web/20020403164719/http://www.philihp.com/ubb/email.gif"
+ },
+ {
+  "timestamp": "20020403165350",
+  "path": "/ubb/posticon.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 79,
+  "sha1": "1f16538bf5f9d7f06022faeb4eb01b3581b32b82",
+  "file": "captures/20020403165350/ubb/posticon.gif",
+  "wayback": "https://web.archive.org/web/20020403165350/http://www.philihp.com/ubb/posticon.gif"
+ },
+ {
+  "timestamp": "20020504033733",
+  "path": "/drama/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 734,
+  "sha1": "19c5ae8f053b3eb719c6c846808ab51a8e747e0f",
+  "file": "captures/20020504033733/drama/index.html",
+  "wayback": "https://web.archive.org/web/20020504033733/http://www.philihp.com/drama/"
+ },
+ {
+  "timestamp": "20020504033733",
+  "path": "/drama/fin.jpg",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4609,
+  "sha1": "ec7e232f01ed0fa473af1bdf5038cac3ac8b981a",
+  "file": "captures/20020504033733/drama/fin.jpg",
+  "wayback": "https://web.archive.org/web/20020504033733/http://www.philihp.com/drama/fin.jpg"
+ },
+ {
+  "timestamp": "20020504033733",
+  "path": "/drama/step",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4606,
+  "sha1": "c6a8ed90f46f48de1d2d5d33e396ec9f3bc02f44",
+  "file": "captures/20020504033733/drama/step/index.html",
+  "wayback": "https://web.archive.org/web/20020504033733/http://www.philihp.com/drama/step"
+ },
+ {
+  "timestamp": "20020508075013",
+  "path": "/style.css",
+  "status": 200,
+  "mime": "text/css",
+  "bytes": 139,
+  "sha1": "8af742682c41662bab091f3d80c55bc7b4a6ce8e",
+  "file": "captures/20020508075013/style.css",
+  "wayback": "https://web.archive.org/web/20020508075013/http://www.philihp.com/style.css"
+ },
+ {
+  "timestamp": "20020509081448",
+  "path": "/tutorial/dhtml/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 8853,
+  "sha1": "1601e7361b2d698e89874bb92ffe90a1300dfe2c",
+  "file": "captures/20020509081448/tutorial/dhtml/index.html",
+  "wayback": "https://web.archive.org/web/20020509081448/http://www.philihp.com/tutorial/dhtml/"
+ },
+ {
+  "timestamp": "20020509081448",
+  "path": "/tutorial/dhtml/IMGPREFIX",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4638,
+  "sha1": "bd24ffe9c7e5a3b65ca009b6ce372a018b61d4a4",
+  "file": "captures/20020509081448/tutorial/dhtml/IMGPREFIX/index.html",
+  "wayback": "https://web.archive.org/web/20020509081448/http://www.philihp.com/tutorial/dhtml/IMGPREFIX"
+ },
+ {
+  "timestamp": "20020509081448",
+  "path": "/tutorial/dhtml/alpha.shtml",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4640,
+  "sha1": "a6d3d9a557e7cef96499a26211c59b475421ec96",
+  "file": "captures/20020509081448/tutorial/dhtml/alpha.shtml",
+  "wayback": "https://web.archive.org/web/20020509081448/http://www.philihp.com/tutorial/dhtml/alpha.shtml"
+ },
+ {
+  "timestamp": "20020509081448",
+  "path": "/tutorial/dhtml/pphlogger.js",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4641,
+  "sha1": "125d033551d024dce0b3cb8c2f40da7fa5366370",
+  "file": "captures/20020509081448/tutorial/dhtml/pphlogger.js",
+  "wayback": "https://web.archive.org/web/20020509081448/http://www.philihp.com/tutorial/dhtml/pphlogger.js"
+ },
+ {
+  "timestamp": "20020509081448",
+  "path": "/tutorial/dhtml/slider.shtml",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4641,
+  "sha1": "61f0d91524957eff9ef7be38446c899f2112a748",
+  "file": "captures/20020509081448/tutorial/dhtml/slider.shtml",
+  "wayback": "https://web.archive.org/web/20020509081448/http://www.philihp.com/tutorial/dhtml/slider.shtml"
+ },
+ {
+  "timestamp": "20020509232328",
+  "path": "/tutorial/photoshp/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 7790,
+  "sha1": "94c135fddcd240724e1c64429fa436e8ac414a2b",
+  "file": "captures/20020509232328/tutorial/photoshp/index.html",
+  "wayback": "https://web.archive.org/web/20020509232328/http://www.philihp.com/tutorial/photoshp/"
+ },
+ {
+  "timestamp": "20020511004656",
+  "path": "/resume/resume.print.html",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 6494,
+  "sha1": "2455304ae817928d281af0ce5f356a621a3180ea",
+  "file": "captures/20020511004656/resume/resume.print.html",
+  "wayback": "https://web.archive.org/web/20020511004656/http://www.philihp.com/resume/resume.print.html"
+ },
+ {
+  "timestamp": "20020511190121",
+  "path": "/tsansrcobd/foot.html",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 176,
+  "sha1": "20a7cd3fe0d66cd97924e9af673b87f40dc3e60e",
+  "file": "captures/20020511190121/tsansrcobd/foot.html",
+  "wayback": "https://web.archive.org/web/20020511190121/http://www.philihp.com/tsansrcobd/foot.html"
+ },
+ {
+  "timestamp": "20020512094321",
+  "path": "/tsansrcobd/main.html",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 1842,
+  "sha1": "4681b700a2e0afca25063b75d53145859b373c41",
+  "file": "captures/20020512094321/tsansrcobd/main.html",
+  "wayback": "https://web.archive.org/web/20020512094321/http://www.philihp.com/tsansrcobd/main.html"
+ },
+ {
+  "timestamp": "20020512094321",
+  "path": "/tsansrcobd/standard.css",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4629,
+  "sha1": "ae7516bc960b5fe1205bdca02a468dab8a593a69",
+  "file": "captures/20020512094321/tsansrcobd/standard.css",
+  "wayback": "https://web.archive.org/web/20020512094321/http://www.philihp.com/tsansrcobd/standard.css"
+ },
+ {
+  "timestamp": "20020512232612",
+  "path": "/tutorial/css/basic-create.shtml",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 11620,
+  "sha1": "b56ff844c5b1d09580076601e7bc62343b31ec74",
+  "file": "captures/20020512232612/tutorial/css/basic-create.shtml",
+  "wayback": "https://web.archive.org/web/20020512232612/http://www.philihp.com/tutorial/css/basic-create.shtml"
+ },
+ {
+  "timestamp": "20020519212853",
+  "path": "/tutorial/dhtml/data-binding.shtml",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 12051,
+  "sha1": "fc19c058531d0d25fd7531b2d72d0d1e84336295",
+  "file": "captures/20020519212853/tutorial/dhtml/data-binding.shtml",
+  "wayback": "https://web.archive.org/web/20020519212853/http://www.philihp.com/tutorial/dhtml/data-binding.shtml"
+ },
+ {
+  "timestamp": "20020519213117",
+  "path": "/grfx/chick-sml.jpg",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4612,
+  "sha1": "73de8086c2768c7c45b1dc9472b70f8982595c1d",
+  "file": "captures/20020519213117/grfx/chick-sml.jpg",
+  "wayback": "https://web.archive.org/web/20020519213117/http://www.philihp.com/grfx/chick-sml.jpg"
+ },
+ {
+  "timestamp": "20020519213117",
+  "path": "/tutorial/dhtml/dragish.shtml",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 9425,
+  "sha1": "899e085a5249cad316a31ad0f848fa5fcda28716",
+  "file": "captures/20020519213117/tutorial/dhtml/dragish.shtml",
+  "wayback": "https://web.archive.org/web/20020519213117/http://www.philihp.com/tutorial/dhtml/dragish.shtml"
+ },
+ {
+  "timestamp": "20020824132359",
+  "path": "/grfx/newsicon/storm.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 2171,
+  "sha1": "6b7e53a35867efa7197ad2db66843dc3a659ae0a",
+  "file": "captures/20020824132359/grfx/newsicon/storm.gif",
+  "wayback": "https://web.archive.org/web/20020824132359/http://www.philihp.com/grfx/newsicon/storm.gif"
+ },
+ {
+  "timestamp": "20021002154730",
+  "path": "/insane/5stars.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 2845,
+  "sha1": "bbf737f3a29c653e9992eb1666a0d62da9c5945e",
+  "file": "captures/20021002154730/insane/5stars.gif",
+  "wayback": "https://web.archive.org/web/20021002154730/http://www.philihp.com/insane/5stars.gif"
+ },
+ {
+  "timestamp": "20030412120945",
+  "path": "/trick/aim/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 1221,
+  "sha1": "2a879f01ea5902a7a332255291b963e7a8029086",
+  "file": "captures/20030412120945/trick/aim/index.html",
+  "wayback": "https://web.archive.org/web/20030412120945/http://www.philihp.com/trick/aim/"
+ },
+ {
+  "timestamp": "20030413072406",
+  "path": "/trick/aim/closeall.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 4941,
+  "sha1": "319dcb2e842e7336e0ed5e3086357e9be701f9af",
+  "file": "captures/20030413072406/trick/aim/closeall.gif",
+  "wayback": "https://web.archive.org/web/20030413072406/http://www.philihp.com/trick/aim/closeall.gif"
+ },
+ {
+  "timestamp": "20030413073015",
+  "path": "/trick/aim/directoryopen.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 25571,
+  "sha1": "24d1bbd8f93172a9267b68a7b91e6eb3c7cadd25",
+  "file": "captures/20030413073015/trick/aim/directoryopen.gif",
+  "wayback": "https://web.archive.org/web/20030413073015/http://www.philihp.com/trick/aim/directoryopen.gif"
+ },
+ {
+  "timestamp": "20030413075032",
+  "path": "/trick/aim/happy.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 9197,
+  "sha1": "53e239cd855ac242435d3a49b874785d8c9d66df",
+  "file": "captures/20030413075032/trick/aim/happy.gif",
+  "wayback": "https://web.archive.org/web/20030413075032/http://www.philihp.com/trick/aim/happy.gif"
+ },
+ {
+  "timestamp": "20030413081142",
+  "path": "/trick/aim/openwith.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 12097,
+  "sha1": "2160e8f13ff2b6d076abdce52a35941d3386e859",
+  "file": "captures/20030413081142/trick/aim/openwith.gif",
+  "wayback": "https://web.archive.org/web/20030413081142/http://www.philihp.com/trick/aim/openwith.gif"
+ },
+ {
+  "timestamp": "20030413084604",
+  "path": "/trick/aim/rename.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 27690,
+  "sha1": "f49676c47f71089fe61a66657af86e033acacd29",
+  "file": "captures/20030413084604/trick/aim/rename.gif",
+  "wayback": "https://web.archive.org/web/20030413084604/http://www.philihp.com/trick/aim/rename.gif"
+ },
+ {
+  "timestamp": "20030501005155",
+  "path": "/trick/jack/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 4326,
+  "sha1": "f9b22e41bcffb9cb0688e43197882ffb0097d3d0",
+  "file": "captures/20030501005155/trick/jack/index.html",
+  "wayback": "https://web.archive.org/web/20030501005155/http://www.philihp.com/trick/jack/"
+ },
+ {
+  "timestamp": "20030606034542",
+  "path": "/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 5281,
+  "sha1": "082dea484994bc4157c71bbd5b1ed80e22e788d9",
+  "file": "captures/20030606034542/index.html",
+  "wayback": "https://web.archive.org/web/20030606034542/http://www.philihp.com/"
+ },
+ {
+  "timestamp": "20040119183847",
+  "path": "/pphlogger.js",
+  "status": 200,
+  "mime": "application/x-javascript",
+  "bytes": 3195,
+  "sha1": "28579d4a43108fa86c0e6e900bb36ff76491dfd7",
+  "file": "captures/20040119183847/pphlogger.js",
+  "wayback": "https://web.archive.org/web/20040119183847/http://www.philihp.com/pphlogger.js"
+ },
+ {
+  "timestamp": "20040316183054",
+  "path": "/insane/3highlition.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 8673,
+  "sha1": "9a10a9733f62ffb22b64a3bc83c38fef4ccf89ad",
+  "file": "captures/20040316183054/insane/3highlition.htm",
+  "wayback": "https://web.archive.org/web/20040316183054/http://www.philihp.com/insane/3highlition.htm"
+ },
+ {
+  "timestamp": "20040525023808",
+  "path": "/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 326,
+  "sha1": "38a8c34a4b960a9d62f48ec100d681c935b97aad",
+  "file": "captures/20040525023808/index.html",
+  "wayback": "https://web.archive.org/web/20040525023808/http://www.philihp.com/"
+ },
+ {
+  "timestamp": "20040601140847",
+  "path": "/insane/3blank.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 9506,
+  "sha1": "36e661bdcd3f0d2805438df8facae63993f3bd76",
+  "file": "captures/20040601140847/insane/3blank.htm",
+  "wayback": "https://web.archive.org/web/20040601140847/http://www.philihp.com/insane/3blank.htm"
+ },
+ {
+  "timestamp": "20040629053426",
+  "path": "/grfx/header1.gif",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4610,
+  "sha1": "8b6670fb077d8f8973eec5aef9ceca8f1a40cf87",
+  "file": "captures/20040629053426/grfx/header1.gif",
+  "wayback": "https://web.archive.org/web/20040629053426/http://www.philihp.com/grfx/header1.gif"
+ },
+ {
+  "timestamp": "20040629053426",
+  "path": "/tutorial/css/",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4623,
+  "sha1": "d680b903e3ac13d09f31e883612c094a6e470e06",
+  "file": "captures/20040629053426/tutorial/css/index.html",
+  "wayback": "https://web.archive.org/web/20040629053426/http://www.philihp.com/tutorial/css/"
+ },
+ {
+  "timestamp": "20040629053426",
+  "path": "/tutorial/javascript/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 8187,
+  "sha1": "9279a4b580aa8f8b8422667b35afb64f94d4f645",
+  "file": "captures/20040629053426/tutorial/javascript/index.html",
+  "wayback": "https://web.archive.org/web/20040629053426/http://www.philihp.com/tutorial/javascript/"
+ },
+ {
+  "timestamp": "20040629053426",
+  "path": "/tutorial/javascript/IMGPREFIX",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4653,
+  "sha1": "4ed4b613dc3c7c6b4514d408aa8ba7dbabf02638",
+  "file": "captures/20040629053426/tutorial/javascript/IMGPREFIX/index.html",
+  "wayback": "https://web.archive.org/web/20040629053426/http://www.philihp.com/tutorial/javascript/IMGPREFIX"
+ },
+ {
+  "timestamp": "20040629053426",
+  "path": "/tutorial/javascript/cookie.shtml",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4656,
+  "sha1": "cd64ab69295074cbec62c8e22322fea7a1496a61",
+  "file": "captures/20040629053426/tutorial/javascript/cookie.shtml",
+  "wayback": "https://web.archive.org/web/20040629053426/http://www.philihp.com/tutorial/javascript/cookie.shtml"
+ },
+ {
+  "timestamp": "20040629053426",
+  "path": "/tutorial/javascript/defer.shtml",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4655,
+  "sha1": "76118db4fa504906df9cb020ad49a2e04e341dd6",
+  "file": "captures/20040629053426/tutorial/javascript/defer.shtml",
+  "wayback": "https://web.archive.org/web/20040629053426/http://www.philihp.com/tutorial/javascript/defer.shtml"
+ },
+ {
+  "timestamp": "20040629053426",
+  "path": "/tutorial/javascript/pphlogger.js",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4656,
+  "sha1": "b300d7d7ad9363d5b3e6a53a4943a5b6c8ec4412",
+  "file": "captures/20040629053426/tutorial/javascript/pphlogger.js",
+  "wayback": "https://web.archive.org/web/20040629053426/http://www.philihp.com/tutorial/javascript/pphlogger.js"
+ },
+ {
+  "timestamp": "20040629053426",
+  "path": "/webcam.html",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4595,
+  "sha1": "d621793c687d8934e2897f6e570ac807d0a1cd02",
+  "file": "captures/20040629053426/webcam.html",
+  "wayback": "https://web.archive.org/web/20040629053426/http://www.philihp.com/webcam.html"
+ },
+ {
+  "timestamp": "20040701105556",
+  "path": "/config.js",
+  "status": 200,
+  "mime": "application/x-javascript",
+  "bytes": 412,
+  "sha1": "c9a4269b0c35e848896fe91c7766090f14d4eac7",
+  "file": "captures/20040701105556/config.js",
+  "wayback": "https://web.archive.org/web/20040701105556/http://www.philihp.com/config.js"
+ },
+ {
+  "timestamp": "20040701105556",
+  "path": "/grfx/header/menu",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4624,
+  "sha1": "70fcf1fae6e85fd08e86772387a2d9a3feda3dc2",
+  "file": "captures/20040701105556/grfx/header/menu/index.html",
+  "wayback": "https://web.archive.org/web/20040701105556/http://www.philihp.com/grfx/header/menu"
+ },
+ {
+  "timestamp": "20040702002344",
+  "path": "/ievers.js",
+  "status": 200,
+  "mime": "application/x-javascript",
+  "bytes": 341,
+  "sha1": "9f1c9263b0ba76b0a951d151c804a374f1387dca",
+  "file": "captures/20040702002344/ievers.js",
+  "wayback": "https://web.archive.org/web/20040702002344/http://www.philihp.com/ievers.js"
+ },
+ {
+  "timestamp": "20040702093400",
+  "path": "/philes/philcrt/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 269,
+  "sha1": "b3fa22a98234b296ef54736edb8c6efb7faf3d2f",
+  "file": "captures/20040702093400/philes/philcrt/index.html",
+  "wayback": "https://web.archive.org/web/20040702093400/http://www.philihp.com/philes/philcrt/"
+ },
+ {
+  "timestamp": "20040702093400",
+  "path": "/philes/philcrt/head.html",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4638,
+  "sha1": "8cb41f4f693d54682e9f0dfbcdf3f732ecc6fbee",
+  "file": "captures/20040702093400/philes/philcrt/head.html",
+  "wayback": "https://web.archive.org/web/20040702093400/http://www.philihp.com/philes/philcrt/head.html"
+ },
+ {
+  "timestamp": "20040702161257",
+  "path": "/tsansrcobd/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 474,
+  "sha1": "e323945ad01b741256b249e34be42feee5635e4c",
+  "file": "captures/20040702161257/tsansrcobd/index.html",
+  "wayback": "https://web.archive.org/web/20040702161257/http://www.philihp.com/tsansrcobd/"
+ },
+ {
+  "timestamp": "20040702161257",
+  "path": "/tsansrcobd/head.html",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4626,
+  "sha1": "fe341c322b541ba50e9dd841fa883eee30103c9b",
+  "file": "captures/20040702161257/tsansrcobd/head.html",
+  "wayback": "https://web.archive.org/web/20040702161257/http://www.philihp.com/tsansrcobd/head.html"
+ },
+ {
+  "timestamp": "20040702231143",
+  "path": "/tutorial/javascript/sinslide.shtml",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 8451,
+  "sha1": "58ee537aab9875db951abade69b2d04ef0e6651b",
+  "file": "captures/20040702231143/tutorial/javascript/sinslide.shtml",
+  "wayback": "https://web.archive.org/web/20040702231143/http://www.philihp.com/tutorial/javascript/sinslide.shtml"
+ },
+ {
+  "timestamp": "20040826013547",
+  "path": "/gerbilcam/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 326,
+  "sha1": "38a8c34a4b960a9d62f48ec100d681c935b97aad",
+  "file": "captures/20040826013547/gerbilcam/index.html",
+  "wayback": "https://web.archive.org/web/20040826013547/http://www.philihp.com/gerbilcam/"
+ },
+ {
+  "timestamp": "20040826013547",
+  "path": "/insanity",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 326,
+  "sha1": "38a8c34a4b960a9d62f48ec100d681c935b97aad",
+  "file": "captures/20040826013547/insanity/index.html",
+  "wayback": "https://web.archive.org/web/20040826013547/http://www.philihp.com/insanity"
+ },
+ {
+  "timestamp": "20040826013547",
+  "path": "/insanity/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 326,
+  "sha1": "38a8c34a4b960a9d62f48ec100d681c935b97aad",
+  "file": "captures/20040826013547/insanity/index.html",
+  "wayback": "https://web.archive.org/web/20040826013547/http://www.philihp.com/insanity/"
+ },
+ {
+  "timestamp": "20040826013547",
+  "path": "/makemenu.js",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 326,
+  "sha1": "38a8c34a4b960a9d62f48ec100d681c935b97aad",
+  "file": "captures/20040826013547/makemenu.js",
+  "wayback": "https://web.archive.org/web/20040826013547/http://www.philihp.com/makemenu.js"
+ },
+ {
+  "timestamp": "20040826013547",
+  "path": "/philes/aimsort/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 326,
+  "sha1": "38a8c34a4b960a9d62f48ec100d681c935b97aad",
+  "file": "captures/20040826013547/philes/aimsort/index.html",
+  "wayback": "https://web.archive.org/web/20040826013547/http://www.philihp.com/philes/aimsort/"
+ },
+ {
+  "timestamp": "20040826013547",
+  "path": "/philes/dslmaps/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 326,
+  "sha1": "38a8c34a4b960a9d62f48ec100d681c935b97aad",
+  "file": "captures/20040826013547/philes/dslmaps/index.html",
+  "wayback": "https://web.archive.org/web/20040826013547/http://www.philihp.com/philes/dslmaps/"
+ },
+ {
+  "timestamp": "20040826013547",
+  "path": "/univese.zip",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 326,
+  "sha1": "38a8c34a4b960a9d62f48ec100d681c935b97aad",
+  "file": "captures/20040826013547/univese.zip",
+  "wayback": "https://web.archive.org/web/20040826013547/http://www.philihp.com/univese.zip"
+ },
+ {
+  "timestamp": "20041015054347",
+  "path": "/drama/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 734,
+  "sha1": "19c5ae8f053b3eb719c6c846808ab51a8e747e0f",
+  "file": "captures/20041015054347/drama/index.html",
+  "wayback": "https://web.archive.org/web/20041015054347/http://www.philihp.com/drama/"
+ },
+ {
+  "timestamp": "20041015054347",
+  "path": "/drama/fin.jpg",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4609,
+  "sha1": "f7652e75d2d1020b515e412663ed30a070e85046",
+  "file": "captures/20041015054347/drama/fin.jpg",
+  "wayback": "https://web.archive.org/web/20041015054347/http://www.philihp.com/drama/fin.jpg"
+ },
+ {
+  "timestamp": "20041015054347",
+  "path": "/drama/step",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4606,
+  "sha1": "bd9c637b2c8289d435cbf8143c3145e0da21a04e",
+  "file": "captures/20041015054347/drama/step/index.html",
+  "wayback": "https://web.archive.org/web/20041015054347/http://www.philihp.com/drama/step"
+ },
+ {
+  "timestamp": "20041018040729",
+  "path": "/insane/graphics/DNArrow.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 839,
+  "sha1": "00b5c0b9463a4970f89b47754b5dab06faf184be",
+  "file": "captures/20041018040729/insane/graphics/DNArrow.gif",
+  "wayback": "https://web.archive.org/web/20041018040729/http://www.philihp.com/insane/graphics/DNArrow.gif"
+ },
+ {
+  "timestamp": "20041018104556",
+  "path": "/insane/graphics/2000.jpg",
+  "status": 200,
+  "mime": "image/jpeg",
+  "bytes": 28354,
+  "sha1": "565d14e582e12dde63d5d2e0bc2140ade56c7d79",
+  "file": "captures/20041018104556/insane/graphics/2000.jpg",
+  "wayback": "https://web.archive.org/web/20041018104556/http://www.philihp.com/insane/graphics/2000.jpg"
+ },
+ {
+  "timestamp": "20041018110717",
+  "path": "/insane/graphics/Clear.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 43,
+  "sha1": "317496a096d6c86486a71d4521994bcd171a6bb3",
+  "file": "captures/20041018110717/insane/graphics/Clear.gif",
+  "wayback": "https://web.archive.org/web/20041018110717/http://www.philihp.com/insane/graphics/Clear.gif"
+ },
+ {
+  "timestamp": "20041018113547",
+  "path": "/insane/graphics/DeadAlive.jpg",
+  "status": 200,
+  "mime": "image/jpeg",
+  "bytes": 39604,
+  "sha1": "339a2746ad86e799688fc66382a7df3cdd34801c",
+  "file": "captures/20041018113547/insane/graphics/DeadAlive.jpg",
+  "wayback": "https://web.archive.org/web/20041018113547/http://www.philihp.com/insane/graphics/DeadAlive.jpg"
+ },
+ {
+  "timestamp": "20041018121246",
+  "path": "/insane/graphics/DeadAlive2.jpg",
+  "status": 200,
+  "mime": "image/jpeg",
+  "bytes": 39780,
+  "sha1": "102bfbc22cf2f7ac346b5c8801904915c4d8593a",
+  "file": "captures/20041018121246/insane/graphics/DeadAlive2.jpg",
+  "wayback": "https://web.archive.org/web/20041018121246/http://www.philihp.com/insane/graphics/DeadAlive2.jpg"
+ },
+ {
+  "timestamp": "20041018121932",
+  "path": "/insane/graphics/Ferret.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 125,
+  "sha1": "890b82df3570a6ff8ff34fda3ebe9cdc27bf76e1",
+  "file": "captures/20041018121932/insane/graphics/Ferret.gif",
+  "wayback": "https://web.archive.org/web/20041018121932/http://www.philihp.com/insane/graphics/Ferret.gif"
+ },
+ {
+  "timestamp": "20041019012840",
+  "path": "/insane/graphics/GTArrow.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 297,
+  "sha1": "2b515306cc4b8a2276b5e45916c8df6b8f7e4abd",
+  "file": "captures/20041019012840/insane/graphics/GTArrow.gif",
+  "wayback": "https://web.archive.org/web/20041019012840/http://www.philihp.com/insane/graphics/GTArrow.gif"
+ },
+ {
+  "timestamp": "20041019020445",
+  "path": "/insane/graphics/LFArrow.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 835,
+  "sha1": "5bcccb7c1792446449b42028e6558bf96808c245",
+  "file": "captures/20041019020445/insane/graphics/LFArrow.gif",
+  "wayback": "https://web.archive.org/web/20041019020445/http://www.philihp.com/insane/graphics/LFArrow.gif"
+ },
+ {
+  "timestamp": "20041019023850",
+  "path": "/insane/graphics/Persona.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 68539,
+  "sha1": "20f4acb752035776ffdda8bb918c16a28465d834",
+  "file": "captures/20041019023850/insane/graphics/Persona.gif",
+  "wayback": "https://web.archive.org/web/20041019023850/http://www.philihp.com/insane/graphics/Persona.gif"
+ },
+ {
+  "timestamp": "20041019031353",
+  "path": "/insane/graphics/RTArrow.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 833,
+  "sha1": "4c7adb6134ba2acb6e8dd305ea638039edd93d59",
+  "file": "captures/20041019031353/insane/graphics/RTArrow.gif",
+  "wayback": "https://web.archive.org/web/20041019031353/http://www.philihp.com/insane/graphics/RTArrow.gif"
+ },
+ {
+  "timestamp": "20041019032347",
+  "path": "/insane/graphics/SScouts.jpg",
+  "status": 200,
+  "mime": "image/jpeg",
+  "bytes": 175205,
+  "sha1": "da364917fb211438ad0f35b83b6e842fb7dfa89a",
+  "file": "captures/20041019032347/insane/graphics/SScouts.jpg",
+  "wayback": "https://web.archive.org/web/20041019032347/http://www.philihp.com/insane/graphics/SScouts.jpg"
+ },
+ {
+  "timestamp": "20041019035542",
+  "path": "/insane/graphics/Sam.jpg",
+  "status": 200,
+  "mime": "image/jpeg",
+  "bytes": 22994,
+  "sha1": "a5951b8899c0586dfd871401e038f05a7e34200f",
+  "file": "captures/20041019035542/insane/graphics/Sam.jpg",
+  "wayback": "https://web.archive.org/web/20041019035542/http://www.philihp.com/insane/graphics/Sam.jpg"
+ },
+ {
+  "timestamp": "20041024074209",
+  "path": "/trick/aim/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 1221,
+  "sha1": "2a879f01ea5902a7a332255291b963e7a8029086",
+  "file": "captures/20041024074209/trick/aim/index.html",
+  "wayback": "https://web.archive.org/web/20041024074209/http://www.philihp.com/trick/aim/"
+ },
+ {
+  "timestamp": "20041028031652",
+  "path": "/insane/graphics/Stupid.jpg",
+  "status": 200,
+  "mime": "image/jpeg",
+  "bytes": 14422,
+  "sha1": "c8343082eddcd65abef919ef7b6a838b2b3cfb8e",
+  "file": "captures/20041028031652/insane/graphics/Stupid.jpg",
+  "wayback": "https://web.archive.org/web/20041028031652/http://www.philihp.com/insane/graphics/Stupid.jpg"
+ },
+ {
+  "timestamp": "20041028035045",
+  "path": "/insane/graphics/UPArrow.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 839,
+  "sha1": "7f3269f7b4b3b7bcc7e159ffc7b3a189026c8aae",
+  "file": "captures/20041028035045/insane/graphics/UPArrow.gif",
+  "wayback": "https://web.archive.org/web/20041028035045/http://www.philihp.com/insane/graphics/UPArrow.gif"
+ },
+ {
+  "timestamp": "20041028042748",
+  "path": "/insane/graphics/euroseal.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 13047,
+  "sha1": "9cae1e7599c0472f25608c831172f06c1755879d",
+  "file": "captures/20041028042748/insane/graphics/euroseal.gif",
+  "wayback": "https://web.archive.org/web/20041028042748/http://www.philihp.com/insane/graphics/euroseal.gif"
+ },
+ {
+  "timestamp": "20041031204615",
+  "path": "/insane/graphics/fortune1.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 13308,
+  "sha1": "70e133bab8d9ea8cbf9ce0ad6b3889e7463265d0",
+  "file": "captures/20041031204615/insane/graphics/fortune1.gif",
+  "wayback": "https://web.archive.org/web/20041031204615/http://www.philihp.com/insane/graphics/fortune1.gif"
+ },
+ {
+  "timestamp": "20041031210931",
+  "path": "/insane/graphics/fortune2.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 13269,
+  "sha1": "20072b647d3a16c1505e5c30fd9560c79ef6cb57",
+  "file": "captures/20041031210931/insane/graphics/fortune2.gif",
+  "wayback": "https://web.archive.org/web/20041031210931/http://www.philihp.com/insane/graphics/fortune2.gif"
+ },
+ {
+  "timestamp": "20041204014245",
+  "path": "/insane/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 12959,
+  "sha1": "71dffbfe113331c0f0e6bbcfea97181aefe8da16",
+  "file": "captures/20041204014245/insane/index.html",
+  "wayback": "https://web.archive.org/web/20041204014245/http://www.philihp.com/insane/"
+ },
+ {
+  "timestamp": "20041205085740",
+  "path": "/insane/3award.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 11252,
+  "sha1": "38fd0c3c927cd685c0d78634b18c60594614a3ff",
+  "file": "captures/20041205085740/insane/3award.htm",
+  "wayback": "https://web.archive.org/web/20041205085740/http://www.philihp.com/insane/3award.htm"
+ },
+ {
+  "timestamp": "20041205144431",
+  "path": "/insane/0answer.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 9749,
+  "sha1": "d2ba94d95168fb8c1647cc754aa48860467fa198",
+  "file": "captures/20041205144431/insane/0answer.htm",
+  "wayback": "https://web.archive.org/web/20041205144431/http://www.philihp.com/insane/0answer.htm"
+ },
+ {
+  "timestamp": "20041229230348",
+  "path": "/insane/1bio2.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 16851,
+  "sha1": "4f52070a18868d5e6b288c64c78182365ffb1ce8",
+  "file": "captures/20041229230348/insane/1bio2.htm",
+  "wayback": "https://web.archive.org/web/20041229230348/http://www.philihp.com/insane/1bio2.htm"
+ },
+ {
+  "timestamp": "20041231083612",
+  "path": "/insane/1calvin.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 8692,
+  "sha1": "a7577cee839f18e0e0cda1e319acaf0dbb9d0059",
+  "file": "captures/20041231083612/insane/1calvin.htm",
+  "wayback": "https://web.archive.org/web/20041231083612/http://www.philihp.com/insane/1calvin.htm"
+ },
+ {
+  "timestamp": "20050101033810",
+  "path": "/insane/1miscskin.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 11240,
+  "sha1": "c7bea6969032aaf5ba0d5e2eeeaeddd7f568a83c",
+  "file": "captures/20050101033810/insane/1miscskin.htm",
+  "wayback": "https://web.archive.org/web/20050101033810/http://www.philihp.com/insane/1miscskin.htm"
+ },
+ {
+  "timestamp": "20050101033813",
+  "path": "/insane/2apology.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 10144,
+  "sha1": "5696d1109ade64212b05533ad3b7218cc6350e49",
+  "file": "captures/20050101033813/insane/2apology.htm",
+  "wayback": "https://web.archive.org/web/20050101033813/http://www.philihp.com/insane/2apology.htm"
+ },
+ {
+  "timestamp": "20050101205759",
+  "path": "/insane/2fortune.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 10072,
+  "sha1": "f9be406a830606d7b2cde8caf0c25321d9472b8d",
+  "file": "captures/20050101205759/insane/2fortune.htm",
+  "wayback": "https://web.archive.org/web/20050101205759/http://www.philihp.com/insane/2fortune.htm"
+ },
+ {
+  "timestamp": "20050102142136",
+  "path": "/insane/2guide.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 9347,
+  "sha1": "ce23c85eac6fef2eb3883accd5a41b498fe5bd52",
+  "file": "captures/20050102142136/insane/2guide.htm",
+  "wayback": "https://web.archive.org/web/20050102142136/http://www.philihp.com/insane/2guide.htm"
+ },
+ {
+  "timestamp": "20050102142212",
+  "path": "/insane/2humor.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 483,
+  "sha1": "05f8dbe0d60b8e2b3202af2539d80835806fcb5a",
+  "file": "captures/20050102142212/insane/2humor.htm",
+  "wayback": "https://web.archive.org/web/20050102142212/http://www.philihp.com/insane/2humor.htm"
+ },
+ {
+  "timestamp": "20050103095356",
+  "path": "/insane/2playlist.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 16991,
+  "sha1": "795873cf724bc39bf366e4ad87eea3c376a89f48",
+  "file": "captures/20050103095356/insane/2playlist.htm",
+  "wayback": "https://web.archive.org/web/20050103095356/http://www.philihp.com/insane/2playlist.htm"
+ },
+ {
+  "timestamp": "20050103095542",
+  "path": "/insane/2links.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 14423,
+  "sha1": "9a57daf9191716d98ebf2afccd52a4012f008eec",
+  "file": "captures/20050103095542/insane/2links.htm",
+  "wayback": "https://web.archive.org/web/20050103095542/http://www.philihp.com/insane/2links.htm"
+ },
+ {
+  "timestamp": "20050104020732",
+  "path": "/insane/2programs.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 11085,
+  "sha1": "68d581a25ca172e5578115df608309a38431c8f2",
+  "file": "captures/20050104020732/insane/2programs.htm",
+  "wayback": "https://web.archive.org/web/20050104020732/http://www.philihp.com/insane/2programs.htm"
+ },
+ {
+  "timestamp": "20050104020815",
+  "path": "/insane/2responce.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 14335,
+  "sha1": "11d38d7005c89635dd235709fa9456e4b194ce1a",
+  "file": "captures/20050104020815/insane/2responce.htm",
+  "wayback": "https://web.archive.org/web/20050104020815/http://www.philihp.com/insane/2responce.htm"
+ },
+ {
+  "timestamp": "20050104053819",
+  "path": "/insane/graphics/calvin.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 62363,
+  "sha1": "8db20b7ee56754fd6344f4e189bd696a0fbeb5db",
+  "file": "captures/20050104053819/insane/graphics/calvin.gif",
+  "wayback": "https://web.archive.org/web/20050104053819/http://www.philihp.com/insane/graphics/calvin.gif"
+ },
+ {
+  "timestamp": "20050105022424",
+  "path": "/insane/2self.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 7944,
+  "sha1": "4acb705ee03fc6f1b4b6d6187e36c20f1672d3e2",
+  "file": "captures/20050105022424/insane/2self.htm",
+  "wayback": "https://web.archive.org/web/20050105022424/http://www.philihp.com/insane/2self.htm"
+ },
+ {
+  "timestamp": "20050105022459",
+  "path": "/insane/3arrow.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 9924,
+  "sha1": "de3abca6b74569f73f38b119297517f20e318af0",
+  "file": "captures/20050105022459/insane/3arrow.htm",
+  "wayback": "https://web.archive.org/web/20050105022459/http://www.philihp.com/insane/3arrow.htm"
+ },
+ {
+  "timestamp": "20050106012134",
+  "path": "/insane/3award1.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 15824,
+  "sha1": "720b554509f29ec5e7b75b06476d93911362da49",
+  "file": "captures/20050106012134/insane/3award1.htm",
+  "wayback": "https://web.archive.org/web/20050106012134/http://www.philihp.com/insane/3award1.htm"
+ },
+ {
+  "timestamp": "20050106012159",
+  "path": "/insane/3back.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 12635,
+  "sha1": "b2464f9aa937d5b50037d2bfa4f1904595f0615a",
+  "file": "captures/20050106012159/insane/3back.htm",
+  "wayback": "https://web.archive.org/web/20050106012159/http://www.philihp.com/insane/3back.htm"
+ },
+ {
+  "timestamp": "20050106170314",
+  "path": "/insane/3dream.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 12856,
+  "sha1": "94c1bac86bece6f57c956b85460659f1f6019996",
+  "file": "captures/20050106170314/insane/3dream.htm",
+  "wayback": "https://web.archive.org/web/20050106170314/http://www.philihp.com/insane/3dream.htm"
+ },
+ {
+  "timestamp": "20050107071805",
+  "path": "/insane/3manifest.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 13137,
+  "sha1": "a9cbf56d5a9cb264c7ca23d9594185e47f759356",
+  "file": "captures/20050107071805/insane/3manifest.htm",
+  "wayback": "https://web.archive.org/web/20050107071805/http://www.philihp.com/insane/3manifest.htm"
+ },
+ {
+  "timestamp": "20050108003007",
+  "path": "/insane/3rhyme.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 10813,
+  "sha1": "a9e3b5ff6f67781c0478f363af895133bc930698",
+  "file": "captures/20050108003007/insane/3rhyme.htm",
+  "wayback": "https://web.archive.org/web/20050108003007/http://www.philihp.com/insane/3rhyme.htm"
+ },
+ {
+  "timestamp": "20050108003044",
+  "path": "/insane/3persona.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 8160,
+  "sha1": "4c71d660e75ca9b2b40d5510b91e19c507de1c9a",
+  "file": "captures/20050108003044/insane/3persona.htm",
+  "wayback": "https://web.archive.org/web/20050108003044/http://www.philihp.com/insane/3persona.htm"
+ },
+ {
+  "timestamp": "20050108173803",
+  "path": "/insane/3wrath.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 9205,
+  "sha1": "ec8aaa0747b85df2a3bd888fc4edfdafd1b01847",
+  "file": "captures/20050108173803/insane/3wrath.htm",
+  "wayback": "https://web.archive.org/web/20050108173803/http://www.philihp.com/insane/3wrath.htm"
+ },
+ {
+  "timestamp": "20050108173818",
+  "path": "/insane/3trayc.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 8138,
+  "sha1": "300ce799dae119e5a6d5ce274f877b18d3ef048a",
+  "file": "captures/20050108173818/insane/3trayc.htm",
+  "wayback": "https://web.archive.org/web/20050108173818/http://www.philihp.com/insane/3trayc.htm"
+ },
+ {
+  "timestamp": "20050109083010",
+  "path": "/insane/4euro.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 8391,
+  "sha1": "57c93e76e2a144adde92f6aab8567563e7d87ee8",
+  "file": "captures/20050109083010/insane/4euro.htm",
+  "wayback": "https://web.archive.org/web/20050109083010/http://www.philihp.com/insane/4euro.htm"
+ },
+ {
+  "timestamp": "20050109083053",
+  "path": "/insane/4banner.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 9883,
+  "sha1": "e634455248bf72a4664c35337601ac2090feb673",
+  "file": "captures/20050109083053/insane/4banner.htm",
+  "wayback": "https://web.archive.org/web/20050109083053/http://www.philihp.com/insane/4banner.htm"
+ },
+ {
+  "timestamp": "20050109221251",
+  "path": "/insane/4info.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 8931,
+  "sha1": "34d5d3f61e60baa523dfbdfe9dad2bee7cf6bfad",
+  "file": "captures/20050109221251/insane/4info.htm",
+  "wayback": "https://web.archive.org/web/20050109221251/http://www.philihp.com/insane/4info.htm"
+ },
+ {
+  "timestamp": "20050109221331",
+  "path": "/insane/4me.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 7587,
+  "sha1": "119261b31205da78800ee3c38a4939a99b1799f8",
+  "file": "captures/20050109221331/insane/4me.htm",
+  "wayback": "https://web.archive.org/web/20050109221331/http://www.philihp.com/insane/4me.htm"
+ },
+ {
+  "timestamp": "20050110114945",
+  "path": "/insane/4news.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 9302,
+  "sha1": "6dc42a3750463a0daf1178d305d485560983ead2",
+  "file": "captures/20050110114945/insane/4news.htm",
+  "wayback": "https://web.archive.org/web/20050110114945/http://www.philihp.com/insane/4news.htm"
+ },
+ {
+  "timestamp": "20050110114949",
+  "path": "/insane/4mimes.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 7895,
+  "sha1": "f7405f29eab053f5ad0bd6869ada32f7b3e6c917",
+  "file": "captures/20050110114949/insane/4mimes.htm",
+  "wayback": "https://web.archive.org/web/20050110114949/http://www.philihp.com/insane/4mimes.htm"
+ },
+ {
+  "timestamp": "20050110231947",
+  "path": "/insane/graphics/Xam.jpg",
+  "status": 200,
+  "mime": "image/jpeg",
+  "bytes": 61373,
+  "sha1": "978e99b1e3856cbef05e9ca34934e4a4ea6e7d82",
+  "file": "captures/20050110231947/insane/graphics/Xam.jpg",
+  "wayback": "https://web.archive.org/web/20050110231947/http://www.philihp.com/insane/graphics/Xam.jpg"
+ },
+ {
+  "timestamp": "20050111040637",
+  "path": "/insane/graphics/scene1.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 2698,
+  "sha1": "7546375325d50c912be9ee355fe87d797f337cff",
+  "file": "captures/20050111040637/insane/graphics/scene1.gif",
+  "wayback": "https://web.archive.org/web/20050111040637/http://www.philihp.com/insane/graphics/scene1.gif"
+ },
+ {
+  "timestamp": "20050111061000",
+  "path": "/insane/graphics/scene2.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 650,
+  "sha1": "3cc41a669d8332fea5f0b025220da8a37f6876e6",
+  "file": "captures/20050111061000/insane/graphics/scene2.gif",
+  "wayback": "https://web.archive.org/web/20050111061000/http://www.philihp.com/insane/graphics/scene2.gif"
+ },
+ {
+  "timestamp": "20050111084901",
+  "path": "/insane/graphics/fortune3.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 13186,
+  "sha1": "5c88c60849d7e7d2042b811678d6fbddc407fa82",
+  "file": "captures/20050111084901/insane/graphics/fortune3.gif",
+  "wayback": "https://web.archive.org/web/20050111084901/http://www.philihp.com/insane/graphics/fortune3.gif"
+ },
+ {
+  "timestamp": "20050111090750",
+  "path": "/insane/graphics/fortune4.gif",
+  "status": 200,
+  "mime": "image/gif",
+  "bytes": 14254,
+  "sha1": "dae66573f824ef2eaf2853b49f82d072e865eb72",
+  "file": "captures/20050111090750/insane/graphics/fortune4.gif",
+  "wayback": "https://web.archive.org/web/20050111090750/http://www.philihp.com/insane/graphics/fortune4.gif"
+ },
+ {
+  "timestamp": "20050112234505",
+  "path": "/insane/4poem.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 9143,
+  "sha1": "bb348e03093239a8be3959e9c885ea3029d0cd46",
+  "file": "captures/20050112234505/insane/4poem.htm",
+  "wayback": "https://web.archive.org/web/20050112234505/http://www.philihp.com/insane/4poem.htm"
+ },
+ {
+  "timestamp": "20050112234509",
+  "path": "/insane/4yeah.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 7632,
+  "sha1": "a81078005c3078bb414a277c912bf85c90665733",
+  "file": "captures/20050112234509/insane/4yeah.htm",
+  "wayback": "https://web.archive.org/web/20050112234509/http://www.philihp.com/insane/4yeah.htm"
+ },
+ {
+  "timestamp": "20050114212733",
+  "path": "/index.html",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 326,
+  "sha1": "38a8c34a4b960a9d62f48ec100d681c935b97aad",
+  "file": "captures/20050114212733/index.html",
+  "wayback": "https://web.archive.org/web/20050114212733/http://www.philihp.com/index.html"
+ },
+ {
+  "timestamp": "20050117034609",
+  "path": "/insane/20responce.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 8469,
+  "sha1": "279c923a7785dc137088acb21a3d5c0a33af4536",
+  "file": "captures/20050117034609/insane/20responce.htm",
+  "wayback": "https://web.archive.org/web/20050117034609/http://www.philihp.com/insane/20responce.htm"
+ },
+ {
+  "timestamp": "20050121043754",
+  "path": "/insane/2linktome.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 12170,
+  "sha1": "b761f8622179ececc450b350d06ade3cc72ea10c",
+  "file": "captures/20050121043754/insane/2linktome.htm",
+  "wayback": "https://web.archive.org/web/20050121043754/http://www.philihp.com/insane/2linktome.htm"
+ },
+ {
+  "timestamp": "20050121051547",
+  "path": "/insane/0sendstuff.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 7010,
+  "sha1": "9646820ce037b5d8cb7c1273617a05a284a0a856",
+  "file": "captures/20050121051547/insane/0sendstuff.htm",
+  "wayback": "https://web.archive.org/web/20050121051547/http://www.philihp.com/insane/0sendstuff.htm"
+ },
+ {
+  "timestamp": "20050122003839",
+  "path": "/insane/3rhymephil.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 12302,
+  "sha1": "efbb4b9dedebe5ef41b1743de14fd7c21ace7377",
+  "file": "captures/20050122003839/insane/3rhymephil.htm",
+  "wayback": "https://web.archive.org/web/20050122003839/http://www.philihp.com/insane/3rhymephil.htm"
+ },
+ {
+  "timestamp": "20050122005912",
+  "path": "/insane/35stars.html",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 11839,
+  "sha1": "23f2ba975017bd555a9e8e0ae78140ab3e6af7b8",
+  "file": "captures/20050122005912/insane/35stars.html",
+  "wayback": "https://web.archive.org/web/20050122005912/http://www.philihp.com/insane/35stars.html"
+ },
+ {
+  "timestamp": "20050122195249",
+  "path": "/insane/graphics/nothingampeq.JPG",
+  "status": 200,
+  "mime": "image/jpeg",
+  "bytes": 33418,
+  "sha1": "13f8d0c649336c2745866b6684270beeb3bee26b",
+  "file": "captures/20050122195249/insane/graphics/nothingampeq.JPG",
+  "wayback": "https://web.archive.org/web/20050122195249/http://www.philihp.com/insane/graphics/nothingampeq.JPG"
+ },
+ {
+  "timestamp": "20050122195826",
+  "path": "/insane/graphics/nothingampmain.JPG",
+  "status": 200,
+  "mime": "image/jpeg",
+  "bytes": 34455,
+  "sha1": "e41196c8500c61984439480a6b848440622b8119",
+  "file": "captures/20050122195826/insane/graphics/nothingampmain.JPG",
+  "wayback": "https://web.archive.org/web/20050122195826/http://www.philihp.com/insane/graphics/nothingampmain.JPG"
+ },
+ {
+  "timestamp": "20050123182434",
+  "path": "/insane/graphics/nothingamppl.JPG",
+  "status": 200,
+  "mime": "image/jpeg",
+  "bytes": 25077,
+  "sha1": "8702480201414138d82fb52672472397588ed9c8",
+  "file": "captures/20050123182434/insane/graphics/nothingamppl.JPG",
+  "wayback": "https://web.archive.org/web/20050123182434/http://www.philihp.com/insane/graphics/nothingamppl.JPG"
+ },
+ {
+  "timestamp": "20050209050217",
+  "path": "/insane/1goldeneye.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 52657,
+  "sha1": "7d59d4b93ede1f6b2552d9f0019221e0e77165f1",
+  "file": "captures/20050209050217/insane/1goldeneye.htm",
+  "wayback": "https://web.archive.org/web/20050209050217/http://www.philihp.com/insane/1goldeneye.htm"
+ },
+ {
+  "timestamp": "20050209102650",
+  "path": "/insane/0email.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 21274,
+  "sha1": "657951e0b1ffcf99673122eb0cce5997259cddcf",
+  "file": "captures/20050209102650/insane/0email.htm",
+  "wayback": "https://web.archive.org/web/20050209102650/http://www.philihp.com/insane/0email.htm"
+ },
+ {
+  "timestamp": "20050209102742",
+  "path": "/insane/1aolsucks.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 12926,
+  "sha1": "889286f64eebb25ef27eff06e153d8f2d8a6f7fd",
+  "file": "captures/20050209102742/insane/1aolsucks.htm",
+  "wayback": "https://web.archive.org/web/20050209102742/http://www.philihp.com/insane/1aolsucks.htm"
+ },
+ {
+  "timestamp": "20050209102842",
+  "path": "/insane/1battlenet.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 13719,
+  "sha1": "765024208158dcac1e818cd6d563e0ca922d3016",
+  "file": "captures/20050209102842/insane/1battlenet.htm",
+  "wayback": "https://web.archive.org/web/20050209102842/http://www.philihp.com/insane/1battlenet.htm"
+ },
+ {
+  "timestamp": "20050209102943",
+  "path": "/insane/1bio.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 9125,
+  "sha1": "aa03d8282717edafa5298d4396bb0c6865a3a94b",
+  "file": "captures/20050209102943/insane/1bio.htm",
+  "wayback": "https://web.archive.org/web/20050209102943/http://www.philihp.com/insane/1bio.htm"
+ },
+ {
+  "timestamp": "20050209103138",
+  "path": "/insane/1explanation.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 11983,
+  "sha1": "e4e8291cf64a387d28c3debcdc1124d2fa5c35c8",
+  "file": "captures/20050209103138/insane/1explanation.htm",
+  "wayback": "https://web.archive.org/web/20050209103138/http://www.philihp.com/insane/1explanation.htm"
+ },
+ {
+  "timestamp": "20050209103303",
+  "path": "/insane/1hate.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 13906,
+  "sha1": "12a0761f662cd6e9d218871b81ff75244efa5b67",
+  "file": "captures/20050209103303/insane/1hate.htm",
+  "wayback": "https://web.archive.org/web/20050209103303/http://www.philihp.com/insane/1hate.htm"
+ },
+ {
+  "timestamp": "20050209103330",
+  "path": "/insane/1misc.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 9549,
+  "sha1": "18c4b8e2471138f3576fad8c63be3248756a84a3",
+  "file": "captures/20050209103330/insane/1misc.htm",
+  "wayback": "https://web.archive.org/web/20050209103330/http://www.philihp.com/insane/1misc.htm"
+ },
+ {
+  "timestamp": "20050209103441",
+  "path": "/insane/1quotes.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 10635,
+  "sha1": "0e24ae86cb35722c0282730e55e2f24487c2ac32",
+  "file": "captures/20050209103441/insane/1quotes.htm",
+  "wayback": "https://web.archive.org/web/20050209103441/http://www.philihp.com/insane/1quotes.htm"
+ },
+ {
+  "timestamp": "20050209103629",
+  "path": "/insane/1thoughts.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 19823,
+  "sha1": "41742e5369d42946e5ab0afa13c9276b4f26dbd2",
+  "file": "captures/20050209103629/insane/1thoughts.htm",
+  "wayback": "https://web.archive.org/web/20050209103629/http://www.philihp.com/insane/1thoughts.htm"
+ },
+ {
+  "timestamp": "20050209103733",
+  "path": "/insane/1wom.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 8999,
+  "sha1": "acb9baba3b070db445e7f01042d1125381c79949",
+  "file": "captures/20050209103733/insane/1wom.htm",
+  "wayback": "https://web.archive.org/web/20050209103733/http://www.philihp.com/insane/1wom.htm"
+ },
+ {
+  "timestamp": "20050209103830",
+  "path": "/insane/index2.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 10972,
+  "sha1": "a207cd3c64052a0e09acf901f3f7fb9988b4cb85",
+  "file": "captures/20050209103830/insane/index2.htm",
+  "wayback": "https://web.archive.org/web/20050209103830/http://www.philihp.com/insane/index2.htm"
+ },
+ {
+  "timestamp": "20050209103904",
+  "path": "/insane/section1.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 8380,
+  "sha1": "87e00ae15560ad77f4b11c3fd42ead0b31d4e1f7",
+  "file": "captures/20050209103904/insane/section1.htm",
+  "wayback": "https://web.archive.org/web/20050209103904/http://www.philihp.com/insane/section1.htm"
+ },
+ {
+  "timestamp": "20050209104035",
+  "path": "/insane/section2.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 8116,
+  "sha1": "ddf08b3258988f85858912b02e65d1c8411fd7d9",
+  "file": "captures/20050209104035/insane/section2.htm",
+  "wayback": "https://web.archive.org/web/20050209104035/http://www.philihp.com/insane/section2.htm"
+ },
+ {
+  "timestamp": "20050209104144",
+  "path": "/insane/section3.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 8151,
+  "sha1": "01db52da9ca59807a6ba7ed851c7156a18b6bfb1",
+  "file": "captures/20050209104144/insane/section3.htm",
+  "wayback": "https://web.archive.org/web/20050209104144/http://www.philihp.com/insane/section3.htm"
+ },
+ {
+  "timestamp": "20050209104219",
+  "path": "/insane/section4.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 7642,
+  "sha1": "c5ab42de4dfc344abb5549b56f96efde0dd01df8",
+  "file": "captures/20050209104219/insane/section4.htm",
+  "wayback": "https://web.archive.org/web/20050209104219/http://www.philihp.com/insane/section4.htm"
+ },
+ {
+  "timestamp": "20050209142905",
+  "path": "/insane/2art.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 11275,
+  "sha1": "d9cf1c6e3463cb60794f361c47b61d226ca6c07b",
+  "file": "captures/20050209142905/insane/2art.htm",
+  "wayback": "https://web.archive.org/web/20050209142905/http://www.philihp.com/insane/2art.htm"
+ },
+ {
+  "timestamp": "20050209184349",
+  "path": "/insane/1hatelike.htm",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 10762,
+  "sha1": "7d8b70d05efaf7bd8782124a264fc663547c7cf1",
+  "file": "captures/20050209184349/insane/1hatelike.htm",
+  "wayback": "https://web.archive.org/web/20050209184349/http://www.philihp.com/insane/1hatelike.htm"
+ },
+ {
+  "timestamp": "20051016191527",
+  "path": "/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 869,
+  "sha1": "d338e3ec6da5577b9783342b3087761435543b5d",
+  "file": "captures/20051016191527/index.html",
+  "wayback": "https://web.archive.org/web/20051016191527/http://www.philihp.com/"
+ },
+ {
+  "timestamp": "20060314080511",
+  "path": "/robots.txt",
+  "status": 200,
+  "mime": "text/plain",
+  "bytes": 460,
+  "sha1": "36d618c9e6761419783959d2d4b463dd0e482fe5",
+  "file": "captures/20060314080511/robots.txt",
+  "wayback": "https://web.archive.org/web/20060314080511/http://www.philihp.com/robots.txt"
+ },
+ {
+  "timestamp": "20061016072310",
+  "path": "/",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 510,
+  "sha1": "f5e58b60b82b4e12d2d900242a9733807ec0820b",
+  "file": "captures/20061016072310/index.html",
+  "wayback": "https://web.archive.org/web/20061016072310/http://www.philihp.com/"
+ },
+ {
+  "timestamp": "20061016072324",
+  "path": "/zplet.jar",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 127061,
+  "sha1": "5d3ad3e6ccdf5f009676f581897bbc44f153115f",
+  "file": "captures/20061016072324/zplet.jar",
+  "wayback": "https://web.archive.org/web/20061016072324/http://www.philihp.com/zplet.jar"
+ },
+ {
+  "timestamp": "20061016072329",
+  "path": "/hgg.z3",
+  "status": 200,
+  "mime": "text/html",
+  "bytes": 113333,
+  "sha1": "60f9dffa2653a9d336bef94a242d299bc4cc0901",
+  "file": "captures/20061016072329/hgg.z3",
+  "wayback": "https://web.archive.org/web/20061016072329/http://www.philihp.com/hgg.z3"
+ },
+ {
+  "timestamp": "20150507002644",
+  "path": "/grfx/headerep.gif",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 570,
+  "sha1": "ca11f686b41c1f01960531bbdb898cb16530e193",
+  "file": "captures/20150507002644/grfx/headerep.gif",
+  "wayback": "https://web.archive.org/web/20150507002644/http://www.philihp.com/grfx/headerep.gif"
+ },
+ {
+  "timestamp": "20150507002850",
+  "path": "/grfx/newsicon/generic64.gif",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 570,
+  "sha1": "ca11f686b41c1f01960531bbdb898cb16530e193",
+  "file": "captures/20150507002850/grfx/newsicon/generic64.gif",
+  "wayback": "https://web.archive.org/web/20150507002850/http://www.philihp.com/grfx/newsicon/generic64.gif"
+ },
+ {
+  "timestamp": "20150507002850",
+  "path": "/grfx/newsicon/gettyico.gif",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 570,
+  "sha1": "ca11f686b41c1f01960531bbdb898cb16530e193",
+  "file": "captures/20150507002850/grfx/newsicon/gettyico.gif",
+  "wayback": "https://web.archive.org/web/20150507002850/http://www.philihp.com/grfx/newsicon/gettyico.gif"
+ },
+ {
+  "timestamp": "20150507002850",
+  "path": "/grfx/newsicon/gundam64.gif",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 570,
+  "sha1": "ca11f686b41c1f01960531bbdb898cb16530e193",
+  "file": "captures/20150507002850/grfx/newsicon/gundam64.gif",
+  "wayback": "https://web.archive.org/web/20150507002850/http://www.philihp.com/grfx/newsicon/gundam64.gif"
+ },
+ {
+  "timestamp": "20150507002850",
+  "path": "/grfx/newsicon/marvin64.gif",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4638,
+  "sha1": "594e08d8634742994df8df057737f4f12d3964de",
+  "file": "captures/20150507002850/grfx/newsicon/marvin64.gif",
+  "wayback": "https://web.archive.org/web/20150507002850/http://www.philihp.com/grfx/newsicon/marvin64.gif"
+ },
+ {
+  "timestamp": "20150507002850",
+  "path": "/grfx/newsicon/spectrum64.0",
+  "status": 404,
+  "mime": "text/html",
+  "bytes": 4638,
+  "sha1": "706d12adb9e91bcc654cfbcd45a1c576e6f2ef8a",
+  "file": "captures/20150507002850/grfx/newsicon/spectrum64.0",
+  "wayback": "https://web.archive.org/web/20150507002850/http://www.philihp.com/grfx/newsicon/spectrum64.0"
+ }
+]

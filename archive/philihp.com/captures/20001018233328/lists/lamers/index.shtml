@@ -1,0 +1,488 @@
+<HTML>
+ <HEAD>
+  <TITLE>PhilihpDotCom</TITLE>
+  <META NAME="author" CONTENT="Phil Busby">
+  <META NAME="keywords" CONTENT="Dynamic HTML Photoshop Resume Free Philihp dHTML">
+  <META NAME="description" CONTENT="A comprehensive website of the adolescent development of a child born of the internet. Offers Dynamic HTML tutorials, Worldcraft, Photoshop, a Resume of his achievments, and the award winning PhilCRT">
+  <META NAME="GENERATOR" CONTENT="Phil's Brain">
+  <SCRIPT LANGUAGE="javascript">
+   document.title = 'PhilihpDotCom - ['+window.location+']';
+  </SCRIPT>
+  <STYLE TYPE="text/css">
+   A
+    {
+     color:            'FFFFFF';
+     text-decoration:  'none';
+    }
+   .content
+    {
+     font-family:      'verdana';
+     font-size:        '8pt';
+     color:            'CCCCCC';
+    }
+   STRONG
+    {
+     color:            'FFFFFF';
+    }
+   H1
+    {
+     font-family:      'tahoma';
+     font-size:        '20pt';
+    }
+   .navcell
+    {
+     cursor:           'hand';
+     margin-right:     '10px';
+     filter:           alpha(opacity=0);
+     top:              '18px';
+     border-width:     '1px';
+     border-style:     'solid';
+     border-color:     '1262B1';
+     padding-top:      '3px';
+     padding-bottom:   '3px';
+     padding-left:     '11px';
+     padding-right:    '11px';
+     font-family:      'verdana';
+     font-size:        '8pt';
+     color:            'FFFFFF';
+     position:         'absolute';
+     z-index:          '2510';
+    }
+   .navdrop
+    {
+     display:          'none';
+     cursor:           'hand';
+     margin-right:     '10px';
+     top:              '38px';
+     filter:            alpha(opacity=100);
+     position:         'absolute';
+     z-index:          '2490';
+     border-style:     'solid';
+     border-width:     '1px';
+     border-color:     '0088FF';
+    }
+   .navdropover
+    {
+     display:          'none';
+     cursor:           'hand';
+     margin-right:     '10px';
+     top:              '39px';
+     filter:            alpha(opacity=85);
+     position:         'absolute';
+     z-index:          '2490';
+     border-width:     '0px';
+    }
+   .navdroptbl
+    {
+     font-family:      'verdana';
+     font-size:        '8pt';
+     color:            'FFFFFF';
+    }
+   .navdroptblbk
+    {
+     background-color: '000000';
+    }
+   .navcellover
+    {
+     cursor:           'hand';
+     margin-right:     '10px';
+     filter:            alpha(opacity=75);
+     top:              '18px';
+     border-width:     '0px';
+     padding-top:      '4px';
+     padding-bottom:   '4px';
+     padding-left:     '12px';
+     padding-right:    '12px';
+     font-family:      'verdana';
+     font-size:        '8pt';
+     color:            'FFFFFF';
+     position:         'absolute';
+     z-index:          '2500';
+    }
+  </STYLE>
+ </HEAD>
+
+<BODY BGCOLOR="#000000" topMargin="0" leftMargin="0">
+
+<SCRIPT>
+ if(!document.all)
+ {
+  document.write('<BR><BR><BR><BR><CENTER><FONT FACE="courier new" COLOR="#FFFFFF" SIZE="2">\n');
+  document.write('Netscape Sux0rs. I(E) Rox0rs.<BR>\n');
+  document.write('<A HREF="http://www.microsoft.com">get internet explorer now!</A></FONT></CENTER><BR><BR><BR><BR>\n');
+ }
+</SCRIPT>
+
+<SCRIPT>
+function hide(oTarget)
+{
+ oTarget.style.display = 'none';
+}
+
+function show(oTarget)
+{
+ oTarget.style.display = 'inline';
+}
+
+function cloak(oTarget)
+{
+ oTarget.style.visibility = 'hidden';
+}
+
+function decloak(oTarget)
+{
+ oTarget.style.visibility = 'inherited';
+}
+
+var high       = 100;
+var low        = 0;
+var delay      = 50;
+var incr       = 4; 
+var flashPoint = 5;
+
+var xnav0 = low;
+var xnav1 = low;
+var xnav2 = low;
+var xnav3 = low;
+var xnav4 = low;
+var xnav5 = low;
+
+function phader()
+{
+ if(xnav0)
+ {
+  xnav0 -= incr;
+  nav0.style.filter = 'alpha(opacity='+xnav0+')';
+  drp0.style.filter = 'alpha(opacity='+xnav0+')';
+ }
+ if(xnav1)
+ {
+  xnav1 -= incr;
+  nav1.style.filter = 'alpha(opacity='+xnav1+')';
+  drp1.style.filter = 'alpha(opacity='+xnav1+')';
+ }
+ if(xnav2)
+ {
+  xnav2 -= incr;
+  nav2.style.filter = 'alpha(opacity='+xnav2+')';
+  drp2.style.filter = 'alpha(opacity='+xnav2+')';
+ }
+ if(xnav3)
+ {
+  xnav3 -= incr;
+  nav3.style.filter = 'alpha(opacity='+xnav3+')';
+  drp3.style.filter = 'alpha(opacity='+xnav3+')';
+ }
+ if(xnav4)
+ {
+  xnav4 -= incr;
+  nav4.style.filter = 'alpha(opacity='+xnav4+')';
+  drp4.style.filter = 'alpha(opacity='+xnav4+')';
+ }
+ if(xnav5)
+ {
+  xnav5 -= incr;
+  nav5.style.filter = 'alpha(opacity='+xnav5+')';
+  drp5.style.filter = 'alpha(opacity='+xnav5+')';
+ }
+}
+
+setInterval("phader()",delay);
+
+var oSelected;
+var pInterval;
+var bToggle = 0;
+
+function phlash()
+{
+ if((bToggle % 2) && (bToggle < flashPoint))
+ {
+  bToggle++;
+  oSelected.style.visibility = 'hidden';
+ }
+ else
+ {
+  bToggle++;
+  oSelected.style.visibility = 'visible';
+ }
+
+ if(bToggle > flashPoint)
+ {
+  clearInterval(pInterval);
+  bToggle = 0;
+ }
+}
+
+function navhideall(oTarget)
+{
+ oSelected = oTarget;
+ // cloakall();
+ cloak(oSelected);
+ pInterval = setInterval("phlash();",delay);
+}
+
+function cloakall()
+{
+ var why=0;
+ var eks=0;
+ for(eks=0;eks< 4;eks++) { cloak(eval('drq'+why+eks)); } why++;
+ for(eks=0;eks< 7;eks++) { cloak(eval('drq'+why+eks)); } why++;
+ for(eks=0;eks< 6;eks++) { cloak(eval('drq'+why+eks)); } why++;
+ for(eks=0;eks< 3;eks++) { cloak(eval('drq'+why+eks)); } why++;
+ for(eks=0;eks< 3;eks++) { cloak(eval('drq'+why+eks)); } why++;
+ for(eks=0;eks< 2;eks++) { cloak(eval('drq'+why+eks)); }
+}
+
+function hideall()
+{
+ var eks=0;
+ 
+ for(eks=0;eks< 6;eks++) { hide(eval('drp'+eks)); }
+ for(eks=0;eks< 6;eks++) { hide(eval('drq'+eks)); }
+}
+
+function isShowing(oTarget)
+{
+ if(oTarget.style.display == 'inline')
+ {
+  return 1;
+ }
+ else
+ {
+  return 0;
+ }
+}
+
+function navover(oTarget,oStatic)
+{
+ if(isShowing(drp0) || isShowing(drp1) || isShowing(drp2) || isShowing(drp3) || isShowing(drp4) || isShowing(drp5)   )
+ {
+  hideall();
+  show(oTarget);
+  show(oStatic);
+ }
+}
+
+</SCRIPT>
+
+<DIV ID="drp0" CLASS="navdrop" STYLE="left: '1px';">
+ <TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" CLASS="navdroptblbk"><TR><TD>
+  <TABLE BORDER="0" CELLSPACING="1" CELLPADDING="3" HEIGHT="100%" CLASS="navdroptbl">
+   <TR><TD ID="drp00" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">phil rants</TD></TR>
+   <TR><TD ID="drp01" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">random stuff</TD></TR>
+   <TR><TD ID="drp02" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">philed with matter</TD></TR>
+   <TR><TD ID="drp03" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">rant submission</TD></TR>
+  </TABLE>
+ </TD></TR></TABLE>
+</DIV>
+<DIV ID="drq0" CLASS="navdropover" STYLE="left: '002px';">
+ <TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" CLASS="navdroptblbk"><TR><TD>
+  <TABLE BORDER="0" CELLSPACING="1" CELLPADDING="3" HEIGHT="100%" CLASS="navdroptbl">
+   <TR><TD ID="drq00" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../rants/phil/index.shtml'); navhideall(this);">phil rants</TD></TR>
+   <TR><TD ID="drq01" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../rants/rand/index.shtml'); navhideall(this);">random stuff</TD></TR>
+   <TR><TD ID="drq02" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../rants/matt/index.shtml'); navhideall(this);">philed with matter</TD></TR>
+   <TR><TD ID="drq03" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../rants/submit/index.shtml'); navhideall(this);">rant submission</TD></TR>
+  </TABLE>
+ </TD></TR></TABLE>
+</DIV>
+
+<!----------->
+
+<DIV ID="drp1" CLASS="navdrop" STYLE="left: '056px';">
+ <TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" CLASS="navdroptblbk"><TR><TD>
+  <TABLE BORDER="0" CELLSPACING="1" CELLPADDING="3" HEIGHT="100%" CLASS="navdroptbl">
+   <TR><TD ID="drp10" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">Photoshop</TD></TR>
+   <TR><TD ID="drp11" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">HTML for the OO Inclined</TD></TR>
+   <TR><TD ID="drp12" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">dHTML</TD></TR>
+   <TR><TD ID="drp13" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';"> &nbsp; Javascript</TD></TR>
+   <TR><TD ID="drp14" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';"> &nbsp; CSS</TD></TR>
+   <TR><TD ID="drp15" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';"> &nbsp; Samples</TD></TR>
+   <TR><TD ID="drp16" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">Worldcraft</TD></TR>
+  </TABLE>
+ </TD></TR></TABLE>
+</DIV>
+<DIV ID="drq1" CLASS="navdropover" STYLE="left: '057px';">
+ <TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" CLASS="navdroptblbk"><TR><TD>
+  <TABLE BORDER="0" CELLSPACING="1" CELLPADDING="3" HEIGHT="100%" CLASS="navdroptbl">
+   <TR><TD ID="drq10" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../tutorial/photoshp/index.shtml'); navhideall(this);">Photoshop</TD></TR>
+   <TR><TD ID="drq11" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../tutorial/htmloo/index.shtml'); navhideall(this);">HTML for the OO Inclined</TD></TR>
+   <TR><TD ID="drq12" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../tutorial/dhtml/index.shtml'); navhideall(this);">dHTML</TD></TR>
+   <TR><TD ID="drq13" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../tutorial/javascript/index.shtml'); navhideall(this);"> &nbsp; Javascript</TD></TR>
+   <TR><TD ID="drq14" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../tutorial/css/index.shtml'); navhideall(this);"> &nbsp; CSS</TD></TR>
+   <TR><TD ID="drq15" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../tutorial/samples/index.shtml'); navhideall(this);"> &nbsp; Samples</TD></TR>
+   <TR><TD ID="drq16" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../tutorial/wrldcrft/index.shtml'); navhideall(this);">Worldcraft</TD></TR>
+  </TABLE>
+ </TD></TR></TABLE>
+</DIV>
+
+<!----------->
+
+<DIV ID="drp2" CLASS="navdrop" STYLE="left: '128px';">
+ <TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" CLASS="navdroptblbk"><TR><TD>
+  <TABLE BORDER="0" CELLSPACING="1" CELLPADDING="3" HEIGHT="100%" CLASS="navdroptbl">
+   <TR><TD ID="drp20" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">Things I Hate</TD></TR>
+   <TR><TD ID="drp21" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">Things I Like</TD></TR>
+   <TR><TD ID="drp22" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">Things to do before i die</TD></TR>
+   <TR><TD ID="drp23" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">Random Thoughts</TD></TR>
+   <TR><TD ID="drp24" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">Cool People</TD></TR>
+   <TR><TD ID="drp25" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">L4m3rZ</TD></TR>
+  </TABLE>
+ </TD></TR></TABLE>
+</DIV>
+<DIV ID="drq2" CLASS="navdropover" STYLE="left: '129px';">
+ <TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" CLASS="navdroptblbk"><TR><TD>
+  <TABLE BORDER="0" CELLSPACING="1" CELLPADDING="3" HEIGHT="100%" CLASS="navdroptbl">
+   <TR><TD ID="drq20" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../lists/hate/index.shtml'); navhideall(this);">Things I Hate</TD></TR>
+   <TR><TD ID="drq21" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../lists/like/index.shtml'); navhideall(this);">Things I Like</TD></TR>
+   <TR><TD ID="drq22" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../lists/death/index.shtml'); navhideall(this);">Things to do before i die</TD></TR>
+   <TR><TD ID="drq23" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../lists/thoughts/index.shtml'); navhideall(this);">Random Thoughts</TD></TR>
+   <TR><TD ID="drq24" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../lists/cool/index.shtml'); navhideall(this);">Cool People</TD></TR>
+   <TR><TD ID="drq25" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../lists/lamers/index.shtml'); navhideall(this);">L4m3rZ</TD></TR>
+  </TABLE>
+ </TD></TR></TABLE>
+</DIV>
+
+<!----------->
+
+<DIV ID="drp3" CLASS="navdrop" STYLE="left: '176px';">
+ <TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" CLASS="navdroptblbk"><TR><TD>
+  <TABLE BORDER="0" CELLSPACING="1" CELLPADDING="3" HEIGHT="100%" CLASS="navdroptbl">
+   <TR><TD ID="drp30" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">DogFish</TD></TR>
+   <TR><TD ID="drp31" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">PhilCRT.tpu</TD></TR>
+   <TR><TD ID="drp32" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">screenop2.h</TD></TR>
+  </TABLE>
+ </TD></TR></TABLE>
+</DIV>
+<DIV ID="drq3" CLASS="navdropover" STYLE="left: '177px';">
+ <TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" CLASS="navdroptblbk"><TR><TD>
+  <TABLE BORDER="0" CELLSPACING="1" CELLPADDING="3" HEIGHT="100%" CLASS="navdroptbl">
+   <TR><TD ID="drq30" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../philes/dogfish/index.shtml'); navhideall(this);">DogFish</TD></TR>
+   <TR><TD ID="drq31" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../philes/philcrt/index.shtml'); navhideall(this);">PhilCRT.tpu</TD></TR>
+   <TR><TD ID="drq32" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../philes/screenop2/index.shtml'); navhideall(this);">screenop2.h</TD></TR>
+  </TABLE>
+ </TD></TR></TABLE>
+</DIV>
+
+<!----------->
+
+<DIV ID="drp4" CLASS="navdrop" STYLE="left: '232px';">
+ <TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" CLASS="navdroptblbk"><TR><TD>
+  <TABLE BORDER="0" CELLSPACING="1" CELLPADDING="3" HEIGHT="100%" CLASS="navdroptbl">
+   <TR><TD ID="drp40" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">Skills</TD></TR>
+   <TR><TD ID="drp41" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">Accomplishments</TD></TR>
+   <TR><TD ID="drp42" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">References</TD></TR>
+  </TABLE>
+ </TD></TR></TABLE>
+</DIV>
+<DIV ID="drq4" CLASS="navdropover" STYLE="left: '233px';">
+ <TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" CLASS="navdroptblbk"><TR><TD>
+  <TABLE BORDER="0" CELLSPACING="1" CELLPADDING="3" HEIGHT="100%" CLASS="navdroptbl">
+   <TR><TD ID="drq40" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../resume/skills/index.shtml'); navhideall(this);">Skills</TD></TR>
+   <TR><TD ID="drq41" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../resume/credits/index.shtml'); navhideall(this);">Accomplishments</TD></TR>
+   <TR><TD ID="drq42" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../resume/refer/index.shtml'); navhideall(this);">References</TD></TR>
+  </TABLE>
+ </TD></TR></TABLE>
+</DIV>
+
+<!----------->
+
+<DIV ID="drp5" CLASS="navdrop" STYLE="left: '301px';">
+ <TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" CLASS="navdroptblbk"><TR><TD>
+  <TABLE BORDER="0" CELLSPACING="1" CELLPADDING="3" HEIGHT="100%" CLASS="navdroptbl">
+   <TR><TD ID="drp50" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">www.gronke.com</TD></TR>
+   <TR><TD ID="drp51" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">www.tgzone.com</TD></TR>
+   <TR><TD ID="drp51" BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';">Link 2 Us</TD></TR>
+  </TABLE>
+ </TD></TR></TABLE>
+</DIV>
+<DIV ID="drq5" CLASS="navdropover" STYLE="left: '302px';">
+ <TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" CLASS="navdroptblbk"><TR><TD>
+  <TABLE BORDER="0" CELLSPACING="1" CELLPADDING="3" HEIGHT="100%" CLASS="navdroptbl">
+   <TR><TD ID="drq50" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('http://www.gronke.com/'); navhideall(this);">www.gronke.com</TD></TR>
+   <TR><TD ID="drq51" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('http://www.tgzone.com/'); navhideall(this);">www.tgzone.com</TD></TR>
+   <TR><TD ID="drq51" onContextMenu="return false;"  BGCOLOR="040929" onMouseOver="this.style.backgroundColor = '002851';" onMouseOut="this.style.backgroundColor = '040929';" onClick="window.navigate('../../aphil/link2us/index.shtml'); navhideall(this);">Link 2 Us</TD></TR>
+  </TABLE>
+ </TD></TR></TABLE>
+</DIV>
+    
+<DIV ID="naw0" CLASS="navcellover" STYLE="left: 001px;">Rants<BR></DIV>
+<DIV ID="naw1" CLASS="navcellover" STYLE="left: 056px;">Tutorials<BR></DIV>
+<DIV ID="naw2" CLASS="navcellover" STYLE="left: 128px;">Lists<BR></DIV>
+<DIV ID="naw3" CLASS="navcellover" STYLE="left: 176px;">Philes<BR></DIV>
+<DIV ID="naw4" CLASS="navcellover" STYLE="left: 232px;">Resume<BR></DIV>
+<DIV ID="naw5" CLASS="navcellover" STYLE="left: 301px;">Aphiliates<BR></DIV>
+
+<DIV ID="nav0" onClick="show(drp0); show(drq0);" onMouseMove="navover(drp0,drq0);xnav0 = high;nav0.style.filter = 'alpha(opacity='+xnav0+')';drp0.style.filter = 'alpha(opacity='+xnav0+')';" CLASS="navcell" STYLE="left: 001px;">Rants<BR></DIV>
+<DIV ID="nav1" onClick="show(drp1); show(drq1);" onMouseMove="navover(drp1,drq1);xnav1 = high;nav1.style.filter = 'alpha(opacity='+xnav1+')';drp1.style.filter = 'alpha(opacity='+xnav1+')';" CLASS="navcell" STYLE="left: 056px;">Tutorials<BR></DIV>
+<DIV ID="nav2" onClick="show(drp2); show(drq2);" onMouseMove="navover(drp2,drq2);xnav2 = high;nav2.style.filter = 'alpha(opacity='+xnav2+')';drp2.style.filter = 'alpha(opacity='+xnav2+')';" CLASS="navcell" STYLE="left: 128px;">Lists<BR></DIV>
+<DIV ID="nav3" onClick="show(drp3); show(drq3);" onMouseMove="navover(drp3,drq3);xnav3 = high;nav3.style.filter = 'alpha(opacity='+xnav3+')';drp3.style.filter = 'alpha(opacity='+xnav3+')';" CLASS="navcell" STYLE="left: 176px;">Philes<BR></DIV>
+<DIV ID="nav4" onClick="show(drp4); show(drq4);" onMouseMove="navover(drp4,drq4);xnav4 = high;nav4.style.filter = 'alpha(opacity='+xnav4+')';drp4.style.filter = 'alpha(opacity='+xnav4+')';" CLASS="navcell" STYLE="left: 232px;">Resume<BR></DIV>
+<DIV ID="nav5" onClick="show(drp5); show(drq5);" onMouseMove="navover(drp5,drq5);xnav5 = high;nav5.style.filter = 'alpha(opacity='+xnav5+')';drp5.style.filter = 'alpha(opacity='+xnav5+')';" CLASS="navcell" STYLE="left: 301px;">Aphiliates<BR></DIV>
+
+<TABLE onMouseDown="hideall();" BORDER="0" CELLSPACING="0" CELLPADDING="0" WIDTH="100%" HEIGHT="100%">
+ <TR>
+  <TD BGCOLOR="#040929" BACKGROUND="../../grfx/headerep.gif" ALIGN="right" HEIGHT="30"><IMG SRC="../../grfx/header.gif"></TD>
+ </TR>
+ <TR>
+  <TD HEIGHT="100%" VALIGN="top" ALIGN="left">
+
+<!--Content-->
+<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="5" WIDTH="100%"><TR><TD CLASS="content">
+
+<H1>
+<SCRIPT LANGUAGE="javascript">
+function putchrand()
+{
+ document.write(Math.round(Math.random()));
+}
+
+function shouldContinue(modifier)
+{
+ if(Math.random() < (Math.random() * modifier))
+ {
+  return 0;
+ }
+ else
+ {
+  return 1;
+ }
+}
+
+for(;shouldContinue(0.5);) putchrand();
+for(;shouldContinue(0.2);) putchrand();
+</SCRIPT>
+</H1>
+Coming Soon...
+</TD></TR></TABLE>
+<!--End Content-->
+
+  </TD>
+ </TR>
+</TABLE>
+
+<!-- Start of TheCounter.com Code -->
+<SCRIPT TYPE="text/javascript" LANGUAGE="javascript">
+s="na";c="na";j="na";f=""+escape(document.referrer)
+</SCRIPT>
+<SCRIPT TYPE="text/javascript" LANGUAGE="javascript1.2">
+s=screen.width;v=navigator.appName
+if (v != "Netscape") {c=screen.colorDepth}
+else {c=screen.pixelDepth}
+j=navigator.javaEnabled()
+</SCRIPT>
+<SCRIPT TYPE="text/javascript" LANGUAGE="javascript">
+function pr(n) {document.write(n,"\n");}
+NS2Ch=0
+if (navigator.appName == "Netscape" &&
+navigator.appVersion.charAt(0) == "2") {NS2Ch=1}
+if (NS2Ch == 0) {
+rendered="&size="+s+"&colors="+c+"&referer="+f+"&java="+j+""
+pr("<IMG BORDER=0 SRC=\"http://c2.thecounter.com/id=1431022"+rendered+"\">")}
+</SCRIPT>
+<NOSCRIPT>
+<IMG SRC="http://c2.thecounter.com/id=1431022" ALT="TC" BORDER=0>
+</NOSCRIPT>
+<!-- End of TheCounter.com Code -->
+
+</BODY>
+</HTML>
