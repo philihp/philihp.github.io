@@ -19,7 +19,7 @@
     "sync-documents": "node scripts/sync-documents.mjs"
   },
   "dependencies": {
-    "@vercel/blob": "^2.6.1",
+    "@vercel/blob": "^3.0.0",
     "next": "^16.2.7",
     "nextra": "^4.6.1",
     "nextra-theme-blog": "^4.6.1",
