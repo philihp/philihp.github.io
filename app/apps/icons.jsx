@@ -51,3 +51,18 @@ export function DomeIcon({ className }) {
     </svg>
   )
 }
+
+export function PenroseIcon({ className }) {
+  // A Penrosette core: five thick rhombs (72°) meeting at the centre, drawn as lines.
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" className={className} aria-hidden="true">
+      <g stroke="currentColor" strokeWidth="5" strokeLinejoin="round" fill="none">
+        <polygon points="50,50 34,28 50,6 66,28" />
+        <polygon points="50,50 66,28 91.8,36.4 75.9,58.4" />
+        <polygon points="50,50 75.9,58.4 75.9,85.6 50,77.2" />
+        <polygon points="50,50 50,77.2 24.1,85.6 24.1,58.4" />
+        <polygon points="50,50 24.1,58.4 8.2,36.4 34,28" />
+      </g>
+    </svg>
+  )
+}

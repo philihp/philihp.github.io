@@ -1,0 +1,76 @@
+/*
+ * Penrose Planetarium Dome viewer, in the site layout. It uses the site's font and the
+ * site's light and dark mode (the `dark` class on <html>). The sky canvas stays dark in
+ * both modes, because it shows the dome as a planetarium would.
+ */
+.penrose {
+  container-type: inline-size;
+  --panel: #f8fafc;
+  --line: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+  --brass: #9a6512;
+  --on-brass: #fff;
+  --field: #fff;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  margin: 1.5rem 0;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.dark .penrose {
+  --panel: #1e293b;
+  --line: #334155;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --brass: #d1a85c;
+  --on-brass: #10131b;
+  --field: #0f172a;
+}
+
+.penrose *, .penrose *::before, .penrose *::after { box-sizing: border-box; }
+.penrose [hidden] { display: none !important; }
+.penrose .pd-main { display: grid; gap: 24px; }
+.penrose .pd-status:empty { display: none; }
+.penrose .pd-status { margin: 0; color: var(--muted); }
+.penrose h2 { font-weight: 600; font-size: 1.25rem; margin: 0; text-wrap: balance; }
+.penrose .top { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; align-items: start; }
+@container (max-width: 760px) { .penrose .top { grid-template-columns: minmax(0, 1fr); } }
+.penrose .viewer { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; gap: 12px; }
+.penrose .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+.penrose .group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.penrose .group .lbl { font-size: 13px; color: var(--muted); margin-right: 4px; }
+.penrose button.seg { font: inherit; font-size: 14px; font-weight: 500; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.penrose button.seg:hover { border-color: var(--muted); }
+.penrose button.seg[aria-pressed="true"] { background: var(--brass); border-color: var(--brass); color: var(--on-brass); }
+.penrose button:focus-visible, .penrose input:focus-visible, .penrose .card:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.penrose input[type="range"] { accent-color: var(--brass); }
+.penrose label.chk { display: flex; gap: 6px; align-items: center; font-size: 14px; color: var(--muted); cursor: pointer; }
+.penrose .stage { position: relative; }
+.penrose canvas.pd-sky { width: 100%; aspect-ratio: 1 / 1; max-height: 78vh; display: block; margin: 0 auto; touch-action: none; cursor: grab; border-radius: 10px; background: #0b0d13; }
+.penrose .hint { font-size: 13px; color: var(--muted); margin: 0; }
+.penrose aside { display: grid; gap: 10px; }
+.penrose .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px; }
+.penrose .tile .k { font-size: 13px; color: var(--muted); }
+.penrose .tile .v { font-family: var(--font-mono); font-size: 20px; font-variant-numeric: tabular-nums; }
+.penrose .tile .s { font-size: 13px; color: var(--muted); }
+.penrose .tile.ok .v { color: var(--brass); }
+.penrose .radius { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); }
+.penrose .radius input { width: 84px; font: 15px var(--font-mono); color: var(--text); background: var(--field); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
+.penrose .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--muted); }
+.penrose .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+.penrose .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.penrose .note { border-top: 2px solid var(--brass); padding-top: 8px; }
+.penrose .note h3 { font-weight: 600; font-size: 1rem; margin: 0 0 4px; }
+.penrose .note p { margin: 0; color: var(--muted); font-size: 14px; }
+.penrose .cat-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; }
+.penrose .catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.penrose .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px; display: grid; gap: 6px; cursor: pointer; }
+.penrose .card:hover, .penrose .card.sel { border-color: var(--brass); }
+.penrose .card canvas { width: 100%; aspect-ratio: 1 / 1; display: block; }
+.penrose .card .t { display: flex; justify-content: space-between; font-size: 14px; }
+.penrose .card .t b { font-family: var(--font-mono); font-weight: 500; }
+.penrose .card .m { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.penrose .err { color: #dc2626; }
+.dark .penrose .err { color: #f2a08a; }
