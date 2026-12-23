@@ -2,13 +2,14 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { SunIcon, MoonIcon, TreeIcon, DomeIcon } from './icons'
+import { SunIcon, MoonIcon, TreeIcon, DomeIcon, PenroseIcon } from './icons'
 
 const TOYS = [
   { href: '/apps/sun',   label: 'Sun',   Icon: SunIcon  },
   { href: '/apps/moon',  label: 'Moon',  Icon: MoonIcon },
   { href: '/apps/trees', label: 'Trees', Icon: TreeIcon  },
   { href: '/apps/gaitian', label: 'Sky Dome', Icon: DomeIcon },
+  { href: '/apps/penrose', label: 'Penrose', Icon: PenroseIcon },
 ]
 
 export default function ToyNav() {
