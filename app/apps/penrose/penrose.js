@@ -1,10 +1,15 @@
 // Penrose Planetarium Dome viewer. Ported from the standalone page; viewer.jsx gives the
 // markup (ids prefixed pd-) and this module wires it up. The tiling data is in /public/penrose.
+import { parseSettings, formatSettings, detailOf, toRadians, toDegrees, toHeading } from './url-state.js'
+
 const BASE = '/penrose/'
+const SAVE_MS = 300 // Safari permits 100 history changes in 30 s
 
 export function mount(root) {
   const $ = id => root.querySelector('#pd-' + id)
-  const state = { fix: "rejoin", layout: "zero", cut: true, view: "master", color: "two", seams: true, v4: false, yaw: 0, pitch: 0.75, sel: -1 };
+  const initial = parseSettings(window.location.search);
+  const state = { area: initial.area, fix: initial.cut, layout: initial.layout, full: initial.layout, cut: initial.marks, view: initial.view, color: initial.color,
+    seams: initial.borders, v4: initial.frame, yaw: toRadians(initial.yaw), pitch: toRadians(initial.pitch), sel: -1 };
   const PAL = { key: "#f0c060", shapes: ["#ff7a59", "#c86bd8", "#5fd0c0"], cut: "#ff5c4d", thick: "#e3d7c1", thin: "#3d6f94", seam: "#d1a85c", star: ["#d8a24a", "#c5654a", "#4f9a87", "#5a7fc0", "#9a6fb4"],
     sector: [["#e6c88f", "#8a6326"], ["#e7a993", "#8c3f2a"], ["#a9d8c4", "#2f6f5d"], ["#b4c6ea", "#34548f"], ["#d3b9e3", "#6a4585"]] };
   let D = null;
@@ -202,9 +207,11 @@ export function mount(root) {
     });
   }
 
+  const press = (name, value) => root.querySelectorAll(`[data-${name}]`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset[name] === value)));
+
   function setView(v) {
     state.view = v;
-    root.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
+    press("view", v);
     $("hint").textContent = v === "master" ? "Dome master is the fisheye view a planetarium projector uses: zenith in the center, horizon at the rim."
       : v === "inside" ? "You stand at the center of the dome. Drag to look around."
       : "The flat tiling before the map to the sphere. The borders show where each section goes.";
@@ -215,7 +222,7 @@ export function mount(root) {
   root.querySelectorAll("[data-view]").forEach(b => b.onclick = () => setView(b.dataset.view));
   root.querySelectorAll("[data-color]").forEach(b => b.onclick = () => {
     state.color = b.dataset.color;
-    root.querySelectorAll("[data-color]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    press("color", state.color);
     legend(); draw();
   });
   $("t-seams").onchange = e => { state.seams = e.target.checked; legend(); draw(); };
@@ -229,26 +236,29 @@ export function mount(root) {
     const z = SIZES[i];
     $("size-o").textContent = sizeLabel(i);
     if (i === FULL) { $("g-layout").hidden = false; return setLayout(state.full || "zero"); }
-    const go = d => { if (+$("size").value === i) { DATA.big = d; setLayout("big", true); } };
+    const go = d => { if (+$("size").value === i) { DATA.big = d; setLayout("big", true); save(); } };
     if (SIZE_CACHE[z.file]) return go(SIZE_CACHE[z.file]);
     $("size-o").textContent = sizeLabel(i) + " · loading";
     load(z.file).then(d => { SIZE_CACHE[z.file] = d; $("size-o").textContent = sizeLabel(i); go(d); })
       .catch(() => { $("size-o").textContent = "This size did not load. Move the slider to try again."; });
   }
   $("size").oninput = e => loadSize(+e.target.value);
+  function useArea(A) {
+    press("area", state.area);
+    DATA.zero = A.zero; DATA.cuts = A.cuts; SIZES = A.sizes;
+    FULL = Math.max(0, SIZES.findIndex(z => z.file === A.full)); $("size").max = Math.max(0, SIZES.length - 1);
+  }
   root.querySelectorAll("[data-area]").forEach(b => b.onclick = () => {
     const A = AREA[b.dataset.area]; if (!A) return;
     state.area = b.dataset.area;
-    root.querySelectorAll("[data-area]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
     const i = +$("size").value, pos = i - FULL;
-    DATA.zero = A.zero; DATA.cuts = A.cuts; SIZES = A.sizes;
-    FULL = Math.max(0, SIZES.findIndex(z => z.file === A.full)); $("size").max = SIZES.length - 1;
+    useArea(A);
     $("size").value = Math.max(0, Math.min(SIZES.length - 1, FULL + pos));
     if (+$("size").value === FULL) { setLayout(state.full || "zero"); } else { loadSize(+$("size").value); }
   });
   function setLayout(l, ready) {
     state.layout = l; state.sel = -1;
-    root.querySelectorAll("[data-layout]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.layout === l)));
+    press("layout", l);
     if (l !== "big") { state.full = l; $("size").value = FULL; $("size-o").textContent = SIZES.length ? sizeLabel(FULL) : ""; }
     $("g-layout").hidden = l === "big";
     if (SIZES.length) $("layout-l").textContent = `Layout at ${SIZES[FULL].tiles.toLocaleString()} tiles`;
@@ -256,7 +266,7 @@ export function mount(root) {
   }
   root.querySelectorAll("[data-fix]").forEach(b => b.onclick = () => {
     state.fix = b.dataset.fix;
-    root.querySelectorAll("[data-fix]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    press("fix", state.fix);
     legend(); stats(); catalog(); draw();
   });
   function shapesPanel() {
@@ -295,11 +305,53 @@ export function mount(root) {
 
   const load = f => fetch(BASE + f).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(raw => Object.assign(expand(raw), { raw, stats: raw.stats }));
   const AREA = {};
+
+  // The address keeps the settings. The listeners are on the root, so they run after the
+  // handler of the control. replaceState adds no entry for the Back button.
+  let live = true, timer = null;
+  const settings = () => ({
+    area: state.area, detail: SIZES.length ? detailOf(SIZES[+$("size").value].file) : initial.detail, layout: state.full,
+    view: state.view, color: state.color, borders: state.seams, frame: state.v4, marks: state.cut, cut: state.fix,
+    radius: parseFloat($("radius").value), section: state.sel + 1, yaw: toHeading(state.yaw), pitch: toDegrees(state.pitch),
+  });
+  function save() {
+    clearTimeout(timer);
+    if (!live || !D) return;
+    timer = setTimeout(() => {
+      const { pathname, search, hash } = window.location, next = formatSettings(settings(), search);
+      if (next !== search) window.history.replaceState(null, "", pathname + next + hash);
+    }, SAVE_MS);
+  }
+  const SAVE_ON = ["click", "input", "change", "keydown", "pointerup"];
+  SAVE_ON.forEach(type => root.addEventListener(type, save));
+
+  // Set the controls that do not need the data.
+  ["area", "layout", "color", "fix"].forEach(name => press(name, state[name]));
+  $("t-seams").checked = state.seams; $("t-v4").checked = state.v4; $("t-cut").checked = state.cut;
+  $("radius").value = initial.radius;
+  setView(state.view);
+
+  // Show the tile size and the section of the address. If that size does not load, show the full size.
+  function start() {
+    const at = SIZES.findIndex(z => detailOf(z.file) === initial.detail), i = at < 0 ? FULL : at;
+    const show = () => {
+      if (i !== FULL && SIZE_CACHE[SIZES[i].file]) { $("size").value = i; loadSize(i); } else setLayout(state.full);
+      if (initial.section > 0 && initial.section <= D.raw.sections.length) { state.sel = initial.section - 1; catalog(); draw(); }
+    };
+    if (i === FULL) return show();
+    return load(SIZES[i].file).then(d => { SIZE_CACHE[SIZES[i].file] = d; }).catch(() => {}).then(show);
+  }
   Promise.all([load("dome.json"), load("dome15.json"), fetch(BASE + "sizes.json").then(r => r.json()).catch(() => null),
     load("cap_dome.json"), load("cap_dome15.json"), fetch(BASE + "cap_sizes.json").then(r => r.json()).catch(() => null)]).then(([a, b, idx, ca, cb, cidx]) => {
     AREA.all = { zero: a, cuts: b, sizes: idx || [], full: "dome.json" };
     AREA.cap = { zero: ca, cuts: cb, sizes: cidx || [], full: "cap_dome.json" };
-    DATA.zero = a; DATA.cuts = b; SIZES = idx || []; FULL = Math.max(0, SIZES.findIndex(z => z.file === AREA.all.full)); $("size").max = Math.max(0, SIZES.length - 1); setLayout("zero");
+    useArea(AREA[state.area]);
+    return start();
   }).catch(err => { $("lede").innerHTML += ` <span class="err">The dome data did not load (${err.message}). Reload the page to try again.</span>`; });
-  return () => window.removeEventListener('resize', onResize)
+  return () => {
+    live = false;
+    clearTimeout(timer);
+    window.removeEventListener('resize', onResize);
+    SAVE_ON.forEach(type => root.removeEventListener(type, save));
+  }
 }
