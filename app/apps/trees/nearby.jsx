@@ -1,9 +1,10 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { loadDataset } from './dataset'
 import {
-  REFETCH_M, SAMPLE_PLACE, VIEW_RADIUS_M, MAX_TREES, compass, distance, groupBySpecies,
-  inBounds, nearest, parseCentre, parseSpecies, project, smooth, snap, wikiTitles,
+  FETCH_RADIUS_M, MAX_TREES, SAMPLE_PLACE, VIEW_RADIUS_M, boundsAround, compass,
+  groupBySpecies, inBounds, nearest, parseCentre, parseSpecies, project, smooth, wikiTitles,
 } from './trees'
 import './trees.css'
 
@@ -148,32 +149,23 @@ const useHeading = () => {
   return { heading, on, toggle, available }
 }
 
-// The trees around the position. A new request goes out only after REFETCH_M of movement.
-const useTrees = position => {
-  const [centre, setCentre] = useState(null)
-  const [state, setState] = useState({ data: null, error: null, loading: false })
+// The dataset, from the storage of the browser or from the site. The download starts
+// when `wanted` becomes true, and happens one time.
+const useDataset = wanted => {
+  const [state, setState] = useState({ dataset: null, error: null })
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
-    if (position === null) return
-    setCentre(was => (was !== null && distance(was, position) < REFETCH_M ? was : snap(position)))
-  }, [position])
+    if (!wanted) return undefined
+    let live = true
+    loadDataset().then(
+      dataset => live && setState({ dataset, error: null }),
+      err => live && setState({ dataset: null, error: err.message })
+    )
+    return () => { live = false }
+  }, [wanted, attempt])
 
-  useEffect(() => {
-    if (centre === null) return undefined
-    const abort = new AbortController()
-    setState(s => ({ ...s, loading: true }))
-    fetch(`/api/trees?lat=${centre.lat}&lon=${centre.lon}`, { signal: abort.signal })
-      .then(res => res.json().then(body => (res.ok ? body : Promise.reject(new Error(body.error)))))
-      .then(data => setState({ data, error: null, loading: false }))
-      .catch(err => {
-        if (err.name !== 'AbortError') {
-          setState(s => ({ ...s, error: err.message || 'The tree data did not load.', loading: false }))
-        }
-      })
-    return () => abort.abort()
-  }, [centre])
-
-  return state
+  return { ...state, retry: useCallback(() => setAttempt(n => n + 1), []) }
 }
 
 // ---- Views -----------------------------------------------------------------------------
@@ -272,7 +264,7 @@ function Intro({ status, error, locate }) {
         )}
       {error && <p className="trees-error" role="alert">{error}</p>}
       <p className="trees-note">
-        Your location goes to this site only to find the trees. It is not stored.
+        Your location stays on your device. The page downloads the tree data one time and finds the trees there.
         Not in San Francisco? <a href={sampleHref}>See the trees at {SAMPLE_PLACE.name}</a>.
       </p>
     </div>
@@ -282,19 +274,19 @@ function Intro({ status, error, locate }) {
 export default function Nearby() {
   const { status, position, fixed, error: locationError, locate } = usePosition()
   const compassState = useHeading()
-  const { data, error: dataError, loading } = useTrees(position)
+  const inCity = position !== null && inBounds(position)
+  const { dataset, error: dataError, retry } = useDataset(inCity)
   const [selected, setSelected] = useState(null)
   const select = useCallback(id => setSelected(was => (was === id ? null : id)), [])
 
   const all = useMemo(
     () =>
-      data && position
-        ? nearest(position, data.radius)(data.trees).map(tree => ({
-            ...tree,
-            common: parseSpecies(tree.species).common,
-          }))
+      dataset && inCity
+        ? nearest(position, FETCH_RADIUS_M)(
+            dataset.within(boundsAround(position, FETCH_RADIUS_M))
+          ).map(tree => ({ ...tree, common: parseSpecies(tree.species).common }))
         : [],
-    [data, position]
+    [dataset, position, inCity]
   )
   const shown = useMemo(
     () => all.filter(tree => tree.distance <= VIEW_RADIUS_M).slice(0, MAX_TREES),
@@ -304,7 +296,6 @@ export default function Nearby() {
 
   if (position === null) return <Intro status={status} error={locationError} locate={locate} />
 
-  const outside = !inBounds(position)
   return (
     <div className="trees not-prose">
       <div className="trees-bar">
@@ -323,7 +314,7 @@ export default function Nearby() {
         </span>
       </div>
 
-      {outside ? (
+      {!inCity ? (
         <p className="trees-note">
           This place is not in San Francisco, and the data has only San Francisco street trees.{' '}
           <a href={sampleHref}>See the trees at {SAMPLE_PLACE.name}</a>.
@@ -337,24 +328,31 @@ export default function Nearby() {
             selected={selected}
             onSelect={select}
           />
-          {dataError && <p className="trees-error" role="alert">{dataError}</p>}
+          {dataError && (
+            <p className="trees-error" role="alert">
+              {dataError}{' '}
+              <button type="button" className="trees-button" onClick={retry}>Try again</button>
+            </p>
+          )}
           <p className="trees-summary" aria-live="polite">
-            {data === null
-              ? (dataError ? '' : 'Loading the trees…')
+            {dataset === null
+              ? (dataError ? '' : 'Getting the tree data. This occurs one time…')
               : shown.length > 0
                 ? `${shown.length} ${shown.length === 1 ? 'tree' : 'trees'} of ${groups.length} species in ${VIEW_RADIUS_M} m.`
                 : all.length > 0
                   ? `No street trees in ${VIEW_RADIUS_M} m. The nearest is ${all[0].common} ${metres(all[0].distance)} ${compass(all[0].bearing)}.`
-                  : `No street trees in ${data.radius} m of this place.`}
-            {loading && data !== null ? ' Updating…' : ''}
+                  : `No street trees in ${FETCH_RADIUS_M} m of this place.`}
           </p>
           <ul className="trees-groups">
             {groups.map(group => (
               <SpeciesCard key={group.species} group={group} selected={selected} onSelect={select} />
             ))}
           </ul>
-          {data?.asOf && (
-            <p className="trees-note">Copy of the city data from {data.asOf.slice(0, 10)}.</p>
+          {dataset && (
+            <p className="trees-note">
+              {dataset.count.toLocaleString('en-US')} trees from the city data
+              of {dataset.asOf.slice(0, 10)}, kept on this device.
+            </p>
           )}
         </>
       )}

@@ -2,9 +2,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  FIELDS, SAMPLE_PLACE, bearing, boundsAround, compass, decodeSnapshot, distance,
-  encodeSnapshot, groupBySpecies, inBounds, liveQuery, nearest, parseCentre, parseSpecies,
-  project, smooth, snap, snapshotProblem, spatialIndex, toTree, toTrees, wikiTitles,
+  FIELDS, PAGE_SIZE, SAMPLE_PLACE, bearing, boundsAround, compass, decodeSnapshot, distance,
+  encodeSnapshot, groupBySpecies, inBounds, nearest, pageQuery, parseCentre, parseSpecies,
+  project, smooth, snapshotProblem, spatialIndex, toTree, toTrees, wikiTitles,
 } from '../app/apps/trees/trees.js'
 
 // A row as the city API gave it on 2026-12-28.
@@ -80,17 +80,21 @@ test('species groups keep the order of the nearest tree', () => {
   assert.deepEqual(groups.map(g => [g.common, g.trees.map(t => t.id)]), [['Bee', [1, 3]], ['Ay', [2]]])
 })
 
-test('the live query asks for the box around the point', () => {
-  const params = new URLSearchParams(liveQuery(here, 150))
+test('the pages of the full dataset are in a fixed order', () => {
+  const params = new URLSearchParams(pageQuery(2))
   assert.equal(params.get('$select'), FIELDS.join(','))
-  const [south, top, west, east] = params.get('$where').match(/-?\d+\.\d+/g).map(Number)
-  assert.ok(south < here.lat && here.lat < top && west < here.lon && here.lon < east)
-  assert.ok(Math.abs(distance(here, { lat: top, lon: here.lon }) - 150) < 1)
-  assert.ok(Math.abs(distance(here, { lat: here.lat, lon: east }) - 150) < 1)
+  assert.equal(params.get('$order'), 'treeid')
+  assert.equal(Number(params.get('$offset')), 2 * PAGE_SIZE)
+  assert.equal(Number(params.get('$limit')), PAGE_SIZE)
+})
+
+test('the box around a point contains the circle', () => {
+  const box = boundsAround(here, 150)
+  assert.ok(Math.abs(distance(here, { lat: box.north, lon: here.lon }) - 150) < 1)
+  assert.ok(Math.abs(distance(here, { lat: here.lat, lon: box.east }) - 150) < 1)
 })
 
 test('request points', () => {
-  assert.deepEqual(snap({ lat: 37.759912, lon: -122.414692 }), { lat: 37.7599, lon: -122.4147 })
   assert.deepEqual(parseCentre(new URLSearchParams('lat=37.76&lon=-122.41')), { lat: 37.76, lon: -122.41 })
   assert.equal(parseCentre(new URLSearchParams('lat=abc&lon=1')), null)
   assert.equal(parseCentre(new URLSearchParams('lat=91&lon=1')), null)
@@ -129,7 +133,7 @@ test('a snapshot gives back the same trees, and the index finds them', () => {
   assert.deepEqual(within(boundsAround({ lat: 37.72, lon: -122.48 }, 150)), [])
 })
 
-test('the daily job refuses data that is not complete', () => {
+test('the build refuses data that is not complete', () => {
   const many = n => Array.from({ length: n })
   assert.equal(snapshotProblem(140000, many(139000)), null)
   assert.match(snapshotProblem(140000, many(0)), /only 0 usable/)

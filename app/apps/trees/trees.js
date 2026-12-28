@@ -20,10 +20,8 @@ export const FIELDS = [
 
 export const FETCH_RADIUS_M = 150
 export const VIEW_RADIUS_M = 60
-export const REFETCH_M = 40
 export const MAX_TREES = 60
 
-const round = digits => n => Number(n.toFixed(digits))
 const finite = raw => {
   const n = raw === null || raw === undefined || raw === '' ? NaN : Number(raw)
   return Number.isFinite(n) ? n : null
@@ -113,18 +111,16 @@ export const toTree = row => {
 
 export const toTrees = rows => rows.map(toTree).filter(Boolean)
 
-// The query string of the live request to the city for the trees around a point.
-export const liveQuery = (centre, metres) => {
-  const b = boundsAround(centre, metres)
-  const six = round(6)
-  return new URLSearchParams({
+// The query string for one page of the full dataset, in a fixed order.
+export const PAGE_SIZE = 50000
+export const pageQuery = page =>
+  new URLSearchParams({
     $select: FIELDS.join(','),
-    $where:
-      `latitude between ${six(b.south)} and ${six(b.north)} ` +
-      `and longitude between ${six(b.west)} and ${six(b.east)}`,
-    $limit: '5000',
+    $where: 'latitude IS NOT NULL AND longitude IS NOT NULL',
+    $order: 'treeid',
+    $limit: String(PAGE_SIZE),
+    $offset: String(page * PAGE_SIZE),
   }).toString()
-}
 
 // The trees in the circle, nearest first, each with its distance and bearing.
 export const nearest = (centre, radius, limit = Infinity) => trees =>
@@ -141,10 +137,6 @@ export const groupBySpecies = trees =>
     ...parseSpecies(species),
     trees: members,
   }))
-
-// The request centre is a grid point (4 decimals, about 10 m), so that requests from
-// almost the same place use the same cache entry.
-export const snap = ({ lat, lon }) => ({ lat: round(4)(lat), lon: round(4)(lon) })
 
 // "lat" and "lon" parameters -> a point, or null.
 export const parseCentre = params => {
@@ -177,7 +169,8 @@ export const project = (heading, scale) => tree => {
   }
 }
 
-// ---- Snapshot: the full dataset in a small form, for storage -----------------------
+// ---- Snapshot: the full dataset in a small form. The build writes it, and the
+// browser downloads it one time and keeps it.
 
 const CELL = 0.002 // degrees: about 220 m of latitude
 const cell = n => Math.floor(n / CELL)
@@ -236,7 +229,7 @@ export const spatialIndex = trees => {
     )
 }
 
-// The daily job replaces the stored snapshot only when the new data looks complete.
+// The build uses new data only when it looks complete.
 // A change of the column names at the city gives rows that toTree refuses.
 export const MIN_SNAPSHOT_TREES = 100000
 export const MIN_USABLE_SHARE = 0.9

@@ -1,10 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs",
-  "crons": [
-    {
-      "path": "/api/cron/sf-trees",
-      "schedule": "16 3 * * *"
-    }
-  ]
+  "framework": "nextjs"
 }
