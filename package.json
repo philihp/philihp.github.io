@@ -7,9 +7,9 @@
     "node": "26.x"
   },
   "scripts": {
-    "predev": "node scripts/copy-skydome.mjs",
+    "predev": "node scripts/copy-skydome.mjs && node scripts/build-trees.mjs --if-missing",
     "dev": "next dev",
-    "prebuild": "node scripts/copy-skydome.mjs",
+    "prebuild": "node scripts/copy-skydome.mjs && node scripts/build-trees.mjs",
     "build": "next build",
     "postbuild": "node scripts/build-search-index.mjs",
     "start": "next start",
@@ -19,7 +19,6 @@
     "sync-documents": "node scripts/sync-documents.mjs"
   },
   "dependencies": {
-    "@vercel/blob": "^2.6.1",
     "next": "^16.2.7",
     "nextra": "^4.6.1",
     "nextra-theme-blog": "^4.6.1",
