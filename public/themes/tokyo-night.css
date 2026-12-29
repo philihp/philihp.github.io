@@ -1,0 +1,22 @@
+/* Tokyo Night: https://github.com/folke/tokyonight.nvim (Day and Night) */
+:root {
+  --scheme-page: #e1e2e7;
+  --scheme-text: #3760bf;
+  --scheme-muted: #6172b0;
+  --scheme-border: #a8aecb;
+  --scheme-link: #2e7de9;
+  --scheme-error: #f52a65;
+  --scheme-ok: #587539;
+  --scheme-mark: #ccc5bd;
+}
+
+.dark {
+  --scheme-page: #1a1b26;
+  --scheme-text: #c0caf5;
+  --scheme-muted: #737aa2;
+  --scheme-border: #3b4261;
+  --scheme-link: #7aa2f7;
+  --scheme-error: #f7768e;
+  --scheme-ok: #9ece6a;
+  --scheme-mark: #4c4037;
+}

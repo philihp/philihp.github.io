@@ -1,0 +1,22 @@
+/* Browser: the system colors of the browser, as a page of 1999 has them */
+:root {
+  --scheme-page: Canvas;
+  --scheme-text: CanvasText;
+  --scheme-muted: #808080;
+  --scheme-border: #c0c0c0;
+  --scheme-link: #0000ff;
+  --scheme-error: #ff0000;
+  --scheme-ok: #008000;
+  --scheme-mark: #ffff99;
+}
+
+.dark {
+  --scheme-page: Canvas;
+  --scheme-text: CanvasText;
+  --scheme-muted: #808080;
+  --scheme-border: #404040;
+  --scheme-link: #6699ff;
+  --scheme-error: #ff6666;
+  --scheme-ok: #33cc33;
+  --scheme-mark: #555500;
+}

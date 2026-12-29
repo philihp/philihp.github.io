@@ -1,0 +1,22 @@
+/* Edencom: https://github.com/philihp/edencom-link */
+:root {
+  --scheme-page: #f4f4f5;
+  --scheme-text: #17181a;
+  --scheme-muted: #54585f;
+  --scheme-border: #c2c2c9;
+  --scheme-link: #5b4fc4;
+  --scheme-error: #b32c33;
+  --scheme-ok: #177a44;
+  --scheme-mark: #dacfbd;
+}
+
+.dark {
+  --scheme-page: #17181a;
+  --scheme-text: #f4f4f5;
+  --scheme-muted: #9a9da5;
+  --scheme-border: #34353b;
+  --scheme-link: #a996f0;
+  --scheme-error: #f0555c;
+  --scheme-ok: #3ecf7e;
+  --scheme-mark: #4a3f24;
+}

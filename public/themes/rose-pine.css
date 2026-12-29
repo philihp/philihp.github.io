@@ -1,0 +1,22 @@
+/* Rosé Pine: https://github.com/rose-pine/palette */
+:root {
+  --scheme-page: #faf4ed;
+  --scheme-text: #575279;
+  --scheme-muted: #797593;
+  --scheme-border: #dfdad9;
+  --scheme-link: #907aa9;
+  --scheme-error: #b4637a;
+  --scheme-ok: #286983;
+  --scheme-mark: #f6debf;
+}
+
+.dark {
+  --scheme-page: #191724;
+  --scheme-text: #e0def4;
+  --scheme-muted: #908caa;
+  --scheme-border: #403d52;
+  --scheme-link: #c4a7e7;
+  --scheme-error: #eb6f92;
+  --scheme-ok: #9ccfd8;
+  --scheme-mark: #504239;
+}
