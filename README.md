@@ -13,6 +13,22 @@ npm run build    # production build (also generates the Pagefind search index)
 npm test         # unit tests (Node built-in test runner)
 ```
 
+## Street tree data and the nightly deploy
+
+The Nearby Trees app (`/apps/trees`) uses a copy of the San Francisco street tree
+list. Each build gets a new copy (`scripts/build-trees.mjs`). To keep the copy new,
+a Vercel cron job (`/api/cron/redeploy`, in `vercel.json`) starts a production
+deploy each night at 10:16 UTC (02:16 or 03:16 in San Francisco).
+
+The job needs two environment variables in the Vercel project, for Production:
+
+- `CRON_SECRET`: a random text of 16 characters or more. Vercel sends it to the job.
+- `DEPLOY_HOOK_URL`: the address of a deploy hook for the `main` branch. Make the
+  hook in Vercel: Project Settings, Git, Deploy Hooks.
+
+If a variable is missing, the job starts no deploy and writes the cause to the
+function logs.
+
 ## Write a post
 
 Posts live in the `content/` directory and use Nextra's
