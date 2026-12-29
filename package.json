@@ -25,7 +25,7 @@
     "nextra-theme-blog": "^4.6.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "skydome": "git+https://github.com/philihp/skydome.git#cd137d8a10ced6e264049cb8f70045edeb6f0d11"
+    "skydome": "git+https://github.com/philihp/skydome.git#e07d42a03bfd4f07e0232b058092031131fe1391"
   },
   "devDependencies": {
     "gray-matter": "^4.0.3",
