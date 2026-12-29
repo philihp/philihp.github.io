@@ -1,0 +1,22 @@
+/* Catppuccin: https://github.com/catppuccin/palette (Latte and Mocha) */
+:root {
+  --scheme-page: #eff1f5;
+  --scheme-text: #4c4f69;
+  --scheme-muted: #6c6f85;
+  --scheme-border: #bcc0cc;
+  --scheme-link: #1e66f5;
+  --scheme-error: #d20f39;
+  --scheme-ok: #40a02b;
+  --scheme-mark: #ebd8bf;
+}
+
+.dark {
+  --scheme-page: #1e1e2e;
+  --scheme-text: #cdd6f4;
+  --scheme-muted: #a6adc8;
+  --scheme-border: #45475a;
+  --scheme-link: #89b4fa;
+  --scheme-error: #f38ba8;
+  --scheme-ok: #a6e3a1;
+  --scheme-mark: #554f4e;
+}

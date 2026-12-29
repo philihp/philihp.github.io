@@ -1,0 +1,22 @@
+/* Selenized: https://github.com/jan-warchol/selenized */
+:root {
+  --scheme-page: #fbf3db;
+  --scheme-text: #3a4d53;
+  --scheme-muted: #53676d;
+  --scheme-border: #d5cdb6;
+  --scheme-link: #0072d4;
+  --scheme-error: #d2212d;
+  --scheme-ok: #489100;
+  --scheme-mark: #e8d9a4;
+}
+
+.dark {
+  --scheme-page: #103c48;
+  --scheme-text: #cad8d9;
+  --scheme-muted: #adbcbc;
+  --scheme-border: #2d5b69;
+  --scheme-link: #4695f7;
+  --scheme-error: #fa5750;
+  --scheme-ok: #75b938;
+  --scheme-mark: #435a41;
+}

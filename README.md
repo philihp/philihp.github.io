@@ -29,6 +29,19 @@ The job needs two environment variables in the Vercel project, for Production:
 If a variable is missing, the job starts no deploy and writes the cause to the
 function logs.
 
+## Color schemes
+
+The Settings link in the footer opens a dialog that sets the color scheme. The
+browser keeps the selection in `localStorage`.
+
+- Each scheme is one CSS file, `public/themes/<id>.css`. The default scheme has no
+  file there: it is the site's own stylesheets.
+- `app/color-scheme/schemes.js` has the list of the schemes.
+- `app/color-scheme/site.css` gives the colors of a scheme to the parts of the site.
+  If you add a part with its own colors, add its colors to this file too.
+
+To add a scheme, add its CSS file and one line in the list.
+
 ## Write a post
 
 Posts live in the `content/` directory and use Nextra's

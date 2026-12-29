@@ -4,6 +4,10 @@ import { getPageMap } from 'nextra/page-map'
 import Script from 'next/script'
 import 'nextra-theme-blog/style.css'
 import './globals.css'
+import './color-scheme/settings.css'
+import './color-scheme/site.css'
+import { BOOT_SCRIPT } from './color-scheme/schemes.js'
+import { Settings } from './color-scheme/settings.jsx'
 import { PUBLICATION_URI } from './standard-site.js'
 
 const SITE_URL = 'https://www.philihp.com'
@@ -37,6 +41,7 @@ export default async function RootLayout({ children }) {
     <html lang="en" suppressHydrationWarning>
       <Head>
         <link rel="site.standard.publication" href={PUBLICATION_URI} />
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
       </Head>
       <Script id="theme-cookie-sync" strategy="beforeInteractive">{`(function(){
   var KEY='theme',COOKIE='x-theme',MAX=3600;
@@ -68,7 +73,7 @@ export default async function RootLayout({ children }) {
 
           <Footer>
             <div style={{ width: '100%' }}>
-              <p>
+              <div className="footer-links">
                 {SOCIAL.map(([name, href], i) => (
                   <span key={href}>
                     {i > 0 && ' · '}
@@ -77,10 +82,12 @@ export default async function RootLayout({ children }) {
                     </a>
                   </span>
                 ))}
-                <a href="/feed.xml" style={{ float: 'right' }}>
-                  RSS
-                </a>
-              </p>
+                <span className="footer-tools">
+                  <a href="/feed.xml">RSS</a>
+                  {' · '}
+                  <Settings />
+                </span>
+              </div>
               <p style={{ fontSize: '.85em', opacity: 0.7 }}>
                 {sha ? (
                   <>

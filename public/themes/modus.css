@@ -1,0 +1,22 @@
+/* Modus: https://github.com/protesilaos/modus-themes */
+:root {
+  --scheme-page: #ffffff;
+  --scheme-text: #000000;
+  --scheme-muted: #595959;
+  --scheme-border: #c4c4c4;
+  --scheme-link: #0031a9;
+  --scheme-error: #a60000;
+  --scheme-ok: #006800;
+  --scheme-mark: #fcf3bf;
+}
+
+.dark {
+  --scheme-page: #000000;
+  --scheme-text: #ffffff;
+  --scheme-muted: #989898;
+  --scheme-border: #535353;
+  --scheme-link: #2fafff;
+  --scheme-error: #ff5f59;
+  --scheme-ok: #44bc44;
+  --scheme-mark: #342f00;
+}

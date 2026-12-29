@@ -1,0 +1,22 @@
+/* Everforest: https://github.com/sainnhe/everforest */
+:root {
+  --scheme-page: #fdf6e3;
+  --scheme-text: #5c6a72;
+  --scheme-muted: #829181;
+  --scheme-border: #e6e2cc;
+  --scheme-link: #3a94c5;
+  --scheme-error: #f85552;
+  --scheme-ok: #8da101;
+  --scheme-mark: #f6e1aa;
+}
+
+.dark {
+  --scheme-page: #2d353b;
+  --scheme-text: #d3c6aa;
+  --scheme-muted: #9da9a0;
+  --scheme-border: #475258;
+  --scheme-link: #7fbbb3;
+  --scheme-error: #e67e80;
+  --scheme-ok: #a7c080;
+  --scheme-mark: #59574c;
+}
