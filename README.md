@@ -29,13 +29,21 @@ The job needs two environment variables in the Vercel project, for Production:
 If a variable is missing, the job starts no deploy and writes the cause to the
 function logs.
 
+## Look
+
+The site looks as a browser shows an HTML 4.01 page that has no stylesheet: default
+margins, headings and tables, in Computer Modern. `app/html4.css` does this on top of
+the Nextra theme. Use the components of `app/data-table.jsx` for a table. The fonts are
+in `public/assets/fonts`.
+
 ## Color schemes
 
 The Settings link in the footer opens a dialog that sets the color scheme. The
 browser keeps the selection in `localStorage`.
 
-- Each scheme is one CSS file, `public/themes/<id>.css`. The default scheme has no
-  file there: it is the site's own stylesheets.
+- The default scheme is Browser (1999), `app/color-scheme/browser.css`. It is part of
+  the site's own stylesheets.
+- Each other scheme is one CSS file, `public/themes/<id>.css`.
 - `app/color-scheme/schemes.js` has the list of the schemes.
 - `app/color-scheme/site.css` gives the colors of a scheme to the parts of the site.
   If you add a part with its own colors, add its colors to this file too.

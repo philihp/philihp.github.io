@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Table } from 'nextra/components'
+import { DataTable } from '../data-table'
 
 const PHI = (1 + Math.sqrt(5)) / 2
 const REFRESH_MS = (PHI / 5) * 1000
@@ -174,30 +174,30 @@ export function LiveSextant() {
           }}
         />
       </div>
-      <Table>
+      <DataTable>
         <tbody>
-          <Table.Tr>
-            <Table.Th>x (m/s²)</Table.Th>
-            <Table.Td>{fmt(x)}</Table.Td>
-          </Table.Tr>
-          <Table.Tr>
-            <Table.Th>y (m/s²)</Table.Th>
-            <Table.Td>{fmt(y)}</Table.Td>
-          </Table.Tr>
-          <Table.Tr>
-            <Table.Th>z (m/s²)</Table.Th>
-            <Table.Td>{fmt(z)}</Table.Td>
-          </Table.Tr>
-          <Table.Tr>
-            <Table.Th>magnitude</Table.Th>
-            <Table.Td>{fmt(magnitude)}</Table.Td>
-          </Table.Tr>
-          <Table.Tr>
-            <Table.Th>compass heading (°)</Table.Th>
-            <Table.Td>{fmt(heading, 1)}</Table.Td>
-          </Table.Tr>
+          <tr>
+            <th scope="row">x (m/s²)</th>
+            <td>{fmt(x)}</td>
+          </tr>
+          <tr>
+            <th scope="row">y (m/s²)</th>
+            <td>{fmt(y)}</td>
+          </tr>
+          <tr>
+            <th scope="row">z (m/s²)</th>
+            <td>{fmt(z)}</td>
+          </tr>
+          <tr>
+            <th scope="row">magnitude</th>
+            <td>{fmt(magnitude)}</td>
+          </tr>
+          <tr>
+            <th scope="row">compass heading (°)</th>
+            <td>{fmt(heading, 1)}</td>
+          </tr>
         </tbody>
-      </Table>
+      </DataTable>
     </>
   )
 }

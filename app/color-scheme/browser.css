@@ -1,0 +1,32 @@
+/*
+ * Browser (1999), the default scheme: the system colors of the browser, and the
+ * link colors that browsers have for a page with no colors of its own.
+ *
+ * This file is part of the site's own stylesheets. :where() gives its rules no
+ * specificity, so the file of a selected scheme wins in any order.
+ */
+:where(:root) {
+  --scheme-page: Canvas;
+  --scheme-text: CanvasText;
+  --scheme-muted: #666666;
+  --scheme-border: #c0c0c0;
+  --scheme-link: #0000ee;
+  --scheme-visited: #551a8b;
+  --scheme-button: ButtonFace;
+  --scheme-error: #cc0000;
+  --scheme-ok: #008000;
+  --scheme-mark: #ffff99;
+}
+
+:where(.dark) {
+  --scheme-page: Canvas;
+  --scheme-text: CanvasText;
+  --scheme-muted: #a0a0a0;
+  --scheme-border: #505050;
+  --scheme-link: #9e9eff;
+  --scheme-visited: #d0adf0;
+  --scheme-button: ButtonFace;
+  --scheme-error: #ff6666;
+  --scheme-ok: #33cc33;
+  --scheme-mark: #555500;
+}

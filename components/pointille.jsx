@@ -803,9 +803,6 @@ export function PointilleRondelRadius() {
     fontSize: '1.1em',
     lineHeight: 1,
     fontFamily: 'inherit',
-    border: '1px solid #ccc',
-    borderRadius: '4px',
-    background: '#fafafa',
     cursor: 'pointer'
   }
 
@@ -823,7 +820,7 @@ export function PointilleRondelRadius() {
           alignItems: 'center',
           gap: '.5em',
           marginTop: '1em',
-          fontFamily: 'monospace'
+          fontFamily: 'var(--font-code)'
         }}
       >
         <button
@@ -1009,7 +1006,7 @@ export function PointilleDemo() {
           flexDirection: 'column',
           gap: '.5em',
           marginTop: '1em',
-          fontFamily: 'monospace'
+          fontFamily: 'var(--font-code)'
         }}
       >
         <label style={{ display: 'flex', alignItems: 'center', gap: '.75em' }}>

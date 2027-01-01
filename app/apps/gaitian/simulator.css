@@ -26,7 +26,7 @@
   --bg: #fff;
   margin: 1.5rem 0;
   color: var(--ink);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -58,22 +58,6 @@
   min-width: 0;
 }
 
-.gaitian button {
-  font: inherit;
-  color: var(--ink);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  min-height: 36px;
-  padding: 0 12px;
-  cursor: pointer;
-}
-
-.gaitian button[aria-pressed='true'] {
-  border-color: var(--sand);
-  color: var(--sand);
-}
-
 .gaitian button:focus-visible,
 .gaitian input:focus-visible {
   outline: 2px solid var(--sand);
@@ -87,7 +71,7 @@
 
 .gaitian .gt-note {
   color: var(--dim);
-  font-size: 13px;
+  font-size: 14px;
   margin: 8px 0 0;
 }
 
@@ -163,7 +147,6 @@
   width: 40px;
   height: 220px;
   border: 1px solid var(--line);
-  border-radius: 8px;
   position: relative;
   overflow: hidden;
   background: var(--panel);
@@ -188,7 +171,7 @@
 
 .gaitian .gt-cap {
   color: var(--dim);
-  font-size: 13px;
+  font-size: 14px;
   margin: 4px 0 12px;
 }
 
@@ -197,7 +180,7 @@
   grid-template-columns: auto auto;
   gap: 4px 12px;
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .gaitian dt {
@@ -208,7 +191,6 @@
   margin: 0;
   text-align: right;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }
 
 /* Time slider */
@@ -263,7 +245,7 @@
 }
 
 .gaitian .strip .n {
-  font-size: 13px;
+  font-size: 14px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -279,14 +261,14 @@
 .gaitian .strip .v {
   text-align: right;
   font-variant-numeric: tabular-nums;
-  font-size: 13px;
+  font-size: 14px;
   white-space: nowrap;
 }
 
 .gaitian .strip .v small {
   display: block;
   color: var(--dim);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .gaitian .fig {
