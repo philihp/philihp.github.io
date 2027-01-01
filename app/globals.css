@@ -153,3 +153,37 @@
   height: 16px;
   flex-shrink: 0;
 }
+
+/* /projects: one row for each project, icon beside text */
+.project {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  padding: 2rem 0;
+}
+
+.project-icon {
+  flex: none;
+  width: 110px;
+  height: 110px;
+}
+
+.project-text > :first-child {
+  margin-top: 0;
+}
+
+.project-text > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 480px) {
+  .project {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .project-icon {
+    width: 72px;
+    height: 72px;
+  }
+}
