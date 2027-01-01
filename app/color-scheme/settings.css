@@ -1,25 +1,11 @@
 /* The Settings link in the footer, and its dialog. */
 .settings-link {
-  font-weight: 500;
+  padding: 0;
   color: var(--tw-prose-links);
   text-decoration: underline;
   cursor: pointer;
-}
-
-.footer-tools {
-  float: right;
-}
-
-/* A paragraph of the footer. It is a <div>, because a <p> cannot contain a
-   <dialog>. The margins are those of a paragraph of the theme. */
-.footer-links {
-  margin: 1.25em 0;
-}
-
-@media (width < 48rem) {
-  .footer-links {
-    margin: 1.14286em 0;
-  }
+  background: none;
+  border: 0;
 }
 
 /* A panel at the right side of the window. It is a block, not text of the
@@ -37,8 +23,7 @@
   font-size: 1rem;
   color: var(--tw-prose-body);
   background: var(--x-color-nextra-bg);
-  border: 1px solid var(--tw-prose-hr);
-  border-radius: 10px;
+  border: 2px outset ButtonBorder;
 }
 
 .settings-body {
@@ -52,10 +37,6 @@
   font-size: 1.15rem;
 }
 
-.settings-head .settings-link {
-  font-size: 0.95rem;
-}
-
 .settings-row {
   display: grid;
   gap: 0.35rem;
@@ -63,17 +44,13 @@
 }
 
 .settings-row label {
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: bold;
 }
 
 .settings-row select {
   width: 100%;
-  padding: 0.45rem 0.6rem;
   color: inherit;
   background: var(--x-color-nextra-bg);
-  border: 1px solid var(--tw-prose-captions);
-  border-radius: 6px;
 }
 
 .settings-link:focus-visible,

@@ -125,7 +125,7 @@ export function mount(root) {
     halfMarks.forEach(pts => ring(pts, rejoin ? PAL.key : PAL.cut));
     if (state.seams && !plan) D.hubs.forEach((h, i) => { if (!D.hubSet.has(i)) return; const q = P(h); if (q) { g.beginPath(); g.arc(q[0], q[1], state.view === "inside" ? 3.5 : 2.4, 0, 2 * Math.PI); g.fillStyle = PAL.seam; g.fill(); } });
     if (state.view === "master") {
-      g.fillStyle = "#9aa1b0"; g.font = "12px Jost, sans-serif"; g.textAlign = "center";
+      g.fillStyle = "#9aa1b0"; g.font = "14px 'Computer Modern', serif"; g.textAlign = "center";
       [["N", 0, -1], ["E", 1, 0], ["S", 0, 1], ["W", -1, 0]].forEach(([l, x, y]) => g.fillText(l, size / 2 + x * (Rr + 0.5) * 0.985, size / 2 + y * (Rr - 6) + 4));
     }
   }

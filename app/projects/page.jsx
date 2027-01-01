@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { useMDXComponents } from '../../mdx-components'
+import { DataTable } from '../data-table'
 import { MeepleIcon, RatingIcon, StarMapIcon } from './icons'
 
 export const metadata = {
@@ -48,9 +49,11 @@ const PROJECTS = [
 
 function Project({ name, href, Icon, description, links }) {
   return (
-    <section className="project">
-      <Icon className="project-icon" />
-      <div className="project-text">
+    <tr>
+      <td className="icon-cell">
+        <Icon />
+      </td>
+      <td>
         <h2>
           <a href={href}>{name}</a>
         </h2>
@@ -58,22 +61,26 @@ function Project({ name, href, Icon, description, links }) {
         <p>
           {links.map(([label, to], i) => (
             <span key={to}>
-              {i > 0 && ' · '}
+              {i > 0 && ' | '}
               <Link href={to}>{label}</Link>
             </span>
           ))}
         </p>
-      </div>
-    </section>
+      </td>
+    </tr>
   )
 }
 
 export default function ProjectsPage() {
   return (
     <Wrapper metadata={{ title: 'Projects' }}>
-      {PROJECTS.map(project => (
-        <Project key={project.name} {...project} />
-      ))}
+      <DataTable>
+        <tbody>
+          {PROJECTS.map(project => (
+            <Project key={project.name} {...project} />
+          ))}
+        </tbody>
+      </DataTable>
     </Wrapper>
   )
 }

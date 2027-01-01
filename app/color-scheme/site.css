@@ -1,7 +1,7 @@
 /*
  * Gives the --scheme-* colors of the selected scheme (public/themes/<id>.css) to
- * the parts of the site. All rules need <html data-scheme>, which the default
- * scheme does not have, so the default look does not change.
+ * the parts of the site. <html data-scheme> has the id of the scheme. The page
+ * comes from the server with the default (browser.css).
  */
 :root[data-scheme] {
   /* A surface that is a small step away from the page. */
@@ -78,35 +78,8 @@
 }
 
 /* globals.css */
-:root[data-scheme] .location-gps-button {
-  color: var(--scheme-page);
-  background-color: var(--scheme-link);
-}
-
-:root[data-scheme] .location-gps-button:hover:not(:disabled) {
-  background-color: color-mix(in oklab, var(--scheme-link) 85%, var(--scheme-text));
-}
-
 :root[data-scheme] .location-gps-error {
   color: var(--scheme-error);
-}
-
-:root[data-scheme] .toy-nav {
-  border-color: var(--scheme-border);
-}
-
-:root[data-scheme] .toy-nav-link {
-  color: var(--scheme-muted);
-}
-
-:root[data-scheme] .toy-nav-link:hover {
-  color: var(--scheme-text);
-  background: var(--scheme-panel);
-}
-
-:root[data-scheme] .toy-nav-link[aria-current='page'] {
-  color: var(--scheme-link);
-  background: var(--scheme-panel);
 }
 
 /* The apps. The colors of the data (stars, tiles) do not change. */
@@ -116,7 +89,6 @@
   --line: var(--scheme-border);
   --ink: var(--scheme-text);
   --dim: var(--scheme-muted);
-  --sand: var(--scheme-link);
 }
 
 :root[data-scheme] .penrose {
@@ -139,19 +111,6 @@
   --trees-muted: var(--scheme-muted);
   --trees-accent: var(--scheme-link);
   --trees-leaf: var(--scheme-ok);
-}
-
-:root[data-scheme] .trees-button {
-  color: var(--scheme-page);
-  background: var(--scheme-link);
-}
-
-:root[data-scheme] .trees-button:hover:not(:disabled) {
-  background: color-mix(in oklab, var(--scheme-link) 85%, var(--scheme-text));
-}
-
-:root[data-scheme] .trees-button[aria-pressed='true'] {
-  background: var(--scheme-ok);
 }
 
 :root[data-scheme] .trees-error {

@@ -23,35 +23,10 @@
   margin: 1.5rem 0;
 }
 
-.trees-button {
-  padding: 0.35rem 0.8rem;
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #fff;
-  background: #4f46e5;
-  border: 0;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.trees-button:hover:not(:disabled) {
-  background: #4338ca;
-}
-
-.trees-button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.trees-button[aria-pressed='true'] {
-  background: #15803d;
-}
-
 .trees-note,
 .trees-summary {
   margin: 0.75rem 0;
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   color: var(--trees-muted);
 }
 
@@ -61,7 +36,7 @@
 
 .trees-error {
   margin: 0.75rem 0;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: #b91c1c;
 }
 
@@ -75,7 +50,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   color: var(--trees-muted);
 }
 
@@ -164,7 +139,6 @@
   flex: none;
   width: 4.5rem;
   height: 4.5rem;
-  border-radius: 8px;
   object-fit: cover;
   background: var(--trees-panel);
 }
@@ -184,7 +158,7 @@
 }
 
 .trees-scientific {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-style: italic;
   color: var(--trees-muted);
 }
@@ -196,12 +170,11 @@
   margin-top: 0.25rem;
   padding: 0.3rem 0.45rem;
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   text-align: left;
   color: inherit;
   background: none;
   border: 1px solid transparent;
-  border-radius: 6px;
   cursor: pointer;
 }
 

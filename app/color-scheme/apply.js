@@ -30,7 +30,7 @@ export const applyScheme = selected => {
   save(id)
 
   if (!href) {
-    delete root.dataset.scheme
+    root.dataset.scheme = id
     removeAll(old)
     return
   }

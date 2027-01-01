@@ -1,33 +1,28 @@
-import Link from 'next/link'
 import { getPosts } from './get-posts'
+import { PostTable } from './post-table'
 
 export const metadata = {
   title: 'Posts'
 }
 
+const yearOf = post => post.frontMatter.date.slice(0, 4)
+
+// [year, posts] for each year, the newest first.
+const byYear = posts =>
+  Object.entries(Object.groupBy(posts, yearOf)).toReversed()
+
 export default async function HomePage() {
-  const posts = await getPosts()
+  const years = byYear(await getPosts())
 
   return (
     <div className="home" data-pagefind-ignore="all">
       <h1>Posts</h1>
-      <ul style={{ listStyle: 'none', paddingLeft: 0 }}>
-        {posts.map(post => (
-          <li key={post.route} style={{ margin: '.4rem 0' }}>
-            <time
-              dateTime={post.frontMatter.date}
-              style={{
-                opacity: 0.6,
-                marginRight: '.75rem',
-                fontFamily: 'monospace'
-              }}
-            >
-              {post.frontMatter.date}
-            </time>
-            <Link href={post.route}>{post.frontMatter.title}</Link>
-          </li>
-        ))}
-      </ul>
+      {years.map(([year, posts]) => (
+        <section key={year}>
+          <h2 id={`y${year}`}>{year}</h2>
+          <PostTable posts={posts} />
+        </section>
+      ))}
       <p>
         subscribe <a href="/feed.xml">via RSS</a>
       </p>

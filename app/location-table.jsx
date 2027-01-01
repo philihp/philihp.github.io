@@ -1,4 +1,4 @@
-import { Table } from 'nextra/components'
+import { DataTable } from './data-table'
 import { LiveClock } from './sun/live'
 import { fmt } from './sun/solar'
 import GpsButton from './location-input'
@@ -6,57 +6,57 @@ import GpsButton from './location-input'
 export default function LocationTable({ loc, showClock = true }) {
   const { lat, lon, place, deviceLat, deviceLon, devicePlace } = loc
   return (
-    <Table>
+    <DataTable>
       <tbody>
         {!loc.usingDeviceLocation && (
           <>
-            <Table.Tr>
-              <Table.Th>Latitude</Table.Th>
-              <Table.Td>
+            <tr>
+              <th scope="row">Latitude</th>
+              <td>
                 {lat !== null ? `${fmt(lat, 4)}°` : <em>unavailable</em>}
-              </Table.Td>
-            </Table.Tr>
-            <Table.Tr>
-              <Table.Th>Longitude</Table.Th>
-              <Table.Td>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Longitude</th>
+              <td>
                 {lon !== null ? `${fmt(lon, 4)}°` : <em>unavailable</em>}
-              </Table.Td>
-            </Table.Tr>
+              </td>
+            </tr>
           </>
         )}
-        <Table.Tr>
-          <Table.Th>Latitude (browser)</Table.Th>
-          <Table.Td>
+        <tr>
+          <th scope="row">Latitude (browser)</th>
+          <td>
             {deviceLat !== null ? `${fmt(deviceLat, 4)}°` : <em>not shared</em>}
-          </Table.Td>
-        </Table.Tr>
-        <Table.Tr>
-          <Table.Th>Longitude (browser)</Table.Th>
-          <Table.Td>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Longitude (browser)</th>
+          <td>
             {deviceLon !== null ? `${fmt(deviceLon, 4)}°` : <em>not shared</em>}
-          </Table.Td>
-        </Table.Tr>
-        <Table.Tr>
-          <Table.Th>Location</Table.Th>
-          <Table.Td>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Location</th>
+          <td>
             {devicePlace ?? place ?? <em>unknown</em>}
-          </Table.Td>
-        </Table.Tr>
-        <Table.Tr>
-          <Table.Th>Device location</Table.Th>
-          <Table.Td>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Device location</th>
+          <td>
             <GpsButton />
-          </Table.Td>
-        </Table.Tr>
+          </td>
+        </tr>
         {showClock && (
-          <Table.Tr>
-            <Table.Th>Time (UTC)</Table.Th>
-            <Table.Td>
+          <tr>
+            <th scope="row">Time (UTC)</th>
+            <td>
               <LiveClock />
-            </Table.Td>
-          </Table.Tr>
+            </td>
+          </tr>
         )}
       </tbody>
-    </Table>
+    </DataTable>
   )
 }

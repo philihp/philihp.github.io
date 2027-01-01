@@ -58,7 +58,7 @@ export function Settings() {
         <form method="dialog" className="settings-body">
           <div className="settings-head">
             <strong id="settings-title">Settings</strong>
-            <button className="settings-link">Close</button>
+            <button>Close</button>
           </div>
           <Select
             id="settings-scheme"

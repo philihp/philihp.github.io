@@ -16,6 +16,7 @@ const read = path => fs.readFileSync(new URL(`../${path}`, import.meta.url), 'ut
 const files = SCHEMES.map(({ id }) => schemeHref(id)).filter(Boolean)
 
 const unique = names => [...new Set(names)].sort()
+const sides = css => css.split(/\.dark\)? \{/)
 const defined = css => [...css.matchAll(/(--scheme-[a-z]+):/g)].map(m => m[1])
 const used = css => [...css.matchAll(/var\((--scheme-[a-z]+)\)/g)].map(m => m[1])
 
@@ -58,10 +59,24 @@ test('each file sets all colors that site.css uses, in light and in dark', () =>
   const own = defined(site)
   const needed = unique(used(site).filter(name => !own.includes(name)))
   files.forEach(file => {
-    const [light, dark] = read(`public${file}`).split('.dark {')
+    const [light, dark] = sides(read(`public${file}`))
     assert.deepEqual(unique(defined(light)), needed, `${file} light`)
     assert.deepEqual(unique(defined(dark)), needed, `${file} dark`)
   })
+})
+
+test('the default, in the stylesheets of the site, sets all colors too', () => {
+  const site = read('app/color-scheme/site.css')
+  const own = defined(site)
+  const needed = unique(used(site).filter(name => !own.includes(name)))
+  const [light, dark] = sides(read('app/color-scheme/browser.css')).map(defined)
+  assert.deepEqual(needed.filter(name => !light.includes(name)), [])
+  assert.deepEqual(unique(dark), unique(light))
+})
+
+test('the default gives way to a selected scheme in any order', () => {
+  const selectors = [...read('app/color-scheme/browser.css').matchAll(/^(\S.*) \{$/gm)]
+  assert.deepEqual(selectors.map(m => m[1]), [':where(:root)', ':where(.dark)'])
 })
 
 test('the boot script applies a saved scheme', () => {

@@ -1,0 +1,204 @@
+/*
+ * The look of a page with no stylesheet, as a browser shows HTML 4.01: the
+ * default margins, headings, lists and tables, in Computer Modern.
+ *
+ * The Nextra blog theme puts its rules in cascade layers. The rules here are in
+ * no layer, so they win over the theme, and `all: revert` goes back to the
+ * stylesheet of the browser. :where() gives them no specificity, so the CSS of
+ * a part of the site (globals.css, the apps) wins over them.
+ */
+:root {
+  --font-text: 'Computer Modern', serif;
+  --font-code: 'Computer Typewriter', monospace;
+  --x-font-sans: var(--font-text);
+  --x-font-mono: var(--font-code);
+  --x-default-font-family: var(--font-text);
+  --x-default-mono-font-family: var(--font-code);
+  line-height: normal;
+}
+
+body {
+  margin: 8px;
+  font-family: var(--font-text);
+}
+
+/* The page. A line that is as wide as a large window is hard to read, so the
+   text stops at a maximum width. It stays at the left, as the default is. */
+article {
+  max-width: 50rem;
+  margin: 0;
+  padding: 0;
+  font-size: 1rem;
+  line-height: normal;
+}
+
+article
+  :where(h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dt, dd, hr, blockquote, address, a, b, strong, i, em, small, sub, sup, cite, figure, figcaption, input:not([type='checkbox'], [type='range']), select) {
+  all: revert;
+}
+
+/* Some browsers make an <h1> in an <article> smaller. */
+article :where(h1) {
+  margin: 0.67em 0;
+  font-size: 2em;
+}
+
+article h1 {
+  letter-spacing: normal;
+}
+
+article :where(a) {
+  color: var(--tw-prose-links);
+}
+
+article :where(a:visited) {
+  color: var(--scheme-visited, var(--tw-prose-links));
+}
+
+article :where(a:active) {
+  color: var(--scheme-error);
+}
+
+article :where(h1, h2, h3, h4, h5, h6, p, li, td, th, a) {
+  overflow-wrap: break-word;
+}
+
+article :where(li)::marker {
+  color: inherit;
+}
+
+article :where(img) {
+  display: inline;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+/* Code */
+article :where(code, kbd, samp, tt, pre) {
+  font-family: var(--font-code);
+  font-size: 1em;
+  font-weight: inherit;
+  line-height: normal;
+}
+
+/* The theme has these rules in no layer, so they need the same specificity. */
+article code.nextra-code {
+  font-size: 1em;
+  line-height: normal;
+}
+
+article :not(pre) > code.nextra-code:not([class*='twoslash-']) {
+  padding: 0;
+  overflow-wrap: break-word;
+  background: none;
+  border: 0;
+}
+
+article :where(pre) {
+  margin: 1em 0;
+  overflow-x: auto;
+  border-radius: 0;
+}
+
+/* Tables. A table with the `border` attribute has the borders that browsers
+   give it. A table without the attribute has none, and is for layout. */
+article :where(table) {
+  display: table;
+  width: auto;
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+
+article :where(table[width='100%']) {
+  width: 100%;
+}
+
+article :where(table[border]) {
+  border: 1px outset var(--table-border, gray);
+}
+
+article :where(tr) {
+  background: none;
+  border: 0;
+}
+
+article :where(th, td) {
+  padding: 4px;
+  text-align: start;
+  vertical-align: middle;
+  border: 0;
+}
+
+article :where(th) {
+  font-weight: bold;
+  text-align: center;
+}
+
+article :where(th[scope='row']) {
+  text-align: start;
+}
+
+article :where(table[border]) :where(th, td) {
+  border: 1px inset var(--table-border, gray);
+}
+
+article .nowrap {
+  white-space: nowrap;
+}
+
+/* A wide table scrolls, and the page does not. */
+.table-scroll {
+  max-width: 100%;
+  margin: 1em 0;
+  overflow-x: auto;
+}
+
+/* Controls: the gray buttons with a raised edge. */
+article :where(button:not([class*='x:'])),
+article > header button {
+  padding: 1px 6px;
+  font: inherit;
+  color: inherit;
+  cursor: default;
+  background: var(--scheme-button, var(--scheme-panel));
+  border: 2px outset ButtonBorder;
+  border-radius: 0;
+}
+
+article :where(button:active, button[aria-pressed='true']) {
+  border-style: inset;
+}
+
+article :where(button:disabled) {
+  color: GrayText;
+}
+
+article :where(input, select) {
+  font: inherit;
+}
+
+article :where(button:focus-visible) {
+  outline: 2px solid var(--tw-prose-links);
+  outline-offset: 2px;
+}
+
+/* A row of links: [ Blog | About ] */
+:is(.link-row, article > header) > a + a::before {
+  display: inline-block;
+  padding: 0 0.5em;
+  font-weight: normal;
+  color: var(--tw-prose-body);
+  white-space: pre;
+  content: '|';
+}
+
+:is(.link-row, article > header) > a[aria-current] {
+  font-weight: bold;
+  color: inherit;
+  text-decoration: none;
+  opacity: 1;
+}

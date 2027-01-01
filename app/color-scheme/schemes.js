@@ -1,15 +1,16 @@
-// The color schemes of the site. The default is the site's own stylesheets.
-// Each other scheme is one CSS file, public/themes/<id>.css, which sets the
+// The color schemes of the site. The default is browser.css, which is part of the
+// site's own stylesheets. Each other scheme is one CSS file,
+// public/themes/<id>.css. A scheme sets the
 // --scheme-* colors for light and dark mode. site.css gives those colors to the
 // parts of the site. To add a scheme, add its CSS file and one line here.
 // The colors are the same as in https://github.com/philihp/mc2.
-export const DEFAULT_SCHEME = 'default'
+export const DEFAULT_SCHEME = 'browser'
 export const STORAGE_KEY = 'color-scheme'
 export const LINK_ID = 'color-scheme'
 
 export const SCHEMES = [
-  { id: DEFAULT_SCHEME, name: 'Default' },
-  { id: 'browser', name: 'Browser (1999)' },
+  { id: DEFAULT_SCHEME, name: 'Browser (1999)' },
+  { id: 'indigo', name: 'Indigo' },
   { id: 'selenized', name: 'Selenized' },
   { id: 'gruvbox', name: 'Gruvbox' },
   { id: 'everforest', name: 'Everforest' },
@@ -33,7 +34,7 @@ export const MODES = [
 export const schemeId = id =>
   SCHEMES.some(scheme => scheme.id === id) ? id : DEFAULT_SCHEME
 
-// The stylesheet of a scheme. The default has none.
+// The stylesheet of a scheme. The default has no file there.
 export const schemeHref = id =>
   schemeId(id) === DEFAULT_SCHEME ? null : `/themes/${id}.css`
 
