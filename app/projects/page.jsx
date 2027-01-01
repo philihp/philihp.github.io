@@ -16,7 +16,7 @@ const PROJECTS = [
     href: 'https://edencom.link',
     Icon: StarMapIcon,
     description:
-      "An MCP server, caching layer, and data warehouse for spreadsheets to interact with the EVE Swagger Interface via the 'importdata' function.",
+      "An MCP server, caching layer, and data warehouse for spreadsheets to interact with the EVE Swagger Interface via the 'importdata' function. Serves the static data extract to AI engines to automate manufacturing and industry.",
     links: [
       ['Connect an AI', 'https://edencom.link/mcp-server']
     ]
