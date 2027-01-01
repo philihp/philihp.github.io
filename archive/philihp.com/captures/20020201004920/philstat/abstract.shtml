@@ -1,0 +1,109 @@
+<HTML>
+ <HEAD>
+
+<STYLE TYPE="text/css">
+ STRONG
+ {
+  font-size: 30pt;
+ }
+ BODY,TABLE
+ {
+  font-family: 'verdana,tahoma,arial';
+  font-size: 8pt;
+ }
+ A
+ {
+  text-decoration: none;
+  color: 'E7F1F6';
+ }
+ .link
+ {
+  cursor: 'hand';
+ }
+ DIV.newsblock
+ {
+  background-color: '1B2E47';
+  border-width: 1px;
+  border-style: solid;
+  border-color: 273B56;
+  padding-right:  2px;
+  padding-left:   2px;
+  padding-top:    1px;
+  padding-bottom: 1px;
+  text-align: right;
+  letter-spacing: 1px;
+  font-family: tahoma;
+ }
+ .subblock
+ {
+  background-color: '1B2E47';
+  border-width: 1px;
+  border-style: solid;
+  border-color: 273B56;
+  letter-spacing: 1px;
+  font-family: tahoma;
+ }
+</STYLE>
+ </HEAD>
+
+<BODY BGCOLOR="#040B14" TEXT="#A5D5EC">
+
+<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" ALIGN="center">
+ <TR>
+  <TD STYLE="background-color: '77BBDB';">
+ 
+<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="7" ALIGN="center" WIDTH="600" HEIGHT="100%">
+ <TR>
+  <TD ALIGN="center" BACKGROUND="./graphics/header.png" COLSPAN="2">
+   <STRONG>PhilSTAT</STRONG><BR>
+   counter-strike log analizer
+  </TD>
+ </TR>
+
+ <TR>
+
+  <TD BGCOLOR="#1B2E47" ALIGN="center" onMouseOver="this.style.backgroundColor='273B56';" onMouseOut="this.style.backgroundColor='1B2E47';" CLASS="link" onClick="window.navigate('index.shtml');"><A HREF="index.shtml" HIDEFOCUS="false">News</A></TD>
+  <TD ROWSPAN="99" VALIGN="top" STYLE="background-color: '040B14';" WIDTH="100%">   
+
+
+PhilSTAT is an open source half-life log analizer, and statistic generator.
+Once planned as a rewrite of Log_Anal, it was soon discovered that (at no offence
+to death_adder) this code was thrown together, and difficult to easilly interpret by a C programmer.<BR>
+<BR>
+The current working version of PhilSTAT hits close to home with Log_Anal. It supports output templates
+for high customizability by the end user, as well as a 99.5% compliance with ANSI C '99 standards.
+Because of the nature of it being written in C, run-speed is increased due to compiled code.
+PhilSTAT has currently only been tested with Microsoft Visual C++ 6.0, on WinNT (yeah, i'm a microsoft nazi), however,
+it is expected to run on any x86 compatible machine.<BR>
+<BR>
+My personal goals in the project were to generate a half-life statistics program for Triangle Gaming Zone's server (216.27.28.20),
+that i could easilly modify, and change to suit my needs. At the time i started writing PhilSTAT, Log_Anal's source was not
+pubicly released, however, the first parser was lost due to a hard drive crash, all efforts were halted. A month or two later,
+Log_Anal's source was released, but all efforts to attempt to compile in J++ failed, and i began my own analizer from scratch.
+
+  </TD>
+ </TR>
+
+ <TR><TD></TD></TR>
+ <TR><TD BGCOLOR="#1B2E47" ALIGN="center" onMouseOver="this.style.backgroundColor='273B56';" onMouseOut="this.style.backgroundColor='1B2E47';" CLASS="link" onClick="window.navigate('abstract.shtml');"><A HREF="abstract.shtml" HIDEFOCUS="false">Abstract</A></TD></TR>
+ <TR><TD BGCOLOR="#1B2E47" ALIGN="center" onMouseOver="this.style.backgroundColor='273B56';" onMouseOut="this.style.backgroundColor='1B2E47';" CLASS="link" onClick="window.navigate('features.shtml');"><A HREF="features.shtml" HIDEFOCUS="false">Features</A></TD></TR>
+ <TR><TD BGCOLOR="#1B2E47" ALIGN="center" onMouseOver="this.style.backgroundColor='273B56';" onMouseOut="this.style.backgroundColor='1B2E47';" CLASS="link" onClick="window.navigate('download.shtml');"><A HREF="download.shtml" HIDEFOCUS="false">Download</A></TD></TR>
+ <TR><TD BGCOLOR="#1B2E47" ALIGN="center" onMouseOver="this.style.backgroundColor='273B56';" onMouseOut="this.style.backgroundColor='1B2E47';" CLASS="link" onClick="window.navigate('./sample/');"><A HREF="./sample/" HIDEFOCUS="false">Sample</A></TD></TR>
+ <TR><TD></TD></TR>
+ <TR><TD BGCOLOR="#1B2E47" ALIGN="center" onMouseOver="this.style.backgroundColor='273B56';" onMouseOut="this.style.backgroundColor='1B2E47';" CLASS="link" onClick="window.navigate('faq.shtml');"><A HREF="faq.shtml" HIDEFOCUS="false">FAQ</A></TD></TR>
+ <TR><TD BGCOLOR="#1B2E47" ALIGN="center" onMouseOver="this.style.backgroundColor='273B56';" onMouseOut="this.style.backgroundColor='1B2E47';" CLASS="link" onClick="window.navigate('troubleshooting.shtml');"><A HREF="troubleshooting.shtml" HIDEFOCUS="false">Troubleshooting</A></TD></TR>
+ <TR><TD BGCOLOR="#1B2E47" ALIGN="center" onMouseOver="this.style.backgroundColor='273B56';" onMouseOut="this.style.backgroundColor='1B2E47';" CLASS="link" onClick="window.navigate('forum.shtml');"><A HREF="forum.shtml" HIDEFOCUS="false">Forum</A></TD></TR>
+ <TR><TD BGCOLOR="#1B2E47" ALIGN="center" onMouseOver="this.style.backgroundColor='273B56';" onMouseOut="this.style.backgroundColor='1B2E47';" CLASS="link" onClick="window.navigate('bugreport.shtml');"><A HREF="bugreport.shtml" HIDEFOCUS="false">Bug Report</A></TD></TR>
+ <TR><TD></TD></TR>
+ <TR><TD BGCOLOR="#1B2E47" ALIGN="center" onMouseOver="this.style.backgroundColor='273B56';" onMouseOut="this.style.backgroundColor='1B2E47';" CLASS="link" onClick="window.navigate('http://www.philihp.com/');"><A HREF="http://www.philihp.com/" HIDEFOCUS="false">Philihp.com</A></TD></TR>
+ <TR><TD BGCOLOR="#1B2E47" ALIGN="center" onMouseOver="this.style.backgroundColor='273B56';" onMouseOut="this.style.backgroundColor='1B2E47';" CLASS="link" onClick="window.navigate('http://www.tgzone.com/');"><A HREF="http://www.tgzone.com/" HIDEFOCUS="false">TGZone.com</A></TD></TR>
+ <TR><TD BGCOLOR="#1B2E47" ALIGN="center" onMouseOver="this.style.backgroundColor='273B56';" onMouseOut="this.style.backgroundColor='1B2E47';" CLASS="link" onClick="window.navigate('http://server.counter-strike.net/');"><A HREF="http://server.counter-strike.net" HIDEFOCUS="false">CS-Server</A></TD></TR>
+
+</TABLE> 
+
+  </TD>
+ </TR>
+</TABLE>
+
+</BODY>
+</HTML>

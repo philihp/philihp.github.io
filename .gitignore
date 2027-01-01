@@ -29,5 +29,8 @@ yarn-error.log*
 /public/gaitian/skydome.mjs
 /public/gaitian/skydome.wasm
 
+# philihp.com 1999-2006 archive, made from archive/philihp.com (scripts/wayback.mjs)
+/public/wayback
+
 # street tree data, downloaded at build (scripts/build-trees.mjs)
 /public/trees

@@ -1,0 +1,49 @@
+  .head    {
+            cursor:      'default';
+            background:  'menu';
+            font-family: 'verdana, tahoma, serif'; 
+            font-size:   '8pt';
+            color:       'black';
+           }
+  .norm    {
+            cursor:      'default';
+            background:  'menu';
+            font-family: 'verdana, tahoma, serif'; 
+            font-size:   '8pt';
+            color:       'black';
+           }
+  A        {
+            color:       'infotext';
+            text-decoration: 'none';
+  A:link   {
+            color:       'infotext';
+            text-decoration: 'none';
+           }
+  A:hover  {
+            color:       'highlighttext';
+            background:  'highlight';
+            text-decoration: 'none';
+           }
+  A:active {
+            color:       'highlighttext';
+            text-decoration: 'none';
+           }
+  A:visited{
+            color:       'infotext';
+            text-decoration: 'none';
+           }
+  H1       {
+            font-family: 'verdana, tahoma, serif'; 
+            font-size:   '10pt';
+            color:       'black';
+           }
+  H2       {
+            font-family: 'verdana, tahoma, serif'; 
+            font-size:   '15pt';
+            color:       'black';
+           }
+  H3       {
+            font-family: 'verdana, tahoma, serif'; 
+            font-size:   '20pt';
+            color:       'black';
+           }

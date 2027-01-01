@@ -1,0 +1,342 @@
+<HTML>
+
+<HEAD>
+ <SCRIPT SRC="/ievers.js"></SCRIPT>
+ <SCRIPT SRC="/config.js"></SCRIPT>
+
+ <LINK REL="stylesheet" HREF="/style.css">
+ <STYLE ID="headstyle">
+ IMG.fadeFilter
+ {
+  filter:
+    progid:DXImageTransform.Microsoft.Fade(duration=0.35,overlap=0.9)
+    alpha(opacity=80);
+  background-color: '#040929';
+  border: '1px solid #040929';
+  cursor: 'hand';
+ }
+
+ A
+ {
+  color:            'FFFFFF';
+  text-decoration:  'none';
+ }
+ .content,TABLE,HR
+ {
+  line-height:      15px;
+  font-family:      'verdana';
+  font-size:        '8pt';
+  color:            'CCCCCC';
+ }
+ STRONG
+ {
+  color:            'FFFFFF';
+ }
+ H1
+ {
+  font-family:      'tahoma';
+  font-size:        '20pt';
+ }
+ </STYLE>
+</HEAD>
+
+<BODY BGCOLOR="#040929" topMargin="0" leftMargin="0" TEXT="white">
+
+<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" WIDTH="100%">
+ <TR>
+  <TD ALIGN="right" BACKGROUND="/grfx/headerep.gif"><IMG SRC="/grfx/header1.gif"></TD>
+ </TR>
+</TABLE>
+
+<DIV ID="menuContainer" STYLE="width: 100%">
+
+ <TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" STYLE="position: absolute; top: 16px; left: 0px;" ID="oTable"></TABLE>
+
+ <DIV ID="menu" STYLE="position: absolute;visibility: hidden;">
+  <DIV ID="Speek">
+   <A HREF="/">Front</A><BR>
+   <A HREF="/rants/phil/">Archive</A><BR>
+   <A HREF="mailto:she.sells.seashells@philihp.com">Email Phil</A>
+  </DIV>
+  <DIV ID="Tutorials">
+   <A HREF="/tutorial/photoshp/">Photoshop</A><BR>
+   <A HREF="/tutorial/dhtml/">dHTML</A><BR>
+   <A HREF="/tutorial/javascript/">Javascript</A><BR>
+   <A HREF="/tutorial/css/">CSS</A><BR>
+   <A HREF="/tutorial/samples/">Samples</A>
+  </DIV>
+  <DIV ID="Lists" STYLE="padding: 4px">
+   Coming<BR>
+   Soon
+  </DIV>
+  <DIV ID="Philes"> 
+   <A HREF="/philes/dogfish/">DogFish</A><BR>
+   <A HREF="/philes/philcrt/">PhilCRT.tpu</A><BR>
+   <A HREF="/philes/screenop2/">screenop2.h</A><BR>
+   <A HREF="/philes/aimsort/">AimSort</A><BR>
+   <A HREF="/philes/dslmaps/">DSL Maps</A>
+  </DIV>
+  <DIV ID="Resume">
+   <A HREF="/resume/">Resume</A><BR>
+  </DIV>
+  <DIV ID="Subsite">
+   <A HREF="/tsansrcobd/">tSANSRCoBD</A><BR>
+   <A HREF="/insanity/">Insanity</A><BR>
+   <A HREF="/drama/">Nightmare</A><BR>
+   <A HREF="/philstat/">PhilSTAT</A><BR> 
+   <A HREF="/gerbilcam/" onClick="window.open('/webcam.html',null,'height=300,width=400,top=0,left=0,location=0,menubar=0,resizable=0,scrollbars=0,toolbar=0,status=0'); return false">GerbilCam</A>
+  </DIV>
+  <DIV ID="Aphiliates">
+   <A HREF="http://www.gronke.com/">www.gronke.com</A><BR>
+   <A HREF="http://aaronic.d2g.com/">www.aaronic.net</A>
+  </DIV>
+ </DIV>
+
+</DIV>
+ 
+<SCRIPT SRC="/makemenu.js"></SCRIPT>
+ 
+<SCRIPT>
+var j;
+var k;
+var l;
+
+var oImg;
+var oRow = oTable.insertRow();
+var isMenuOpen = 0;
+
+var item = new Array();
+
+for(j=0;j < menu.children.length;j++)
+{
+ l=0;
+
+ menu.children[j].className = 'fadeFilter';
+ menu.children[j].style.position = 'absolute';
+ menu.children[j].style.top = '0';
+ menu.children[j].style.visibility = 'hidden'; 
+ 
+ for(k=0;k < menu.children[j].children.length;k++)
+ {
+  if(menu.children[j].children[k].tagName == 'A')
+  {
+   l++;   
+
+   oImg = document.createElement("IMG");
+
+   oImg.alt = menu.children[j].children[k].innerText;
+   menu.children[j].children[k].innerText = '';
+
+   oImg.onmouseover = warpOver;
+   oImg.onmouseout = warpOut;
+   oImg.ondrag = retFalse;
+   oImg.className = 'fadeFilter';
+
+   oImg.src = IMGPREFIX + (j+1) + (l) + IMGPOSTFIX;
+
+   oImg.id = 'img'+j+'s'+k;
+   oImg.border = 0;
+
+   menu.children[j].children[k].appendChild(oImg);   
+  }
+ }
+
+ oCell = oRow.insertCell();
+ oImg = document.createElement("IMG");
+
+ oImg.alt = menu.children[j].id;
+ oImg.onmouseover = menuOver;
+ oImg.onmouseout = menuOut;
+ oImg.onmousedown = menuDown;
+ 
+ oImg.ondrag = retFalse;
+
+ oImg.className = 'fadeFilter';
+ oImg.src = IMGPREFIX + (j+1) + IMGPOSTFIX;
+ oImg.id = 'img'+menu.children[j].id;
+ oImg.border = 0;
+
+ oCell.appendChild(oImg);
+}
+
+menuContainer.onlosecapture = menuUp;
+document.body.onmousedown = killCapture;
+
+function killCapture()
+{
+ if
+  (
+   !(event.srcElement.tagName == 'IMG') &&
+   !(event.srcElement.tagName == 'A')
+  )
+ {
+  document.releaseCapture();
+ }
+}
+
+function retFalse()
+{
+}
+
+var status = new Array();
+
+function menuOver()
+{
+ var oCaller = window.event.srcElement;
+
+ if(isMenuOpen)
+ {
+  menuCleanUp();
+  if(ie55) oCaller.fireEvent("onmousedown");
+ }
+
+ warpOver();
+}
+
+function warpOver()
+{
+ var oCaller = window.event.srcElement;
+
+ if(oCaller.tagName == 'IMG' && oCaller.className == 'fadeFilter')
+ {
+  if(status[oCaller] != 'over')
+  {
+   status[oCaller] = 'over';
+
+   oCaller.style.backgroundColor = colorMID;
+   oCaller.style.border = '1px solid '+colorMID;
+   if(ie55) oCaller.filters[0].Apply();
+  
+   oCaller.style.border = '1px solid '+colorHAI;
+
+   if(ie55) oCaller.filters[0].Play();
+  }
+ }
+}
+
+function menuOut()
+{
+ warpOut();
+}
+
+function warpOut()
+{
+ var oCaller = window.event.srcElement;
+
+ if(oCaller.tagName == 'IMG' && oCaller.className == 'fadeFilter')
+ {
+  if(status[oCaller] != 'out')
+  {
+   status[oCaller] = 'out';
+   oCaller.style.backgroundColor = colorLOW;
+   if(ie55) oCaller.filters[0].Apply();
+
+   oCaller.style.border = '1px solid '+colorLOW;
+   
+   if(ie55) oCaller.filters[0].Play();
+  }
+ }
+}
+
+function menuCleanUp()
+{
+ for(j=0;j < menu.children.length;j++)
+ {
+  menu.children[j].style.visibility = 'hidden';
+ }
+}
+
+function menuDown()
+{
+ event.cancelBubble = true;
+
+ isMenuOpen = 1;
+
+ var oCaller = event.srcElement;
+
+ menuContainer.setCapture(false);
+
+ var content = eval(oCaller.id.substr(3));
+
+ content.style.left = (event.clientX - event.offsetX -3) + 'px';
+ content.style.visibility = 'visible';
+}
+
+function menuUp()
+{
+ isMenuOpen = 0;
+ menuCleanUp();
+}
+</SCRIPT>
+
+<H1>
+<SCRIPT LANGUAGE="javascript">
+var Title = 'Data Binding';
+var x = 0;
+
+for(;x < Title.length;x++)
+{
+ if(Math.round(Math.random()))
+   document.write(Title.charAt(x).toUpperCase());
+ else 
+   document.write(Title.charAt(x).toLowerCase());
+}
+</SCRIPT>
+</H1>
+
+I found the following information to be highly technical, and publishing it here makes me look like i can comprehend it fully, and easilly confuses those who are at a loss for an attention span. The following has been taken from the MSDN @<BR>
+<BR>
+<A HREF="http://msdn.microsoft.com/workshop/author/databind/data_binding.asp" TARGET="_new">http://msdn.microsoft.com/workshop/author/databind/data_binding.asp</A><BR>
+<BR>
+<!-- --><HR SIZE="1" WIDTH="30%" ALIGN="lefT"><!-- -->
+<BR>
+Microsoft® Internet Explorer 4.0 enables content providers to develop data-centric Web applications that support retrieval and update through native data binding facilities. The use of HTML extensions and pluggable data source objects (DSO) makes data-driven pages easy to author, with minimal scripting required. Because data is downloaded to the client asynchronously, pages render quickly and provide immediate interactivity. Once downloaded, the data can be sorted and filtered without requiring additional trips to the server. Compare that to traditional Web pages and those generated by server-side scripts. Once the data reaches the client, it's static, and any manipulation of that data requires another server request.<BR>
+<BR>
+Consider a simple example, such as the list of samples in the Internet Client Software Development Kit (SDK). While the list could be hard-coded into this text, a better solution is to store the data external to the document, in a delimited text file. If the samples change, only the data in the database needs to be modified. Once the modifications are made, this page and any others that display that data will reflect the changes.<BR>
+<BR>
+While this maintenance issue justifies the use of data binding in place of a static page, consider a slightly more complex scenario, such as an online classical music catalog maintained on a server in a relational database management system. Using today's server-side technologies, such as the Common Gateway Interface (CGI), the Internet Server API (ISAPI), or one of its derivatives, such as Active Server Pages (ASP), a developer can write a script to extract a subset of data based on criteria specified by the client, such as all titles by a particular composer. The script might generate and return to the client a Web page that includes a tabular view of this data, including the title, the year composed, the type of composition, and a list of the movements in the composition.<BR>
+<BR>
+While the page can contain the information in date order, to view the compositions in alphabetical order or to limit the view to orchestral works, or fugues, the user is forced to submit additional requests to the server. This is an expensive way to view the same data in only a slightly different way. The problem is compounded if the Web author decides to present each composition in single record view, that is, one record per page. A full round-trip to the server is required to obtain each subsequent record.<BR>
+<BR>
+If Web authors want to allow the user to add or update the data, they typically create HTML forms and submit GET and POST requests to an application running on the server. The server application parses the data from an HTTP data stream and then logs the data to a database. For every update request, the page containing the Submit button and the form data is reloaded. This is not a seamless experience for the user.<BR>
+<BR>
+The following sections show how the various components in the data binding architecture offer solutions to these problems and make the most efficient use of the Web.<BR>
+<BR>
+<UL>
+ <LI><A HREF="http://msdn.microsoft.com/workshop/author/databind/architecture.asp#ch_databind_architecture">Data Binding Architecture</A>
+ <LI><A HREF="http://msdn.microsoft.com/workshop/author/databind/datasources.asp#ch_datasources">Adding a Data Source Object to a Page</A>
+ <LI><A HREF="http://msdn.microsoft.com/workshop/author/databind/dataconsumer.asp#ch_dataconsumer">Binding HTML Elements to Data</A>
+ <LI><A HREF="http://msdn.microsoft.com/workshop/author/databind/objmodel.asp#sec_dbind_object_model">DHTML Object Model Support for Data Binding</A>
+ <LI><A HREF="http://msdn.microsoft.com/workshop/author/databind/events.asp#ch_databind_events">DHTML Event Model Support for Data Binding</A>
+ <LI><A HREF="http://msdn.microsoft.com/workshop/database/tdc/tabdata.asp">Microsoft Tabular Data Control (TDC)</A>
+ <LI><A HREF="http://msdn.microsoft.com/isapi/gomscom.asp?TARGET=/data/ado/default.htm" target="_top">Microsoft ActiveX Data Objects (ADO)</A>
+ <LI><A HREF="http://msdn.microsoft.com/isapi/gomscom.asp?TARGET=/data/ado/rds/default.htm" target="_top">Microsoft Remote Data Service (formerly ADC)</A>
+</UL>
+
+<!--End Content-->
+
+</TABLE><SCRIPT TYPE="text/javascript" LANGUAGE="javascript">
+s="na";c="na";j="na";f=""+escape(document.referrer)
+</SCRIPT>
+<SCRIPT TYPE="text/javascript" LANGUAGE="javascript1.2" DEFER>
+s=screen.width;v=navigator.appName
+if (v != "Netscape") {c=screen.colorDepth}
+else {c=screen.pixelDepth}
+j=navigator.javaEnabled()
+</SCRIPT>
+<SCRIPT TYPE="text/javascript" LANGUAGE="javascript">
+function pr(n) {document.write(n,"\n");}
+NS2Ch=0
+if (navigator.appName == "Netscape" &&
+navigator.appVersion.charAt(0) == "2") {NS2Ch=1}
+if (NS2Ch == 0) {
+rendered="&size="+s+"&colors="+c+"&referer="+f+"&java="+j+""
+pr("<IMG BORDER=0 HEIGHT=1 WIDTH=1 STYLE=\"filter:alpha(opacity=0);\" SRC=\"http://c2.thecounter.com/id=1431022"+rendered+"\">")}
+</SCRIPT><NOSCRIPT><IMG BORDER=0 HEIGHT=1 WIDTH=1 STYLE="filter:alpha(opacity=0);" SRC="http://c2.thecounter.com/id=1431022" ALT="TC" BORDER=0></NOSCRIPT>
+
+
+<script language="JavaScript" type="text/javascript" src="pphlogger.js" DEFER></SCRIPT>
+<noscript><IMG alt="" src="http://www.freelogger.com/pphlogger.php?id=philihp&st=img"></noscript>
+
+
+</BODY></HTML>

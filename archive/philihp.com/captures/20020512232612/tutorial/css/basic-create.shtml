@@ -1,0 +1,394 @@
+<HTML>
+
+<HEAD>
+ <SCRIPT SRC="/ievers.js"></SCRIPT>
+ <SCRIPT SRC="/config.js"></SCRIPT>
+
+ <LINK REL="stylesheet" HREF="/style.css">
+ <STYLE ID="headstyle">
+ IMG.fadeFilter
+ {
+  filter:
+    progid:DXImageTransform.Microsoft.Fade(duration=0.35,overlap=0.9)
+    alpha(opacity=80);
+  background-color: '#040929';
+  border: '1px solid #040929';
+  cursor: 'hand';
+ }
+
+ A
+ {
+  color:            'FFFFFF';
+  text-decoration:  'none';
+ }
+ .content,TABLE,HR
+ {
+  line-height:      15px;
+  font-family:      'verdana';
+  font-size:        '8pt';
+  color:            'CCCCCC';
+ }
+ STRONG
+ {
+  color:            'FFFFFF';
+ }
+ H1
+ {
+  font-family:      'tahoma';
+  font-size:        '20pt';
+ }
+ </STYLE>
+</HEAD>
+
+<BODY BGCOLOR="#040929" topMargin="0" leftMargin="0" TEXT="white">
+
+<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" WIDTH="100%">
+ <TR>
+  <TD ALIGN="right" BACKGROUND="/grfx/headerep.gif"><IMG SRC="/grfx/header1.gif"></TD>
+ </TR>
+</TABLE>
+
+<DIV ID="menuContainer" STYLE="width: 100%">
+
+ <TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" STYLE="position: absolute; top: 16px; left: 0px;" ID="oTable"></TABLE>
+
+ <DIV ID="menu" STYLE="position: absolute;visibility: hidden;">
+  <DIV ID="Speek">
+   <A HREF="/">Front</A><BR>
+   <A HREF="/rants/phil/">Archive</A><BR>
+   <A HREF="mailto:she.sells.seashells@philihp.com">Email Phil</A>
+  </DIV>
+  <DIV ID="Tutorials">
+   <A HREF="/tutorial/photoshp/">Photoshop</A><BR>
+   <A HREF="/tutorial/dhtml/">dHTML</A><BR>
+   <A HREF="/tutorial/javascript/">Javascript</A><BR>
+   <A HREF="/tutorial/css/">CSS</A><BR>
+   <A HREF="/tutorial/samples/">Samples</A>
+  </DIV>
+  <DIV ID="Lists" STYLE="padding: 4px">
+   Coming<BR>
+   Soon
+  </DIV>
+  <DIV ID="Philes"> 
+   <A HREF="/philes/dogfish/">DogFish</A><BR>
+   <A HREF="/philes/philcrt/">PhilCRT.tpu</A><BR>
+   <A HREF="/philes/screenop2/">screenop2.h</A><BR>
+   <A HREF="/philes/aimsort/">AimSort</A><BR>
+   <A HREF="/philes/dslmaps/">DSL Maps</A>
+  </DIV>
+  <DIV ID="Resume">
+   <A HREF="/resume/">Resume</A><BR>
+  </DIV>
+  <DIV ID="Subsite">
+   <A HREF="/tsansrcobd/">tSANSRCoBD</A><BR>
+   <A HREF="/insanity/">Insanity</A><BR>
+   <A HREF="/drama/">Nightmare</A><BR>
+   <A HREF="/philstat/">PhilSTAT</A><BR> 
+   <A HREF="/gerbilcam/" onClick="window.open('/webcam.html',null,'height=300,width=400,top=0,left=0,location=0,menubar=0,resizable=0,scrollbars=0,toolbar=0,status=0'); return false">GerbilCam</A>
+  </DIV>
+  <DIV ID="Aphiliates">
+   <A HREF="http://www.gronke.com/">www.gronke.com</A><BR>
+   <A HREF="http://aaronic.d2g.com/">www.aaronic.net</A>
+  </DIV>
+ </DIV>
+
+</DIV>
+ 
+<SCRIPT SRC="/makemenu.js"></SCRIPT>
+ 
+<SCRIPT>
+var j;
+var k;
+var l;
+
+var oImg;
+var oRow = oTable.insertRow();
+var isMenuOpen = 0;
+
+var item = new Array();
+
+for(j=0;j < menu.children.length;j++)
+{
+ l=0;
+
+ menu.children[j].className = 'fadeFilter';
+ menu.children[j].style.position = 'absolute';
+ menu.children[j].style.top = '0';
+ menu.children[j].style.visibility = 'hidden'; 
+ 
+ for(k=0;k < menu.children[j].children.length;k++)
+ {
+  if(menu.children[j].children[k].tagName == 'A')
+  {
+   l++;   
+
+   oImg = document.createElement("IMG");
+
+   oImg.alt = menu.children[j].children[k].innerText;
+   menu.children[j].children[k].innerText = '';
+
+   oImg.onmouseover = warpOver;
+   oImg.onmouseout = warpOut;
+   oImg.ondrag = retFalse;
+   oImg.className = 'fadeFilter';
+
+   oImg.src = IMGPREFIX + (j+1) + (l) + IMGPOSTFIX;
+
+   oImg.id = 'img'+j+'s'+k;
+   oImg.border = 0;
+
+   menu.children[j].children[k].appendChild(oImg);   
+  }
+ }
+
+ oCell = oRow.insertCell();
+ oImg = document.createElement("IMG");
+
+ oImg.alt = menu.children[j].id;
+ oImg.onmouseover = menuOver;
+ oImg.onmouseout = menuOut;
+ oImg.onmousedown = menuDown;
+ 
+ oImg.ondrag = retFalse;
+
+ oImg.className = 'fadeFilter';
+ oImg.src = IMGPREFIX + (j+1) + IMGPOSTFIX;
+ oImg.id = 'img'+menu.children[j].id;
+ oImg.border = 0;
+
+ oCell.appendChild(oImg);
+}
+
+menuContainer.onlosecapture = menuUp;
+document.body.onmousedown = killCapture;
+
+function killCapture()
+{
+ if
+  (
+   !(event.srcElement.tagName == 'IMG') &&
+   !(event.srcElement.tagName == 'A')
+  )
+ {
+  document.releaseCapture();
+ }
+}
+
+function retFalse()
+{
+}
+
+var status = new Array();
+
+function menuOver()
+{
+ var oCaller = window.event.srcElement;
+
+ if(isMenuOpen)
+ {
+  menuCleanUp();
+  if(ie55) oCaller.fireEvent("onmousedown");
+ }
+
+ warpOver();
+}
+
+function warpOver()
+{
+ var oCaller = window.event.srcElement;
+
+ if(oCaller.tagName == 'IMG' && oCaller.className == 'fadeFilter')
+ {
+  if(status[oCaller] != 'over')
+  {
+   status[oCaller] = 'over';
+
+   oCaller.style.backgroundColor = colorMID;
+   oCaller.style.border = '1px solid '+colorMID;
+   if(ie55) oCaller.filters[0].Apply();
+  
+   oCaller.style.border = '1px solid '+colorHAI;
+
+   if(ie55) oCaller.filters[0].Play();
+  }
+ }
+}
+
+function menuOut()
+{
+ warpOut();
+}
+
+function warpOut()
+{
+ var oCaller = window.event.srcElement;
+
+ if(oCaller.tagName == 'IMG' && oCaller.className == 'fadeFilter')
+ {
+  if(status[oCaller] != 'out')
+  {
+   status[oCaller] = 'out';
+   oCaller.style.backgroundColor = colorLOW;
+   if(ie55) oCaller.filters[0].Apply();
+
+   oCaller.style.border = '1px solid '+colorLOW;
+   
+   if(ie55) oCaller.filters[0].Play();
+  }
+ }
+}
+
+function menuCleanUp()
+{
+ for(j=0;j < menu.children.length;j++)
+ {
+  menu.children[j].style.visibility = 'hidden';
+ }
+}
+
+function menuDown()
+{
+ event.cancelBubble = true;
+
+ isMenuOpen = 1;
+
+ var oCaller = event.srcElement;
+
+ menuContainer.setCapture(false);
+
+ var content = eval(oCaller.id.substr(3));
+
+ content.style.left = (event.clientX - event.offsetX -3) + 'px';
+ content.style.visibility = 'visible';
+}
+
+function menuUp()
+{
+ isMenuOpen = 0;
+ menuCleanUp();
+}
+</SCRIPT>
+
+<H1>
+<SCRIPT LANGUAGE="javascript">
+var Title = 'Creating a Style Sheet';
+var x = 0;
+
+for(;x < Title.length;x++)
+{
+ if(Math.round(Math.random()))
+   document.write(Title.charAt(x).toUpperCase());
+ else 
+   document.write(Title.charAt(x).toLowerCase());
+}
+</SCRIPT>
+</H1>
+
+
+Style sheets are just that, a style.<BR>
+<BR>
+They allow your site to be easilly modified by editing a single file, without having to go thru your site, page by page, and have someone who's competent with HTML modify your pages one by one. This is especially useful when working with large sites. Altho the conversion to CSS will be difficult at first, if your site was not origonally created with CSS in mind (microsoft went thru this phase once), the rewards are unspeakably great, especially to the guy who creates the site design, and layout.<BR>
+<BR>
+Style sheets are created via the STYLE tag/attribute. For now, we'll just deal with the tag, and get back to the attribute later. To create a style tag, employ the following code inside your HEAD tags, as shown below<BR>
+<PRE>
+&lt;STYLE TYPE="text/css"&gt;
+ A
+  {
+   color: 'yellow';
+   text-decoration: 'none';
+  }
+&lt;/STYLE&gt;
+</PRE>
+This will make each and every link on your page the color <FONT COLOR="yellow">yellow</FONT>, and un-underline links.<BR>
+
+<BR>
+
+<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="1" CLASS="content">
+ <TR>
+  <TD VALIGN="top"><FONT FACE="times new roman" SIZE="5" COLOR="red">*</FONT></TD>
+  <TD><FONT SIZE="1"><BR></FONT>
+   The default for *most* browsers browsers for links is Blue (#0000FF), Underline, which has been generally accepted by most browsers since before Mosaic was AOLified.<BR>
+   <BR>
+   No one really knows why they chose this, just like why no one really knows why anything that AOL buys seems to go into a suck mode (mosaic, netscape, time warner/road runner
+  </TD>
+ </TR>
+</TABLE>
+
+<BR>
+You can also define multiple styles within the same grouping of style tags, such in the following code.
+
+<PRE>
+&lt;STYLE TYPE="text/css"&gt;
+ U
+  {
+   text-decoration: 'none';
+   font-style: 'italic';
+  }
+ I
+  {
+   text-decoration: 'underline';
+   font-style: 'normal';
+  }
+&lt;/STYLE&gt;
+</PRE>
+
+You can also use the comma, if you want more than one tag to have the same grouping of CSS properties.
+
+<PRE>
+&lt;STYLE TYPE="text/css"&gt;
+ B,STRONG
+  {
+   font-weight: 'bold';
+  }
+&lt;/STYLE&gt;
+</PRE>
+
+Now if you ever want to change the way your site looks, say if you've got a colour scheme based on blue, and you want to change it to red, all you have to do is edit your style sheet.<BR>
+<BR>
+But wouldn't you have to edit every single page to do this?<BR>
+<BR>
+No, there are two methods of going thru this. The first being SSI, or Server Side Includes. Your server might not support this, especially if you're going thru a free webspace provider. In my experience, Apache is more strict on your usage of this, and Microsoft IIS servers are more forgiving.<BR>
+<BR>
+With my site, at the beginning of every page, i have the following code at the top of every page, and a variant of it at the bottom.
+
+<PRE>&lt;!--#<FONT></FONT>include virtual="../../top.inc" --&gt;</PRE>
+
+This way, i just have to edit top.inc (inc for include, but it can be anything) when i want to change the layout of every page. As a side note, the file extension MUST be .shtml. In an IIS server, you can also use ASP (active server page). My style sheet is included within the INC file, i just edit it from there.<BR>
+<BR>
+The other way of doing style sheets from another file, is to do it client side. The reader's browser will download your .html, or base HTML page, and will see the bit of code to grab another file from the server, and will download it, and stick it in the output. To do this, we use the <A HREF="http://msdn.microsoft.com/workshop/author/dhtml/reference/properties/href_0.asp" TARGET="_new">HREF</A> attribute, and say something like this.
+
+<PRE>
+&lt;STYLE HREF="../mystylesheet.css" REL="stylesheet"&gt;
+</PRE>
+
+This will go up one level in your site's structure, and look for mystylesheet.css, download it, and use whatever is in it's contents as your style sheet. This file should be a text file, with whatever would've been inside your <PRE>&lt;STYLE&gt;</PRE> Tags. So say you're currently at 'http://www.mydomain.com/myfolder/mypage.html'. Your stylesheet should be at 'http://www.mydomain.com/mystylesheet.css'.<BR>
+<BR>
+Following these steps, you should be able to create a basic style sheet. In later lessons, we will discuss how to implement your style sheet.
+
+<!--End Content-->
+
+</TABLE><SCRIPT TYPE="text/javascript" LANGUAGE="javascript">
+s="na";c="na";j="na";f=""+escape(document.referrer)
+</SCRIPT>
+<SCRIPT TYPE="text/javascript" LANGUAGE="javascript1.2" DEFER>
+s=screen.width;v=navigator.appName
+if (v != "Netscape") {c=screen.colorDepth}
+else {c=screen.pixelDepth}
+j=navigator.javaEnabled()
+</SCRIPT>
+<SCRIPT TYPE="text/javascript" LANGUAGE="javascript">
+function pr(n) {document.write(n,"\n");}
+NS2Ch=0
+if (navigator.appName == "Netscape" &&
+navigator.appVersion.charAt(0) == "2") {NS2Ch=1}
+if (NS2Ch == 0) {
+rendered="&size="+s+"&colors="+c+"&referer="+f+"&java="+j+""
+pr("<IMG BORDER=0 HEIGHT=1 WIDTH=1 STYLE=\"filter:alpha(opacity=0);\" SRC=\"http://c2.thecounter.com/id=1431022"+rendered+"\">")}
+</SCRIPT><NOSCRIPT><IMG BORDER=0 HEIGHT=1 WIDTH=1 STYLE="filter:alpha(opacity=0);" SRC="http://c2.thecounter.com/id=1431022" ALT="TC" BORDER=0></NOSCRIPT>
+
+
+<script language="JavaScript" type="text/javascript" src="pphlogger.js" DEFER></SCRIPT>
+<noscript><IMG alt="" src="http://www.freelogger.com/pphlogger.php?id=philihp&st=img"></noscript>
+
+
+</BODY></HTML>
