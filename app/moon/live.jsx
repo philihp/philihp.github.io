@@ -1,6 +1,6 @@
 'use client'
 
-import { Table } from 'nextra/components'
+import { DataTable } from '../data-table'
 import { useNow } from '../sun/live'
 import { compass, fmt } from '../sun/solar'
 import { moonPosition } from './moon'
@@ -21,32 +21,32 @@ export function LiveMoon({ lat, lon }) {
 
   const moon = moonPosition(now, lat, lon)
   return (
-    <Table>
+    <DataTable>
       <tbody>
-        <Table.Tr>
-          <Table.Th>Phase</Table.Th>
-          <Table.Td>
+        <tr>
+          <th scope="row">Phase</th>
+          <td>
             {moon.phase} ({fmt(moon.illumination, 1)}% illuminated)
-          </Table.Td>
-        </Table.Tr>
-        <Table.Tr>
-          <Table.Th>Azimuth (angle in the sky)</Table.Th>
-          <Table.Td>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Azimuth (angle in the sky)</th>
+          <td>
             {fmt(moon.azimuth)}° ({compass(moon.azimuth)})
-          </Table.Td>
-        </Table.Tr>
-        <Table.Tr>
-          <Table.Th>Elevation / inclination above horizon</Table.Th>
-          <Table.Td>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Elevation / inclination above horizon</th>
+          <td>
             {fmt(moon.elevation)}°{' '}
             {moon.elevation < 0 && <em>(below the horizon)</em>}
-          </Table.Td>
-        </Table.Tr>
-        <Table.Tr>
-          <Table.Th>Distance</Table.Th>
-          <Table.Td>{fmt(moon.distanceKm, 0)} km</Table.Td>
-        </Table.Tr>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Distance</th>
+          <td>{fmt(moon.distanceKm, 0)} km</td>
+        </tr>
       </tbody>
-    </Table>
+    </DataTable>
   )
 }

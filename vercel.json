@@ -3,8 +3,8 @@
   "framework": "nextjs",
   "crons": [
     {
-      "path": "/api/cron/sf-trees",
-      "schedule": "16 3 * * *"
+      "path": "/api/cron/redeploy",
+      "schedule": "16 10 * * *"
     }
   ]
 }

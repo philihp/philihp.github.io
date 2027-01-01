@@ -4,7 +4,7 @@ const SITE_URL = 'https://www.philihp.com'
 
 export default async function sitemap() {
   const posts = await getPosts()
-  const staticPages = ['/', '/about', '/pgp', '/lightning']
+  const staticPages = ['/', '/about', '/projects', '/pgp', '/lightning']
 
   return [
     ...staticPages.map(route => ({

@@ -1,0 +1,22 @@
+/* Nord: https://github.com/nordtheme/nord (it has no light version: this one is made from its colors) */
+:root {
+  --scheme-page: #eceff4;
+  --scheme-text: #2e3440;
+  --scheme-muted: #4c566a;
+  --scheme-border: #d8dee9;
+  --scheme-link: #5e81ac;
+  --scheme-error: #bf616a;
+  --scheme-ok: #a3be8c;
+  --scheme-mark: #ece6da;
+}
+
+.dark {
+  --scheme-page: #2e3440;
+  --scheme-text: #d8dee9;
+  --scheme-muted: #616e88;
+  --scheme-border: #4c566a;
+  --scheme-link: #88c0d0;
+  --scheme-error: #bf616a;
+  --scheme-ok: #a3be8c;
+  --scheme-mark: #5d5a53;
+}

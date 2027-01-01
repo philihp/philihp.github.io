@@ -1,0 +1,118 @@
+/*
+ * Gives the --scheme-* colors of the selected scheme (public/themes/<id>.css) to
+ * the parts of the site. <html data-scheme> has the id of the scheme. The page
+ * comes from the server with the default (browser.css).
+ */
+:root[data-scheme] {
+  /* A surface that is a small step away from the page. */
+  --scheme-panel: color-mix(in oklab, var(--scheme-text) 6%, var(--scheme-page));
+
+  background: var(--scheme-page);
+
+  /* nextra-theme-blog. In light mode, white is a surface and black is ink. A low
+     gray number is near the page and a high one is near the text. */
+  --x-color-nextra-bg: var(--scheme-page);
+  --x-color-white: var(--scheme-panel);
+  --x-color-black: var(--scheme-text);
+  --x-color-gray-50: var(--scheme-panel);
+  --x-color-gray-100: var(--scheme-panel);
+  --x-color-gray-200: var(--scheme-border);
+  --x-color-gray-300: var(--scheme-border);
+  --x-color-gray-400: var(--scheme-muted);
+  --x-color-gray-600: var(--scheme-muted);
+  --x-color-gray-700: var(--scheme-text);
+  --x-color-gray-800: var(--scheme-text);
+  --x-color-gray-900: var(--scheme-text);
+  --x-color-neutral-700: var(--scheme-text);
+  --x-color-neutral-800: var(--scheme-text);
+  --x-color-neutral-900: var(--scheme-text);
+  --x-color-primary-50: var(--scheme-mark);
+  --x-color-primary-100: var(--scheme-mark);
+  --x-color-primary-500: var(--scheme-link);
+  --x-color-primary-600: var(--scheme-link);
+  --x-color-primary-800: var(--scheme-link);
+}
+
+/* In dark mode, the theme uses the same names the other way round. */
+.dark[data-scheme] {
+  --x-color-white: var(--scheme-text);
+  --x-color-black: var(--scheme-panel);
+  --x-color-gray-50: var(--scheme-text);
+  --x-color-gray-100: var(--scheme-text);
+  --x-color-gray-200: var(--scheme-text);
+  --x-color-gray-300: var(--scheme-text);
+  --x-color-gray-600: var(--scheme-border);
+  --x-color-neutral-50: var(--scheme-text);
+  --x-color-neutral-200: var(--scheme-text);
+  --x-color-neutral-300: var(--scheme-text);
+  --x-color-neutral-400: var(--scheme-muted);
+  --x-color-neutral-500: var(--scheme-muted);
+  --x-color-neutral-600: var(--scheme-muted);
+  --x-color-neutral-700: var(--scheme-border);
+  --x-color-neutral-800: var(--scheme-border);
+  --x-color-neutral-900: var(--scheme-panel);
+}
+
+:root[data-scheme] ::selection {
+  background: var(--scheme-mark);
+}
+
+:root[data-scheme] .x\:prose {
+  --tw-prose-body: var(--scheme-text);
+  --tw-prose-headings: var(--scheme-text);
+  --tw-prose-lead: var(--scheme-muted);
+  --tw-prose-links: var(--scheme-link);
+  --tw-prose-bold: var(--scheme-text);
+  --tw-prose-counters: var(--scheme-muted);
+  --tw-prose-bullets: var(--scheme-muted);
+  --tw-prose-hr: var(--scheme-border);
+  --tw-prose-quotes: var(--scheme-text);
+  --tw-prose-quote-borders: var(--scheme-border);
+  --tw-prose-captions: var(--scheme-muted);
+  --tw-prose-kbd: var(--scheme-text);
+  --tw-prose-code: var(--scheme-text);
+  --tw-prose-pre-code: var(--scheme-text);
+  --tw-prose-pre-bg: var(--scheme-panel);
+  --tw-prose-th-borders: var(--scheme-border);
+  --tw-prose-td-borders: var(--scheme-border);
+}
+
+/* globals.css */
+:root[data-scheme] .location-gps-error {
+  color: var(--scheme-error);
+}
+
+/* The apps. The colors of the data (stars, tiles) do not change. */
+:root[data-scheme] .gaitian {
+  --bg: var(--scheme-page);
+  --panel: var(--scheme-panel);
+  --line: var(--scheme-border);
+  --ink: var(--scheme-text);
+  --dim: var(--scheme-muted);
+}
+
+:root[data-scheme] .penrose {
+  --field: var(--scheme-page);
+  --panel: var(--scheme-panel);
+  --line: var(--scheme-border);
+  --text: var(--scheme-text);
+  --muted: var(--scheme-muted);
+  --brass: var(--scheme-link);
+  --on-brass: var(--scheme-page);
+}
+
+:root[data-scheme] .penrose .err {
+  color: var(--scheme-error);
+}
+
+:root[data-scheme] :is(.trees, .trees-intro) {
+  --trees-panel: var(--scheme-panel);
+  --trees-line: var(--scheme-border);
+  --trees-muted: var(--scheme-muted);
+  --trees-accent: var(--scheme-link);
+  --trees-leaf: var(--scheme-ok);
+}
+
+:root[data-scheme] .trees-error {
+  color: var(--scheme-error);
+}

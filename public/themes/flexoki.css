@@ -1,0 +1,22 @@
+/* Flexoki: https://github.com/kepano/flexoki */
+:root {
+  --scheme-page: #fffcf0;
+  --scheme-text: #100f0f;
+  --scheme-muted: #6f6e69;
+  --scheme-border: #dad8ce;
+  --scheme-link: #205ea6;
+  --scheme-error: #af3029;
+  --scheme-ok: #66800b;
+  --scheme-mark: #ebdeb4;
+}
+
+.dark {
+  --scheme-page: #100f0f;
+  --scheme-text: #cecdc3;
+  --scheme-muted: #878580;
+  --scheme-border: #343331;
+  --scheme-link: #4385be;
+  --scheme-error: #d14d41;
+  --scheme-ok: #879a39;
+  --scheme-mark: #403411;
+}

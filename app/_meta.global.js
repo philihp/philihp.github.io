@@ -1,5 +1,6 @@
 // Only these top-level items appear in the navbar. Every year folder
-// (2004, 2005, …) is intentionally left out so it stays out of the nav.
+// (2004, 2005, …) is intentionally left out so it stays out of the nav. So is
+// /lightning, which is still a page.
 export default {
   index: {
     type: 'page',
@@ -14,9 +15,10 @@ export default {
     type: 'page',
     title: 'PGP'
   },
-  lightning: {
+  projects: {
     type: 'page',
-    title: 'Lightning'
+    title: 'Projects',
+    href: '/projects'
   },
   toys: {
     type: 'menu',

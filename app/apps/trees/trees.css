@@ -1,0 +1,199 @@
+/* Nearby Trees app (/apps/trees). The colors follow the light and dark mode of the site. */
+.trees,
+.trees-intro {
+  --trees-line: #cbd5e1;
+  --trees-muted: #64748b;
+  --trees-leaf: #15803d;
+  --trees-accent: #4f46e5;
+  --trees-kin: #86a80f;
+  --trees-panel: #f8fafc;
+}
+
+.dark .trees,
+.dark .trees-intro {
+  --trees-line: #334155;
+  --trees-muted: #94a3b8;
+  --trees-leaf: #4ade80;
+  --trees-accent: #a5b4fc;
+  --trees-kin: #d9f99d;
+  --trees-panel: #0f172a;
+}
+
+.trees-intro {
+  margin: 1.5rem 0;
+}
+
+.trees-note,
+.trees-summary {
+  margin: 0.75rem 0;
+  font-size: 0.95rem;
+  color: var(--trees-muted);
+}
+
+.trees-summary {
+  min-height: 1.4em;
+}
+
+.trees-error {
+  margin: 0.75rem 0;
+  font-size: 0.95rem;
+  color: #b91c1c;
+}
+
+.dark .trees-error {
+  color: #fca5a5;
+}
+
+.trees-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--trees-muted);
+}
+
+.trees-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.trees a {
+  text-decoration: underline;
+}
+
+.trees-radar {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  margin: 0.75rem auto;
+  touch-action: manipulation;
+}
+
+.trees-ring {
+  fill: none;
+  stroke: var(--trees-line);
+  stroke-width: 0.5;
+}
+
+.trees-ring-label,
+.trees-north {
+  font-size: 5px;
+  fill: var(--trees-muted);
+}
+
+.trees-north {
+  font-size: 7px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.trees-accuracy {
+  fill: var(--trees-accent);
+  fill-opacity: 0.08;
+  stroke: none;
+}
+
+.trees-dot {
+  fill: var(--trees-leaf);
+  fill-opacity: 0.75;
+  stroke: var(--trees-panel);
+  stroke-width: 0.5;
+  cursor: pointer;
+}
+
+.trees-dot.is-kin {
+  fill: var(--trees-kin);
+  fill-opacity: 1;
+  stroke: var(--trees-leaf);
+}
+
+.trees-dot.is-selected {
+  fill: var(--trees-accent);
+  fill-opacity: 1;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.trees-you {
+  fill: currentColor;
+}
+
+.trees-groups,
+.trees-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trees-species {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--trees-line);
+}
+
+.trees-photo {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: cover;
+  background: var(--trees-panel);
+}
+
+.trees-species-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.trees-species-name {
+  font-weight: 600;
+}
+
+.trees-count {
+  font-weight: 400;
+  color: var(--trees-muted);
+}
+
+.trees-scientific {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--trees-muted);
+}
+
+.trees-row {
+  display: flex;
+  gap: 0.6rem;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.3rem 0.45rem;
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.trees-row:hover {
+  background: var(--trees-panel);
+}
+
+.trees-row.is-selected {
+  border-color: var(--trees-accent);
+  background: var(--trees-panel);
+}
+
+.trees-where {
+  flex: none;
+  width: 5.2rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.trees-facts {
+  color: var(--trees-muted);
+}

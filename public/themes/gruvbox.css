@@ -1,0 +1,22 @@
+/* Gruvbox: https://github.com/morhetz/gruvbox */
+:root {
+  --scheme-page: #fbf1c7;
+  --scheme-text: #3c3836;
+  --scheme-muted: #7c6f64;
+  --scheme-border: #d5c4a1;
+  --scheme-link: #076678;
+  --scheme-error: #9d0006;
+  --scheme-ok: #79740e;
+  --scheme-mark: #ead29a;
+}
+
+.dark {
+  --scheme-page: #282828;
+  --scheme-text: #ebdbb2;
+  --scheme-muted: #a89984;
+  --scheme-border: #504945;
+  --scheme-link: #83a598;
+  --scheme-error: #fb4934;
+  --scheme-ok: #b8bb26;
+  --scheme-mark: #5d4d2a;
+}

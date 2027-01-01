@@ -1,0 +1,22 @@
+/* Indigo: the colors of the site before 2027, from the Nextra blog theme */
+:root {
+  --scheme-page: #ffffff;
+  --scheme-text: #364153;
+  --scheme-muted: #64748b;
+  --scheme-border: #d1d5dc;
+  --scheme-link: #4f46e5;
+  --scheme-error: #dc2626;
+  --scheme-ok: #15803d;
+  --scheme-mark: #e0e7ff;
+}
+
+.dark {
+  --scheme-page: #111111;
+  --scheme-text: #d1d5dc;
+  --scheme-muted: #94a3b8;
+  --scheme-border: #334155;
+  --scheme-link: #818cf8;
+  --scheme-error: #fca5a5;
+  --scheme-ok: #4ade80;
+  --scheme-mark: #312e81;
+}

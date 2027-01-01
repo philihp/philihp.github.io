@@ -1,0 +1,104 @@
+/* The Settings link in the footer, and its dialog. */
+.settings-link {
+  padding: 0;
+  color: var(--tw-prose-links);
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+/* A panel at the right side of the window. It is a block, not text of the
+   footer, so it sets its own font size. */
+.settings-dialog {
+  position: fixed;
+  inset: 8px 8px 8px auto;
+  width: min(22rem, calc(100% - 16px));
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 1rem;
+  color: var(--tw-prose-body);
+  background: var(--x-color-nextra-bg);
+  border: 2px outset ButtonBorder;
+}
+
+.settings-body {
+  padding: 1.25rem;
+}
+
+.settings-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 1.15rem;
+}
+
+.settings-row {
+  display: grid;
+  gap: 0.35rem;
+  margin: 1.25rem 0 0;
+}
+
+.settings-row label {
+  font-weight: bold;
+}
+
+.settings-row select {
+  width: 100%;
+  color: inherit;
+  background: var(--x-color-nextra-bg);
+}
+
+.settings-link:focus-visible,
+.settings-row select:focus-visible {
+  outline: 2px solid var(--tw-prose-links);
+  outline-offset: 2px;
+}
+
+/* The panel slides in from the right and back out to it. The closed dialog
+   stays visible until it is out of the window. */
+.settings-dialog {
+  translate: calc(100% + 16px) 0;
+  transition:
+    translate 0.3s ease-out,
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+
+.settings-dialog[open] {
+  translate: 0 0;
+}
+
+.settings-dialog::backdrop {
+  background-color: transparent;
+  transition:
+    background-color 0.3s,
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+
+/* The dim area is light, so that the colors of the page are easy to see. */
+.settings-dialog[open]::backdrop {
+  background-color: rgb(0 0 0 / 0.15);
+}
+
+@starting-style {
+  .settings-dialog[open] {
+    translate: calc(100% + 16px) 0;
+  }
+
+  .settings-dialog[open]::backdrop {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-dialog,
+  .settings-dialog::backdrop {
+    transition: none;
+  }
+}

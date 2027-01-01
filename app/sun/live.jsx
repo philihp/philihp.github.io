@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useContext, useEffect, useState } from 'react'
-import { Table } from 'nextra/components'
+import { DataTable } from '../data-table'
 import { solarPosition, fmt, compass } from './solar'
 
 // A single ticking clock shared by every live piece on the page, so the
@@ -51,26 +51,26 @@ export function LiveSun({ lat, lon }) {
 
   const sun = solarPosition(now, lat, lon)
   return (
-    <Table>
+    <DataTable>
       <tbody>
-        <Table.Tr>
-          <Table.Th>Declination</Table.Th>
-          <Table.Td>{fmt(sun.declination)}°</Table.Td>
-        </Table.Tr>
-        <Table.Tr>
-          <Table.Th>Azimuth (angle in the sky)</Table.Th>
-          <Table.Td>
+        <tr>
+          <th scope="row">Declination</th>
+          <td>{fmt(sun.declination)}°</td>
+        </tr>
+        <tr>
+          <th scope="row">Azimuth (angle in the sky)</th>
+          <td>
             {fmt(sun.azimuth)}° ({compass(sun.azimuth)})
-          </Table.Td>
-        </Table.Tr>
-        <Table.Tr>
-          <Table.Th>Elevation / inclination above horizon</Table.Th>
-          <Table.Td>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Elevation / inclination above horizon</th>
+          <td>
             {fmt(sun.elevation)}°{' '}
             {sun.elevation < 0 && <em>(below the horizon)</em>}
-          </Table.Td>
-        </Table.Tr>
+          </td>
+        </tr>
       </tbody>
-    </Table>
+    </DataTable>
   )
 }

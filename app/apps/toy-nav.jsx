@@ -2,27 +2,25 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { SunIcon, MoonIcon, TreeIcon, DomeIcon } from './icons'
 
 const TOYS = [
-  { href: '/apps/sun',   label: 'Sun',   Icon: SunIcon  },
-  { href: '/apps/moon',  label: 'Moon',  Icon: MoonIcon },
-  { href: '/apps/trees', label: 'Trees', Icon: TreeIcon  },
-  { href: '/apps/gaitian', label: 'Sky Dome', Icon: DomeIcon },
+  { href: '/apps/sun', label: 'Sun' },
+  { href: '/apps/moon', label: 'Moon' },
+  { href: '/apps/trees', label: 'Trees' },
+  { href: '/apps/gaitian', label: 'Sky Dome' },
+  { href: '/apps/penrose', label: 'Penrose' },
 ]
 
 export default function ToyNav() {
   const pathname = usePathname()
   return (
-    <nav className="toy-nav" aria-label="Apps">
-      {TOYS.map(({ href, label, Icon }) => (
+    <nav className="link-row" aria-label="Apps">
+      {TOYS.map(({ href, label }) => (
         <Link
           key={href}
           href={href}
-          className="toy-nav-link"
           aria-current={pathname === href ? 'page' : undefined}
         >
-          <Icon className="toy-nav-icon" />
           {label}
         </Link>
       ))}
