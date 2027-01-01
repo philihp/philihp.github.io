@@ -16,7 +16,7 @@ const PROJECTS = [
     href: 'https://edencom.link',
     Icon: StarMapIcon,
     description:
-      'A web app for EVE Online players who have too many characters. It puts their assets, industry jobs, market orders, structures and fittings in one place. It is also an MCP server, so Claude and ChatGPT can answer questions about them.',
+      "An MCP server, caching layer, and data warehouse for spreadsheets to interact with the EVE Swagger Interface via the 'importdata' function.",
     links: [
       ['Connect an AI', 'https://edencom.link/mcp-server']
     ]
