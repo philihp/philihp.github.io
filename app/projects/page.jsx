@@ -26,7 +26,7 @@ const PROJECTS = [
     href: 'https://openskill.philihp.com',
     Icon: RatingIcon,
     description:
-      'A JavaScript library that rates the skill of players from the results of their games. It does the same job as TrueSkill, for teams of any size and games with any number of sides, but it is up to 20 times faster and free of patents.',
+      "A bayesian ranking library for multiplayer games. It's the open source alternative to Microsoft TrueSkill, unencumbered by patents, and 20-40x faster. I wrote this during the pandemic.",
     links: [
       ['Source', 'https://github.com/philihp/openskill.js'],
       ['npm', 'https://www.npmjs.com/package/openskill'],
